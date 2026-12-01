@@ -17,6 +17,7 @@ export const NAV_CURSOR_LABELS: Record<string, string> = {
 };
 
 export const PROJECT_CURSOR_LABELS: Record<string, string> = {
+  "phierdl": "Fast multi-segment Rust download manager and stream sniffer.",
   "audit-web": "Evidence-based website inspection and actionable findings.",
   "mkb-ridertrack": "Fleet logistics and offline-first mobile app.",
   "naphix-résumé": "AI résumé builder and ATS optimization suite.",

@@ -9,6 +9,7 @@ import {
   SiTypescript,
   SiPython,
   SiRust,
+  SiTauri,
   SiGo,
   SiCplusplus,
   SiSharp,
@@ -134,6 +135,8 @@ const ICON_REGISTRY: Record<string, IconConfig> = {
   // Programming Languages
   python: { component: SiPython, color: "#3776AB" },
   rust: { component: SiRust, color: "#DEA584" },
+  tauri: { component: SiTauri, color: "#24C8D8" },
+  tauriv2: { component: SiTauri, color: "#24C8D8" },
   go: { component: SiGo, color: "#00ADD8" },
   golang: { component: SiGo, color: "#00ADD8" },
   cplusplus: { component: SiCplusplus, color: "#00599C" },

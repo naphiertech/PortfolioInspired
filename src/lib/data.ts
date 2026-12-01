@@ -164,6 +164,76 @@ export const projectStatusConfig: Record<
 // Single Source of Truth: All Featured & Side Projects
 export const fullProjects: FullProjectItem[] = [
   {
+    slug: "phierdl",
+    title: "PhierDL",
+    category: "Desktop Application",
+    year: "2026",
+    image: "/projects/phierdl.webp",
+    color: "bg-[#f8f8f7]",
+    role: "Creator & Systems Developer",
+    client: "Open Source Project",
+    tags: ["Rust", "Tauri v2", "TypeScript", "React 19", "SQLite"],
+    overview:
+      "PhierDL is a fast, local-first desktop download manager built in Rust with multi-segment HTTP transfers, a universal HLS/DASH stream sniffer, and a Manifest V3 Browser Companion.",
+    fullDescription:
+      "PhierDL is a free, open-source, 100% local desktop download manager powered by an async Rust (Tokio) engine inside a native Tauri v2 shell. It combines work-stealing 8-lane HTTP range transfers, SQLite persistence across restarts, streaming SHA-256/SHA-512/MD5/SHA-1 verification, one-click managed yt-dlp/ffmpeg/deno media tooling for unencrypted HLS and DASH streams with demuxed audio preservation, and a Manifest V3 Browser Companion communicating over a strictly local authenticated 127.0.0.1 loopback bridge with zero telemetry.",
+    gallery: ["/projects/phierdl-1.webp", "/projects/phierdl-2.webp"],
+    designScreens: [
+      "/projects/phierdl.webp",
+      "/projects/phierdl-1.webp",
+      "/projects/phierdl-2.webp",
+    ],
+    techStack: [
+      "Rust",
+      "Tauri v2",
+      "Tokio",
+      "SQLite",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4.0",
+      "Manifest V3",
+    ],
+    features: [
+      "Multi-segment async Rust engine with work-stealing HTTP range transfers, pause/resume across restarts, expired-link refresh, and live speed limits",
+      "Named download queues with scheduling, auto-categorization, and streaming SHA-256 / SHA-512 / MD5 / SHA-1 checksum verification",
+      "Universal media and stream downloads with one-click managed yt-dlp, ffmpeg, and deno setup plus master HLS (.m3u8) and DASH (.mpd) demuxed audio preservation",
+      "Manifest V3 Browser Companion for Chrome, Edge, Brave, and Firefox paired over a local authenticated 127.0.0.1 loopback bridge",
+      "Native Windows desktop shell in Tauri v2 with system tray, toast notifications, monochrome light/dark themes, and signed in-app auto-updates",
+      "Memory-safe Rust Edition 2024 codebase enforcing unsafe_code = forbid and denying unwrap/expect in production paths",
+    ],
+    technicalDecisions: [
+      {
+        title: "Why an async Rust (Tokio) engine behind a Tauri v2 shell?",
+        description:
+          "Splitting the core transfer scheduler, range downloader, and SQLite state machine into a dedicated Rust crate delivers low memory overhead and deterministic concurrency while keeping the UI fast in React 19 and TypeScript.",
+      },
+      {
+        title: "Why a local 127.0.0.1 token-paired bridge for the Browser Companion?",
+        description:
+          "Handing off browser downloads and detected media streams over an authenticated loopback endpoint keeps every URL, pairing token, and transfer strictly on-device with zero cloud relay or telemetry.",
+      },
+    ],
+    learnings: [
+      {
+        title: "Resilient range transfers need explicit restart and expiry recovery",
+        description:
+          "Persisting segment checkpoints in SQLite and supporting expired-link refresh lets long multi-gigabyte transfers pause, survive app restarts, and resume cleanly without corrupting partial files.",
+      },
+      {
+        title: "Packaging media tooling removes end-user setup friction",
+        description:
+          "Providing one-click local provisioning for yt-dlp, ffmpeg, and deno inside settings makes complex HLS/DASH stream capture accessible without requiring users to configure PATH or developer tools.",
+      },
+    ],
+    live: "https://phierdl.vercel.app/",
+    github: "https://github.com/naphiertech/PhierDL",
+    status: "live",
+    featured: true,
+    focusHighlight: "Downloads, built in Rust — 100% local.",
+    focusDescription:
+      "Fast multi-segment Rust download manager with a universal HLS/DASH stream sniffer and Manifest V3 browser companion.",
+  },
+  {
     slug: "audit-web",
     title: "AUDIT/WEB",
     category: "Developer Tools",

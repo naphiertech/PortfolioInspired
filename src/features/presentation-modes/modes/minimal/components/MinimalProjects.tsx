@@ -7,10 +7,13 @@ import {
   Accessibility,
   Calculator,
   Columns2,
+  Download,
   FileText,
   Globe,
   MapPin,
+  Puzzle,
   QrCode,
+  Radio,
   ScanFace,
   ScanSearch,
   ShieldCheck,
@@ -72,6 +75,40 @@ function MinimalProjectOverview({
   onHover: () => void;
 }) {
   switch (project.slug) {
+    case "phierdl":
+      return (
+        <p className="font-serif text-[15px] sm:text-[15.5px] text-zinc-700 dark:text-[#beb9ad] leading-[1.78]">
+          PhierDL is a fast, local-first desktop download manager powered by a{" "}
+          <WorkInlineChip
+            icon={<Download className="w-3 h-3" />}
+            chipHoverClass="hover:-translate-y-[1.5px] hover:-rotate-[1deg]"
+            iconHoverClass="group-hover/chip:translate-y-[1.5px]"
+            onHover={onHover}
+          >
+            multi-segment Rust engine
+          </WorkInlineChip>
+          , a{" "}
+          <WorkInlineChip
+            icon={<Radio className="w-3 h-3" />}
+            chipHoverClass="hover:-translate-y-[1.5px] hover:rotate-[1deg]"
+            iconHoverClass="group-hover/chip:scale-110"
+            onHover={onHover}
+          >
+            universal stream sniffer
+          </WorkInlineChip>{" "}
+          for HLS &amp; DASH, and a local{" "}
+          <WorkInlineChip
+            icon={<Puzzle className="w-3 h-3" />}
+            chipHoverClass="hover:-translate-y-[1.5px] hover:-rotate-[1deg]"
+            iconHoverClass="group-hover/chip:rotate-[12deg]"
+            onHover={onHover}
+          >
+            Browser Companion
+          </WorkInlineChip>
+          .
+        </p>
+      );
+
     case "audit-web":
       return (
         <p className="font-serif text-[15px] sm:text-[15.5px] text-zinc-700 dark:text-[#beb9ad] leading-[1.78]">
@@ -321,7 +358,7 @@ export function MinimalProjects() {
   const [expanded, setExpanded] = useState(false);
   const reducedMotion = useReducedMotion();
 
-  const targetSlugs = ["audit-web", "mkb-ridertrack", "naphix-resume", "assetlink"];
+  const targetSlugs = ["phierdl", "audit-web", "mkb-ridertrack", "naphix-resume", "assetlink"];
   const projects = targetSlugs
     .map((slug) => fullProjects.find((p) => p.slug === slug))
     .filter((p): p is FullProjectItem => Boolean(p));

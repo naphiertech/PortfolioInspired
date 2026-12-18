@@ -36,6 +36,11 @@ const MouseTourGuide = dynamic(
   { ssr: false }
 );
 
+const PortfolioGuideModal = dynamic(
+  () => import("@/features/portfolio-guide/PortfolioGuideModal").then((m) => m.PortfolioGuideModal),
+  { ssr: false }
+);
+
 export function AppOverlays() {
   const pathname = usePathname();
   const { mode, starsEnabled, gridEnabled } = usePresentationMode();
@@ -46,6 +51,7 @@ export function AppOverlays() {
     return (
       <>
         <ChatWidget />
+        <PortfolioGuideModal />
         <MouseTourGuide />
       </>
     );
@@ -68,7 +74,10 @@ export function AppOverlays() {
       {/* 5. Persistent Floating Navigation Dock */}
       <NavigationDock />
 
-      {/* 6. Autonomous Mouse Tour Guide System */}
+      {/* 6. Portfolio Field Guide Note & Re-open Trigger */}
+      <PortfolioGuideModal />
+
+      {/* 7. Autonomous Mouse Tour Guide System */}
       <MouseTourGuide />
     </>
   );

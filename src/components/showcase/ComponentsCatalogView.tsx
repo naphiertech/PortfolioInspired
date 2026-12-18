@@ -14,6 +14,7 @@ import { MinimalHeader } from "@/features/presentation-modes/modes/minimal/compo
 import { ebGaramond } from "@/features/presentation-modes/modes/minimal/fonts";
 import { EditorialDivider } from "@/components/EditorialDivider";
 import { useUISound } from "@/context/SoundContext";
+import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
 
 type FilterValue = "all" | ComponentCategory;
 
@@ -67,6 +68,7 @@ export function ComponentsCatalogView({
   const isFocus = mode === "focus";
   const isMinimal = mode === "minimal";
   const isArtisan = mode === "agent" || insideArtisanShell;
+  const showSnow = isDecemberSeason() && mode === "default" && !insideArtisanShell;
 
   const filteredItems = useMemo(() => {
     if (filter === "all") return COMPONENTS_CATALOG;
@@ -238,7 +240,7 @@ export function ComponentsCatalogView({
           <MarginHandNote visibilityClass={marginVisibility} />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-            {filteredItems.map((item) => (
+            {filteredItems.map((item, idx) => (
               <Link
                 key={item.slug}
                 href={`/components/${item.slug}`}
@@ -246,6 +248,7 @@ export function ComponentsCatalogView({
                 onClick={playClick}
                 className={cardClass}
               >
+                {showSnow && <SnowDriftCap variant="card" seed={idx} />}
                 <div className={thumbFrameClass}>
                   <ComponentThumbnail slug={item.slug} className="size-10" />
                 </div>

@@ -99,6 +99,15 @@ function ChatWidgetContent() {
     }
   };
 
+  useEffect(() => {
+    const handleOpenChat = () => {
+      playOpen();
+      setIsOpen(true);
+    };
+    window.addEventListener("portfolio:open-chat", handleOpenChat);
+    return () => window.removeEventListener("portfolio:open-chat", handleOpenChat);
+  }, [playOpen]);
+
   const handleSelectAI = async (service: AIService) => {
     playClick();
     // Copy prompt to clipboard for user convenience

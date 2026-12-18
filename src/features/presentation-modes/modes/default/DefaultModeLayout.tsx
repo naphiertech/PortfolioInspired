@@ -16,6 +16,7 @@ import {
   PolaroidGutter,
   RubberDuckGutter,
 } from "@/features/margin-easter-eggs";
+import { isDecemberSeason } from "@/features/december-snow";
 import { recommendations } from "@/lib/data";
 
 /**
@@ -26,6 +27,7 @@ import { recommendations } from "@/lib/data";
  * tech, experience, and certs, linking out to dedicated full routes.
  */
 export function DefaultModeLayout() {
+  const isDecember = isDecemberSeason();
   const hasApprovedRecommendations = recommendations.some(
     (rec) => rec.status === "approved" || (!rec.status && rec.quote)
   );
@@ -37,19 +39,19 @@ export function DefaultModeLayout() {
 
       {/* 3. Field Notes Index (Editorial Engineering Observations) */}
       <SnapSectionWrapper id="field-notes">
-        <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
+        <EditorialDivider variant="hatch" snowy={isDecember} snowSeed={0} className="my-3 sm:my-4" />
         <FieldNotesSection />
       </SnapSectionWrapper>
 
       {/* 4. Selected Projects (Top 3 Strongest) */}
       <SnapSectionWrapper id="recent-projects">
-        <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
+        <EditorialDivider variant="hatch" snowy={isDecember} snowSeed={1} className="my-3 sm:my-4" />
         <RecentProjects />
       </SnapSectionWrapper>
 
       {/* 5. Tech Stack (Curated High-Signal Preview) */}
       <SnapSectionWrapper id="tech-stack">
-        <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
+        <EditorialDivider variant="hatch" snowy={isDecember} snowSeed={2} className="my-3 sm:my-4" />
         <div className="relative">
           <TechStack />
           <RubberDuckGutter />
@@ -58,7 +60,7 @@ export function DefaultModeLayout() {
 
       {/* 6. Work Experience Timeline (Top 3 Recent Milestones) */}
       <SnapSectionWrapper id="experience">
-        <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
+        <EditorialDivider variant="hatch" snowy={isDecember} snowSeed={3} className="my-3 sm:my-4" />
         <div className="relative">
           <div className="content-auto">
             <ExperienceTimeline />
@@ -70,7 +72,7 @@ export function DefaultModeLayout() {
       {/* 8. Recommendations (Rendered only when real approved recommendations exist) */}
       {hasApprovedRecommendations && (
         <SnapSectionWrapper id="recommendations">
-          <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
+          <EditorialDivider variant="hatch" snowy={isDecember} snowSeed={0} className="my-3 sm:my-4" />
           <div className="content-auto">
             <Recommendations />
           </div>
@@ -79,13 +81,13 @@ export function DefaultModeLayout() {
 
       {/* 8.5 Reading Shelf (Books I keep coming back to) */}
       <SnapSectionWrapper id="reading-shelf">
-        <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
+        <EditorialDivider variant="hatch" snowy={isDecember} snowSeed={1} className="my-3 sm:my-4" />
         <ReadingShelf variant="default" />
       </SnapSectionWrapper>
 
       {/* 9. Compact Moments Gallery (4-Moment Preview) */}
       <SnapSectionWrapper id="gallery">
-        <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
+        <EditorialDivider variant="hatch" snowy={isDecember} snowSeed={2} className="my-3 sm:my-4" />
         <div className="relative">
           <div className="content-auto">
             <Gallery />
@@ -97,7 +99,7 @@ export function DefaultModeLayout() {
 
       {/* 10. Contact, Social & Memberships Matrix (Permanent - Never snapped) */}
       <div>
-        <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
+        <EditorialDivider variant="hatch" snowy={isDecember} snowSeed={3} className="my-3 sm:my-4" />
         <div className="content-auto">
           <FooterGrid />
         </div>

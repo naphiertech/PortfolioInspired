@@ -22,7 +22,7 @@ import { useUISound } from "@/context/SoundContext";
 import { useSnap } from "@/context/SnapContext";
 import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
 import dynamic from "next/dynamic";
-import { dockSpring, magneticSpring } from "@/lib/motion";
+import { magneticSpring } from "@/lib/motion";
 import { NAV_CURSOR_LABELS } from "@/lib/cursorConfig";
 
 const PresentationModeSwitcher = dynamic(
@@ -30,7 +30,9 @@ const PresentationModeSwitcher = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[54px] w-[54px] rounded-full bg-dock backdrop-blur-[16px] border border-border-hairline shadow-nav-dock flex items-center justify-center" aria-hidden="true" />
+      <div className="h-[48px] w-[48px] rounded-[12px] bg-dock backdrop-blur-[16px] border border-border-hairline shadow-nav-dock p-[5px] flex items-center justify-center" aria-hidden="true">
+        <div className="tactile-btn !w-full !h-full !p-0 !rounded-[7px]" />
+      </div>
     ),
   }
 );
@@ -68,9 +70,11 @@ function DeferredPresentationModeSwitcher() {
         type="button"
         aria-label="Change presentation view"
         title="Change view"
-        className="h-[54px] w-[54px] rounded-full bg-dock backdrop-blur-[16px] border border-border-hairline shadow-nav-dock flex items-center justify-center text-ink/80 opacity-90 transition-transform cursor-pointer"
+        className="group h-[48px] w-[48px] rounded-[12px] bg-dock backdrop-blur-[16px] border border-border-hairline shadow-nav-dock p-[5px] flex items-center justify-center cursor-pointer"
       >
-        <LayoutTemplate className="w-[18px] h-[18px] text-ink/80" />
+        <span className="tactile-btn !w-full !h-full !p-0 !rounded-[7px] flex items-center justify-center text-ink/80 group-hover:text-ink">
+          <LayoutTemplate className="w-[17px] h-[17px]" />
+        </span>
       </button>
     );
   }
@@ -209,7 +213,7 @@ function NavItemLink({
           ? { duration: 0 }
           : { type: "spring", stiffness: 380, damping: 32 },
       }}
-      className="overflow-hidden flex-shrink-0"
+      className={isSnapActive ? "overflow-hidden flex-shrink-0" : "flex-shrink-0"}
     >
       <Link
         ref={itemRef}
@@ -221,9 +225,9 @@ function NavItemLink({
         onTouchStart={() => router.prefetch(item.href)}
         onClick={onClick}
         data-cursor-label={NAV_CURSOR_LABELS[item.name]}
-        className={`flex flex-col items-center justify-center gap-1 px-1.5 sm:px-3 py-1 cursor-pointer relative group select-none transition-colors duration-150 ease-out ${
+        className={`tactile-btn group !h-9 !w-9 sm:!w-auto !px-0 sm:!px-2.5 !rounded-[7px] flex items-center justify-center shrink-0 cursor-pointer select-none outline-none focus-visible:ring-2 focus-visible:ring-ink/35 ${
           isActive
-            ? "text-ink font-semibold"
+            ? "!bg-surface-hover !border-ink/20 text-ink font-semibold"
             : "text-muted-foreground hover:text-ink font-medium"
         }`}
         aria-current={isActive ? "page" : undefined}
@@ -235,24 +239,26 @@ function NavItemLink({
               ? undefined
               : { x: springX, y: springY, scale: springScale }
           }
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.92 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
           transition={{ duration: 0.08 }}
-          className="flex flex-col items-center justify-center gap-1 pointer-events-none"
+          className="flex items-center justify-center pointer-events-none"
         >
-          {/* Icon with Active Dot Indicator */}
-          <div className="relative">
+          <span
+            className={`flex items-center justify-center shrink-0 transition-opacity duration-150 ${
+              isActive ? "opacity-100" : "opacity-75 group-hover:opacity-100"
+            }`}
+          >
             {item.icon}
-            {isActive && (
-              <motion.span
-                layoutId="dock-active-dot"
-                className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-brand"
-                transition={shouldReduceMotion ? { duration: 0 } : dockSpring}
-              />
-            )}
-          </div>
+          </span>
 
-          {/* Label */}
-          <span className="text-[9.5px] sm:text-[10px] font-sans leading-none tracking-tight whitespace-nowrap">
+          {/* Expanding Label Pill (active stays expanded on sm+; inactive expands on hover/focus) */}
+          <span
+            className={`hidden sm:inline-block overflow-hidden whitespace-nowrap font-sans text-xs tracking-tight transition-[max-width,opacity,margin] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none ${
+              isActive
+                ? "max-w-[96px] opacity-100 ml-1.5 font-semibold"
+                : "max-w-0 opacity-0 ml-0 font-medium group-hover:max-w-[96px] group-hover:opacity-100 group-hover:ml-1.5 group-focus-visible:max-w-[96px] group-focus-visible:opacity-100 group-focus-visible:ml-1.5"
+            }`}
+          >
             {item.name}
           </span>
         </motion.div>
@@ -265,27 +271,27 @@ const NAV_ITEMS: NavItem[] = [
   {
     name: "Home",
     href: "/",
-    icon: <Home className="w-[18px] h-[18px]" />,
+    icon: <Home className="w-4 h-4" />,
   },
   {
     name: "Experience",
     href: "/experience",
-    icon: <Briefcase className="w-[18px] h-[18px]" />,
+    icon: <Briefcase className="w-4 h-4" />,
   },
   {
     name: "Projects",
     href: "/projects",
-    icon: <FolderGit2 className="w-[18px] h-[18px]" />,
+    icon: <FolderGit2 className="w-4 h-4" />,
   },
   {
     name: "Notes",
     href: "/notes",
-    icon: <BookOpen className="w-[18px] h-[18px]" />,
+    icon: <BookOpen className="w-4 h-4" />,
   },
   {
     name: "Components",
     href: "/components",
-    icon: <Blocks className="w-[18px] h-[18px]" />,
+    icon: <Blocks className="w-4 h-4" />,
   },
 ];
 
@@ -453,7 +459,7 @@ export function NavigationDock() {
             ? { duration: 0 }
             : { type: "spring", stiffness: 380, damping: 32 },
         }}
-        className={`nav-dock flex items-center justify-center gap-0.5 sm:gap-1 z-40 ${
+        className={`nav-dock flex items-center justify-center gap-1 sm:gap-1.5 z-40 ${
           isFooterVisible ? "!pointer-events-none" : "pointer-events-auto"
         }`}
         aria-label="Bottom Quick Navigation"

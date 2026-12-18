@@ -10,9 +10,13 @@ import { ProjectMedia } from "@/components/ProjectMedia";
 import { EditorialDivider } from "@/components/EditorialDivider";
 import { useUISound } from "@/context/SoundContext";
 import { PROJECT_CURSOR_LABELS } from "@/lib/cursorConfig";
+import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
+import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
 
 export function ProjectsPageClient() {
   const { playHover, playClick } = useUISound();
+  const { mode } = usePresentationMode();
+  const showSnow = isDecemberSeason() && mode === "default";
 
   return (
     <div className="w-full select-none">
@@ -48,11 +52,12 @@ export function ProjectsPageClient() {
 
       {/* 2-Column Responsive CAD Project Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {fullProjects.map((project) => (
+        {fullProjects.map((project, idx) => (
           <article
             key={project.slug}
             className="cad-project-card group relative flex flex-col justify-between"
           >
+            {showSnow && <SnowDriftCap variant="card" seed={idx} />}
             {/* Full Card Clickable Link to Detail Page */}
             <Link
               href={`/projects/${project.slug}`}

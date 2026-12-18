@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
@@ -11,6 +12,8 @@ import { SectionHeader } from "./SectionHeader";
 import { ProjectStatusBadge } from "./ProjectStatusBadge";
 import { ProjectMedia } from "./ProjectMedia";
 import { useUISound } from "@/context/SoundContext";
+import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
+import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
 
 const ProjectsIsland = dynamic(
   () => import("./ProjectsIsland").then((m) => m.ProjectsIsland),
@@ -33,6 +36,9 @@ export function RecentProjects() {
   const { playHover, playClick } = useUISound();
   const shouldReduceMotion = useReducedMotion();
   const { active: creativeActive, effectiveMotion } = useCreativeMode();
+  const { mode } = usePresentationMode();
+  const pathname = usePathname();
+  const showSnow = isDecemberSeason() && mode === "default" && pathname === "/";
 
   return (
     <motion.section
@@ -59,7 +65,7 @@ export function RecentProjects() {
           variants={shouldReduceMotion ? undefined : staggeredGridVariants}
           className="grid grid-cols-1 sm:grid-cols-2 gap-3 relative z-10"
         >
-        {featuredProjects.map((project) => (
+        {featuredProjects.map((project, idx) => (
           <motion.div
             key={project.slug}
             variants={shouldReduceMotion ? undefined : gridItemVariants}
@@ -73,6 +79,7 @@ export function RecentProjects() {
               data-cursor-label={PROJECT_CURSOR_LABELS[project.slug] || "One of my full-stack projects."}
               className="cad-project-card group flex flex-col justify-between h-full cursor-pointer"
             >
+              {showSnow && <SnowDriftCap variant="card" seed={idx} />}
               {/* CAD Drafting Reticles (Four corner L-brackets revealing on hover) */}
               <div className="cad-reticle cad-reticle--tl" />
               <div className="cad-reticle cad-reticle--tr" />

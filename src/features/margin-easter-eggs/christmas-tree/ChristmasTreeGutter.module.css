@@ -1,0 +1,348 @@
+/* ============================================================================
+ * Pixel-Art Christmas Tree & Presents Margin Artifact Styles
+ * - Anchored past the outer right blueprint dashed guide (xl+), standing flush
+ *   on top of the Hero's horizontal hatched EditorialDivider gridline
+ * - Interactive light cycle (twinkle / steady / off) & bouncy pixel gifts
+ * ============================================================================ */
+
+.gridlineAnchor {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: calc(100% + 8.5rem);
+  z-index: 20;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .gridlineAnchor {
+    display: flex;
+  }
+}
+
+@media (min-width: 1400px) {
+  .gridlineAnchor {
+    left: calc(100% + 9.5rem);
+  }
+}
+
+@media (min-width: 1536px) {
+  .gridlineAnchor {
+    left: calc(100% + 11.5rem);
+  }
+}
+
+.stage {
+  position: relative;
+  width: 152px;
+  height: 218px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Soft ambient warm holiday aura behind tree when lights are on */
+.lightRig {
+  position: absolute;
+  inset: -44px -56px -20px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(0.84);
+  transition:
+    opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightRigActive {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lightRigLight {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(250, 204, 21, 0.14) 0%,
+    rgba(251, 191, 36, 0.05) 45%,
+    transparent 72%
+  );
+}
+
+.lightRigDark {
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(250, 204, 21, 0.22) 0%,
+    rgba(56, 189, 248, 0.09) 42%,
+    rgba(239, 68, 68, 0.04) 58%,
+    transparent 76%
+  );
+}
+
+.treeButton {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 152px;
+  height: 188px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+  border-radius: 10px;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.treeButton:hover {
+  transform: scale(1.03) translateY(-1px);
+}
+
+.treeButton:active {
+  transform: scale(0.97) translateY(1px);
+}
+
+.treeButton:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--text-ink);
+}
+
+.presentsButton {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 152px;
+  height: 52px;
+  margin-top: -22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  outline: none;
+  border-radius: 8px;
+  transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.presentsButton:hover {
+  transform: scale(1.04) translateY(-1px);
+}
+
+.presentsButton:active {
+  transform: scale(0.96) translateY(1px);
+}
+
+.presentsButton:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--text-ink);
+}
+
+.pixelSvg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.14));
+}
+
+/* ============================================================================
+ * Palette Tokens
+ * ============================================================================ */
+.themeLight {
+  --pine-deep: #144528;
+  --pine-mid: #1e6b3e;
+  --pine-hi: #2d8f53;
+  --trunk-body: #6e4829;
+  --trunk-shadow: #4a2e18;
+  --trunk-top: #3a2311;
+  --garland-color: #b45309;
+  --snow-body: #ffffff;
+  --snow-shade: #d9e6f4;
+  --snow-rim: #95acc6;
+  --star-outer: #d97706;
+  --star-core: #fde047;
+  --gift-red: #dc2626;
+  --gift-red-dark: #991b1b;
+  --gift-red-lid: #ef4444;
+  --gift-blue: #2563eb;
+  --gift-blue-dark: #1e40af;
+  --gift-blue-lid: #3b82f6;
+  --gift-cream: #fef3c7;
+  --gift-cream-dark: #d9c598;
+  --gift-cream-lid: #fffbeb;
+  --ribbon-gold: #facc15;
+  --ribbon-white: #ffffff;
+  --ribbon-red: #dc2626;
+}
+
+.themeDark {
+  --pine-deep: #113a21;
+  --pine-mid: #1b5c35;
+  --pine-hi: #287d48;
+  --trunk-body: #6b4628;
+  --trunk-shadow: #442b16;
+  --trunk-top: #331f0f;
+  --garland-color: #d97706;
+  --snow-body: #f1f6fc;
+  --snow-shade: #b9cfe6;
+  --snow-rim: #6c87a6;
+  --star-outer: #eab308;
+  --star-core: #fef08a;
+  --gift-red: #dc2626;
+  --gift-red-dark: #991b1b;
+  --gift-red-lid: #ef4444;
+  --gift-blue: #2563eb;
+  --gift-blue-dark: #1d4ed8;
+  --gift-blue-lid: #60a5fa;
+  --gift-cream: #fef3c7;
+  --gift-cream-dark: #cbb78b;
+  --gift-cream-lid: #fffbeb;
+  --ribbon-gold: #fde047;
+  --ribbon-white: #f8fafc;
+  --ribbon-red: #ef4444;
+}
+
+.pineDeep { fill: var(--pine-deep); }
+.pineMid { fill: var(--pine-mid); }
+.pineHighlight { fill: var(--pine-hi); }
+.trunkBody { fill: var(--trunk-body); }
+.trunkShadow { fill: var(--trunk-shadow); }
+.trunkTopShadow { fill: var(--trunk-top); }
+.garland { fill: var(--garland-color); opacity: 0.72; }
+.snowBody { fill: var(--snow-body); }
+.snowShade { fill: var(--snow-shade); }
+.snowRim { fill: var(--snow-rim); }
+.starOuter { fill: var(--star-outer); }
+.starCore { fill: var(--star-core); }
+
+.giftRedBody { fill: var(--gift-red); }
+.giftRedShadow { fill: var(--gift-red-dark); }
+.giftRedLid { fill: var(--gift-red-lid); }
+.giftBlueBody { fill: var(--gift-blue); }
+.giftBlueShadow { fill: var(--gift-blue-dark); }
+.giftBlueLid { fill: var(--gift-blue-lid); }
+.giftCreamBody { fill: var(--gift-cream); }
+.giftCreamShadow { fill: var(--gift-cream-dark); }
+.giftCreamLid { fill: var(--gift-cream-lid); }
+.giftGoldRibbon { fill: var(--ribbon-gold); }
+.giftWhiteRibbon { fill: var(--ribbon-white); }
+.giftRedRibbon { fill: var(--ribbon-red); }
+
+.bulbGold { fill: #fde047; }
+.bulbRed { fill: #ef4444; }
+.bulbCyan { fill: #38bdf8; }
+.bulbWhite { fill: #ffffff; }
+
+.sparkGold { fill: #fde047; }
+.sparkRed { fill: #f87171; }
+.sparkCyan { fill: #38bdf8; }
+
+/* ============================================================================
+ * Light States (Twinkle / Steady / Off)
+ * ============================================================================ */
+.lightsOff .bulbGold,
+.lightsOff .bulbRed,
+.lightsOff .bulbCyan,
+.lightsOff .bulbWhite {
+  fill: #64748b;
+  opacity: 0.55;
+}
+
+.lightsOff .starCore {
+  fill: #cbd5e1;
+}
+
+.lightsOff .starOuter {
+  fill: #94a3b8;
+}
+
+.lightsSteady .lightGroupA,
+.lightsSteady .lightGroupB {
+  opacity: 1;
+}
+
+.lightsTwinkle .lightGroupA {
+  animation: twinkleAlternating 1.4s steps(2) infinite;
+}
+
+.lightsTwinkle .lightGroupB {
+  animation: twinkleAlternating 1.4s steps(2) 0.7s infinite;
+}
+
+.lightsTwinkle .starGroup {
+  transform-origin: 34px 7px;
+  animation: starGlowPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkleAlternating {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes starGlowPulse {
+  0%, 100% {
+    opacity: 0.94;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* ============================================================================
+ * Present Click Bounce & Sparkle Burst
+ * ============================================================================ */
+.giftBounce {
+  transform-origin: 50% 18px;
+  animation: giftHop 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes giftHop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-4px) scale(1.06, 0.96);
+  }
+  70% {
+    transform: translateY(1px) scale(0.98, 1.03);
+  }
+}
+
+.giftSparkles {
+  opacity: 0;
+  animation: giftSparkleBurst 520ms ease-out forwards;
+}
+
+@keyframes giftSparkleBurst {
+  0% {
+    opacity: 1;
+    transform: translateY(3px) scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightsTwinkle .lightGroupA,
+  .lightsTwinkle .lightGroupB,
+  .lightsTwinkle .starGroup,
+  .giftBounce,
+  .giftSparkles {
+    animation: none !important;
+  }
+}

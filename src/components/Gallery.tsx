@@ -3,10 +3,13 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
 import { galleryImages } from "@/lib/data";
+import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
+import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
 import styles from "./Gallery.module.css";
 
 const MomentsEnvironment = dynamic(
@@ -69,6 +72,9 @@ export function Gallery() {
   const [mounted, setMounted] = useState(false);
   const { playOpen, playClose, playClick } = useUISound();
   const shouldReduceMotion = useReducedMotion();
+  const { mode } = usePresentationMode();
+  const pathname = usePathname();
+  const showSnow = isDecemberSeason() && mode === "default" && pathname === "/";
 
   useEffect(() => {
     setMounted(true);
@@ -196,15 +202,18 @@ export function Gallery() {
               playOpen();
               setActiveIdx(idx);
             }}
-            className={`relative rounded-lg overflow-hidden bg-surface border border-border-hairline group-hover:border-border cursor-pointer group shadow-2xs transition-colors duration-200 ${styles.card}`}
+            className={`relative cursor-pointer group ${styles.card}`}
           >
-            <Image
-              src={src}
-              alt={`Event photo ${idx + 1}`}
-              fill
-              sizes="(max-width: 639px) 45vw, 240px"
-              className="object-cover opacity-90 grayscale contrast-[1.03] transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0 group-hover:contrast-100"
-            />
+            {showSnow && <SnowDriftCap variant="gallery" seed={idx} />}
+            <div className="relative w-full h-full rounded-lg overflow-hidden bg-surface border border-border-hairline group-hover:border-border shadow-2xs transition-colors duration-200">
+              <Image
+                src={src}
+                alt={`Event photo ${idx + 1}`}
+                fill
+                sizes="(max-width: 639px) 45vw, 240px"
+                className="object-cover opacity-90 grayscale contrast-[1.03] transition-[filter,opacity] duration-300 group-hover:opacity-100 group-hover:grayscale-0 group-hover:contrast-100"
+              />
+            </div>
           </div>
         ))}
       </motion.div>

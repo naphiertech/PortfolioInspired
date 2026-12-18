@@ -11,6 +11,7 @@ const playedModesThisSession = new Set<string>();
 const TOUR_COOLDOWN_KEY = "naphier_tour_last_played";
 const ARTISAN_TOUR_COOLDOWN_KEY = "naphier_tour_artisan_last_played";
 const TOUR_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24-hour cooldown
+const PORTFOLIO_GUIDE_STORAGE_KEY = "naphier_portfolio_guide_seen_v1";
 
 interface TourStep {
   els?: () => HTMLElement[];
@@ -55,7 +56,7 @@ export function MouseTourGuide() {
 
     // Restrict tour guide to home page or direct artisan route
     const isValidRoute = pathname === "/" || pathname === "/artisan";
-    if (!isValidRoute || playedModesThisSession.has(modeKey)) {
+    if (!isValidRoute) {
       return;
     }
 
@@ -74,14 +75,15 @@ export function MouseTourGuide() {
       } catch {}
     }
 
+    let shouldAutoStart = !playedModesThisSession.has(modeKey);
     const isDev = process.env.NODE_ENV === "development";
-    if (!forceTour && !isDev) {
+    if (shouldAutoStart && !forceTour && !isDev) {
       try {
         const lastPlayed = localStorage.getItem(cooldownKey);
         if (lastPlayed) {
           const elapsed = Date.now() - parseInt(lastPlayed, 10);
           if (!isNaN(elapsed) && elapsed < TOUR_COOLDOWN_MS) {
-            return;
+            shouldAutoStart = false;
           }
         }
       } catch {}
@@ -946,11 +948,42 @@ export function MouseTourGuide() {
       run();
     }
 
-    // Automatically begin the tour on page load/refresh of the eligible view
-    playedModesThisSession.add(modeKey);
-    start();
+    let guideStartTimer: ReturnType<typeof setTimeout> | null = null;
+    let waitingForGuide = false;
+
+    const onGuideClosed = () => {
+      if (!waitingForGuide) return;
+      waitingForGuide = false;
+      guideStartTimer = setTimeout(() => {
+        playedModesThisSession.add(modeKey);
+        start();
+      }, 260);
+    };
+
+    if (shouldAutoStart) {
+      let guidePending = false;
+      if (typeof document !== "undefined") {
+        const isGuideOpen = document.body.dataset.portfolioGuideOpen === "true";
+        let hasSeenGuide = true;
+        try {
+          hasSeenGuide = localStorage.getItem(PORTFOLIO_GUIDE_STORAGE_KEY) === "true";
+        } catch {}
+        guidePending = isGuideOpen || (!forceTour && !hasSeenGuide);
+      }
+
+      if (guidePending) {
+        waitingForGuide = true;
+        window.addEventListener("portfolio:guide-closed", onGuideClosed, { once: true });
+      } else {
+        playedModesThisSession.add(modeKey);
+        start();
+      }
+    }
 
     return () => {
+      waitingForGuide = false;
+      if (guideStartTimer !== null) clearTimeout(guideStartTimer);
+      window.removeEventListener("portfolio:guide-closed", onGuideClosed);
       window.removeEventListener("thanos-snap-initiated", handleThanosSnap);
       window.removeEventListener("thanos-snapping-active", handleThanosSnap);
       window.removeEventListener("thanos-snap-completed", handleThanosComplete);

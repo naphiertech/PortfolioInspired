@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { ProfileFrameOverlay } from "./ProfileFrameOverlay";
 import NextImage from "next/image";
 import { useTheme } from "./ThemeProvider";
 import { ThemeToggle } from "./ThemeToggle";
 import { SoundToggle } from "./SoundToggle";
+import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
+import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
 import dynamic from "next/dynamic";
 
 const CreativeModeToggle = dynamic(
@@ -22,6 +25,7 @@ import { StatusBadge } from "./ProjectStatusBadge";
 import { CalBookingTrigger } from "./CalBookingModal";
 import { EditorialBio } from "./EditorialBio";
 import { RetroComputerWidget } from "@/features/retro-computer";
+import { ChristmasTreeGutter } from "@/features/margin-easter-eggs";
 import {
   AUTHOR_INFO,
   AVAILABILITY,
@@ -185,36 +189,42 @@ const SOCIAL_ACTIONS = [
 
 export function ProfileHeader() {
   const { resolvedTheme } = useTheme();
+  const { mode } = usePresentationMode();
+  const pathname = usePathname();
   const isDark = resolvedTheme === "dark";
+  const showSnow = isDecemberSeason() && mode === "default" && pathname === "/";
   return (
     <section data-creative-note="hero" className="relative w-full select-none mb-2 sm:mb-3">
       {/* Top Portfolio Visual Banner */}
-      <div className="group relative w-full h-44 sm:h-44 md:h-48 rounded-2xl overflow-hidden border border-border-hairline bg-surface/40 shadow-xs">
-        {/* Custom Header Background Image */}
-        <NextImage
-          src="/background-header/background.webp"
-          alt="Header Background"
-          fill
-          priority
-          fetchPriority="high"
-          sizes="(max-width: 768px) 100vw, 760px"
-          className="object-cover object-center grayscale transition-[filter] duration-500 ease-out group-hover:grayscale-0 hover:grayscale-0"
-        />
+      <div className="relative">
+        <div className="group relative w-full h-44 sm:h-44 md:h-48 rounded-2xl overflow-hidden border border-border-hairline bg-surface/40 shadow-xs">
+          {/* Custom Header Background Image */}
+          <NextImage
+            src="/background-header/background.webp"
+            alt="Header Background"
+            fill
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 768px) 100vw, 760px"
+            className="object-cover object-center grayscale transition-[filter] duration-500 ease-out group-hover:grayscale-0 hover:grayscale-0"
+          />
 
-        {/* Subtle Theme-Aware Bottom Vignette for Seamless Portrait Transition */}
-        <div className="absolute inset-0 bg-gradient-to-t from-page/80 via-transparent to-transparent z-10 pointer-events-none" />
+          {/* Subtle Theme-Aware Bottom Vignette for Seamless Portrait Transition */}
+          <div className="absolute inset-0 bg-gradient-to-t from-page/80 via-transparent to-transparent z-10 pointer-events-none" />
 
-        {/* Mobile-Only Floating Unified Instrument Strip (Top Right of Cover) */}
-        <div
-          data-creative-font-exempt
-          className="absolute top-2.5 right-2.5 z-20 inline-flex sm:hidden items-center h-7 p-[2px] rounded-[6px] bg-white/85 dark:bg-zinc-900/85 backdrop-blur-md border border-black/10 dark:border-white/15 shadow-xs gap-0.5"
-        >
-          <SoundToggle variant="embedded" />
-          <span className="w-px h-3.5 bg-border-hairline mx-0.5 flex-shrink-0" aria-hidden="true" />
-          <CreativeModeToggle variant="default" />
-          <span className="w-px h-3.5 bg-border-hairline mx-0.5 flex-shrink-0" aria-hidden="true" />
-          <ThemeToggle variant="default" />
+          {/* Mobile-Only Floating Unified Instrument Strip (Top Right of Cover) */}
+          <div
+            data-creative-font-exempt
+            className="absolute top-2.5 right-2.5 z-20 inline-flex sm:hidden items-center h-7 p-[2px] rounded-[6px] bg-white/85 dark:bg-zinc-900/85 backdrop-blur-md border border-black/10 dark:border-white/15 shadow-xs gap-0.5"
+          >
+            <SoundToggle variant="embedded" />
+            <span className="w-px h-3.5 bg-border-hairline mx-0.5 flex-shrink-0" aria-hidden="true" />
+            <CreativeModeToggle variant="default" />
+            <span className="w-px h-3.5 bg-border-hairline mx-0.5 flex-shrink-0" aria-hidden="true" />
+            <ThemeToggle variant="default" />
+          </div>
         </div>
+        {showSnow && <SnowDriftCap variant="banner" />}
       </div>
 
       {/* Profile Header Content Container */}
@@ -380,13 +390,16 @@ export function ProfileHeader() {
       </div>
 
       {/* Horizontal Structural Rail before Developer Profile Matrix */}
-      <EditorialDivider variant="hatch" className="mt-5 mb-3 sm:mt-6 sm:mb-4" />
+      <div className="relative mt-5 mb-3 sm:mt-6 sm:mb-4">
+        <EditorialDivider variant="hatch" snowy={showSnow} snowSeed={0} className="my-0" />
+        {showSnow && <ChristmasTreeGutter />}
+      </div>
 
       {/* Structured Developer Profile Matrix (Current Focus, Capabilities, Principles) */}
       <ProfileInfoBlock />
 
       {/* Horizontal Structural Rail before GitHub Graph */}
-      <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
+      <EditorialDivider variant="hatch" snowy={showSnow} snowSeed={1} className="my-3 sm:my-4" />
 
       {/* Real GitHub Contribution Graph */}
       <DeferredGithubContributions />

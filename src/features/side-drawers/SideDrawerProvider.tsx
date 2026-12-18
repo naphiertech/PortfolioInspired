@@ -72,6 +72,18 @@ export function SideDrawerProvider({ children }: { children: ReactNode }) {
     else openDrawer(drawer);
   }, [state.active, state.pending, closeDrawer, openDrawer]);
 
+  useEffect(() => {
+    const handleOpenDrawerEvent = (event: Event) => {
+      const custom = event as CustomEvent<{ drawer?: DrawerId }>;
+      const drawer = custom.detail?.drawer;
+      if (drawer === "music" || drawer === "resources") {
+        openDrawer(drawer);
+      }
+    };
+    window.addEventListener("portfolio:open-drawer", handleOpenDrawerEvent);
+    return () => window.removeEventListener("portfolio:open-drawer", handleOpenDrawerEvent);
+  }, [openDrawer]);
+
   const finishClose = useCallback((drawer: DrawerId) => {
     setState(previous => previous.closing === drawer
       ? { active: previous.pending, closing: null, pending: null }

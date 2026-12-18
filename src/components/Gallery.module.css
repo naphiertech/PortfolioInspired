@@ -24,7 +24,7 @@
   display: flex;
   gap: var(--card-gap);
   margin-top: calc(-22 * 100cqw / 696);
-  padding-block: 4px;
+  padding-block: 8px 4px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
 }

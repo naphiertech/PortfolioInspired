@@ -1,0 +1,41 @@
+/* ============================================================================
+ * Pixel-Art SnowDriftCap Theme Tokens
+ * Ensures crisp readability against both Light (#ffffff) and Dark (#0b0d0e)
+ * ============================================================================ */
+
+.cap {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  --snow-body: #ffffff;
+  --snow-mid: #dbe8f5;
+  --snow-rim: #9db4cd;
+  filter: drop-shadow(0 1px 0 rgba(125, 149, 176, 0.14));
+}
+
+:global(.dark) .cap,
+:global(html:not(.light)) .cap {
+  --snow-body: #f1f6fc;
+  --snow-mid: #bfd4ea;
+  --snow-rim: #708aa8;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.snowBody {
+  fill: var(--snow-body);
+}
+
+.snowMid {
+  fill: var(--snow-mid);
+}
+
+.snowRim {
+  fill: var(--snow-rim);
+}

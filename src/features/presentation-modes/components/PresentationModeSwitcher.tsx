@@ -300,13 +300,17 @@ export function PresentationModeSwitcher({
               aria-label="Change presentation view"
               title="Change view"
               data-perf-surface="glass"
-              className={`h-[54px] w-[54px] rounded-full bg-dock lg:backdrop-blur-[16px] border border-border-hairline shadow-nav-dock flex items-center justify-center text-ink/80 hover:text-ink hover:border-border hover:scale-105 active:scale-92 transition-[transform,background-color,border-color,color,box-shadow] duration-150 ease-out outline-none focus-visible:ring-2 focus-visible:ring-brand cursor-pointer ${
-                isOpen
-                  ? "border-ink/40 text-ink bg-surface shadow-md scale-105"
-                  : ""
+              className={`group h-[48px] w-[48px] rounded-[12px] bg-dock lg:backdrop-blur-[16px] border border-border-hairline shadow-nav-dock p-[5px] flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-ink/35 cursor-pointer transition-[border-color,box-shadow] duration-150 ${
+                isOpen ? "border-ink/35 shadow-md" : "hover:border-border"
               }`}
             >
-              <LayoutTemplate className="w-[18px] h-[18px] text-ink/80 transition-transform" />
+              <span
+                className={`tactile-btn !w-full !h-full !p-0 !rounded-[7px] flex items-center justify-center text-ink/80 group-hover:text-ink ${
+                  isOpen ? "!bg-surface-hover !border-ink/20 text-ink" : ""
+                }`}
+              >
+                <LayoutTemplate className="w-[17px] h-[17px] transition-transform" />
+              </span>
             </button>
           </>
         )}

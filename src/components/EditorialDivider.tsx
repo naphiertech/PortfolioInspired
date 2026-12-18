@@ -1,11 +1,18 @@
+"use client";
+
 import React from "react";
+import { usePathname } from "next/navigation";
 import { GridReticle, ReticleVariant } from "./GridReticle";
+import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
+import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
 
 interface EditorialDividerProps {
   className?: string;
   withCrosshairs?: boolean;
   reticleVariant?: ReticleVariant;
   variant?: "line" | "hatch";
+  snowy?: boolean;
+  snowSeed?: number;
 }
 
 /**
@@ -21,7 +28,14 @@ export function EditorialDivider({
   withCrosshairs = true,
   reticleVariant = "cross",
   variant = "hatch",
+  snowy,
+  snowSeed = 0,
 }: EditorialDividerProps) {
+  const { mode } = usePresentationMode();
+  const pathname = usePathname();
+  const shouldShowSnow =
+    snowy ?? (isDecemberSeason() && mode === "default" && pathname !== "/artisan");
+
   if (variant === "hatch") {
     return (
       <div
@@ -37,6 +51,7 @@ export function EditorialDivider({
             transform: "translateX(-50%)",
           }}
         />
+        {shouldShowSnow && <SnowDriftCap variant="divider" seed={snowSeed} />}
       </div>
     );
   }

@@ -6,6 +6,12 @@ import { usePresentationMode } from "@/features/presentation-modes/context/Prese
 import { SnapRouteGuard } from "@/components/SnapRouteGuard";
 import dynamic from "next/dynamic";
 import { TechnicalGrid } from "@/components/TechnicalGrid";
+import { isDecemberSeason } from "@/features/december-snow";
+
+const DecemberSnowCanvas = dynamic(
+  () => import("@/features/december-snow/DecemberSnowCanvas").then((m) => m.DecemberSnowCanvas),
+  { ssr: false }
+);
 
 const VisitorPresence = dynamic(
   () => import("@/components/VisitorPresence").then((m) => m.VisitorPresence),
@@ -168,6 +174,7 @@ export function PortfolioShell({ children }: PortfolioShellProps) {
       {/* Keep one player and resources toolbox across Default routes; leaving Default unmounts them. */}
       {mode === "default" && pathname !== "/artisan" && (
         <>
+          {isDecemberSeason() && <DecemberSnowCanvas />}
           <MusicEdgeDrawer />
           <ResourcesEdgeDrawer />
         </>

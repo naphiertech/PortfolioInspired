@@ -46,6 +46,7 @@ export function PortfolioGuideModal() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [isArtisanSidebarOpen, setIsArtisanSidebarOpen] = useState(false);
 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -139,6 +140,17 @@ export function PortfolioGuideModal() {
     window.addEventListener("portfolio:open-guide", handleOpenEvent);
     return () => window.removeEventListener("portfolio:open-guide", handleOpenEvent);
   }, [openGuide]);
+
+  // Keep the bottom-left trigger clear of Artisan's docked sidebar theme toggle on xl+.
+  useEffect(() => {
+    setIsArtisanSidebarOpen(document.body.dataset.artisanSidebarOpen === "true");
+    const handleSidebarState = (event: Event) => {
+      const detail = (event as CustomEvent<{ open?: boolean }>).detail;
+      setIsArtisanSidebarOpen(Boolean(detail?.open));
+    };
+    window.addEventListener("artisan-sidebar-state", handleSidebarState);
+    return () => window.removeEventListener("artisan-sidebar-state", handleSidebarState);
+  }, []);
 
   // Sync body dataset & clean up if unmounted while open
   useEffect(() => {
@@ -279,20 +291,26 @@ export function PortfolioGuideModal() {
   return (
     <>
       {/* Subtle floating monochrome tactile re-open button */}
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => openGuide(true)}
-        onMouseEnter={playHover}
-        aria-label="Open portfolio field guide"
-        aria-haspopup="dialog"
-        aria-expanded={isOpen}
-        title="Portfolio guide"
-        data-cursor-label="Quick portfolio guide."
-        className={`fixed z-[45] tactile-btn !w-9 !h-9 !p-0 !rounded-[8px] flex items-center justify-center text-muted-foreground hover:text-ink cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ink/40 ${triggerPositionClass}`}
+      <div
+        className={`fixed z-[45] transition-transform duration-[340ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none ${triggerPositionClass} ${
+          isArtisan && isArtisanSidebarOpen ? "xl:translate-x-[260px]" : ""
+        }`}
       >
-        <HelpCircle className="w-4 h-4" aria-hidden="true" />
-      </button>
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => openGuide(true)}
+          onMouseEnter={playHover}
+          aria-label="Open portfolio field guide"
+          aria-haspopup="dialog"
+          aria-expanded={isOpen}
+          title="Portfolio guide"
+          data-cursor-label="Quick portfolio guide."
+          className="tactile-btn !w-9 !h-9 !p-0 !rounded-[8px] flex items-center justify-center text-muted-foreground hover:text-ink cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ink/40"
+        >
+          <HelpCircle className="w-4 h-4" aria-hidden="true" />
+        </button>
+      </div>
 
       {/* Portaled Monochrome Editorial Field Guide Modal */}
       {mounted &&

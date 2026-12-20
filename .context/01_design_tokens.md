@@ -10,15 +10,15 @@
 
 | Token | Value | Purpose |
 | :--- | :--- | :--- |
-| `--bg-page` | `#0b0d0e` | Deep obsidian canvas background |
-| `--bg-surface` | `#1a1b1c` | Bento card and widget surface background |
-| `--bg-surface-hover` | `#222426` | Card hover elevation state |
-| `--bg-dock` | `rgba(26, 27, 28, 0.75)` | Translucent floating navigation dock |
-| `--bg-muted` | `#27272a` | Secondary action buttons, badge backdrops |
+| `--bg-page` | `#141416` | Soft graphite canvas background |
+| `--bg-surface` | `#1d1d20` | Bento card and widget surface background |
+| `--bg-surface-hover` | `#252529` | Card hover elevation state |
+| `--bg-dock` | `rgba(29, 29, 32, 0.78)` | Translucent floating navigation dock |
+| `--bg-muted` | `#2b2b30` | Secondary action buttons, badge backdrops |
 | `--text-ink` | `#fafafa` | Primary headline typography |
 | `--text-body` | `#d4d4d8` | Body copy and descriptive paragraphs |
 | `--text-muted` | `#9ca3af` | Metadata, timestamps, captions |
-| `--text-faint` | `#80808a` | Micro-labels, version hashes, subtle indicators |
+| `--text-faint` | `#8a8a94` | Micro-labels, version hashes, subtle indicators |
 | `--border-hairline` | `rgba(255, 255, 255, 0.08)` | Subtly etched container borders |
 | `--border-dashed` | `rgba(255, 255, 255, 0.12)` | Technical blueprint layout division lines |
 | `--border-reticle` | `rgba(255, 255, 255, 0.9)` | Precision target crosshairs on interactive nodes |

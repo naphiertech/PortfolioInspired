@@ -213,6 +213,27 @@ export function ArtisanPortfolioLayout({
     setIsSidebarOpen((prev) => !prev);
   }, [isSidebarOpen, activeTab]);
 
+  // Broadcast Artisan sidebar state so global overlays (e.g. guide trigger) stay clear of sidebar controls.
+  useEffect(() => {
+    if (isSidebarOpen) {
+      document.body.dataset.artisanSidebarOpen = "true";
+    } else {
+      delete document.body.dataset.artisanSidebarOpen;
+    }
+    window.dispatchEvent(
+      new CustomEvent("artisan-sidebar-state", { detail: { open: isSidebarOpen } })
+    );
+  }, [isSidebarOpen]);
+
+  useEffect(() => {
+    return () => {
+      delete document.body.dataset.artisanSidebarOpen;
+      window.dispatchEvent(
+        new CustomEvent("artisan-sidebar-state", { detail: { open: false } })
+      );
+    };
+  }, []);
+
   // Lock desktop Home to a single screen when sidebar is closed (Image 1 split);
   // unlock vertical scrolling when sidebar opens (compressed stacked Image 2 flow) or on mobile/sub-tabs.
   useEffect(() => {

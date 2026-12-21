@@ -29,14 +29,14 @@ import { useCreativeMode } from "@/features/creative-mode";
 // Compact disclosure copy; full experience descriptions remain in the shared data.
 const disclosureHighlights: Record<string, string[]> = {
   PRESENT: [
-    "Full-stack apps with Next.js, React, TypeScript, and Supabase.",
-    "MKBRiderTrack: attendance, logistics, and biometric verification.",
-    "Naphix Résumé: live A4 previews and dual export.",
-    "Responsive interfaces, role-based access, and REST/Edge APIs.",
+    "Full-stack web apps, desktop software, and dev tooling.",
+    "MKBRiderTrack: capstone logistics & biometric attendance.",
+    "PhierDL (Rust/Tauri v2), AUDIT/WEB, and Naphix Résumé.",
+    "UI systems, RBAC, local-first storage, and REST/Edge APIs.",
   ],
   "2025": [
-    "Relational schemas and migrations with PostgreSQL and Prisma.",
-    "AssetLink: QR-based asset tracking and maintenance.",
+    "Schemas and migrations across 3 academic backend systems.",
+    "AssetLink: QR-based school asset tracking and maintenance.",
     "RLS, token authentication, and transaction safety.",
     "Modular REST APIs with Node.js, Express, and FastAPI.",
   ],
@@ -81,7 +81,7 @@ export function ExperienceTimeline() {
   };
 
   const getIcon = (role: string) => {
-    if (role.includes("Full-Stack")) {
+    if (role.includes("Software") || role.includes("Full-Stack")) {
       return <Layers className="w-3.5 h-3.5 sm:w-4 sm:h-4" />;
     }
     if (role.includes("Backend")) {

@@ -49,25 +49,25 @@ export const HERO_DATA: HeroData = {
 
 export const EXPERIENCE_DATA: ExperienceItem[] = [
   {
-    title: "Full-Stack Developer",
+    title: "Software Developer",
     timeline: "2025 - Present",
-    company: "Personal & Open Source Projects",
+    company: "Independent & Capstone Projects",
     description:
-      "Engineering full-stack architectures combining Next.js, React, and TypeScript with Supabase PostgreSQL backends. Building production-grade apps including MKBRiderTrack (logistics with biometric attendance) and Naphix Résumé (split-screen ISO A4 builder).",
+      "Building end-to-end software across full-stack web apps, desktop tools, and developer utilities with Next.js, TypeScript, Supabase, and Rust. Notable builds include MKBRiderTrack (capstone logistics & biometric attendance), PhierDL (Rust/Tauri v2 downloader), AUDIT/WEB, and Naphix Résumé.",
     hasProjectLink: true,
   },
   {
     title: "Backend & Systems Developer",
     timeline: "2024 - 2025",
-    company: "Technical Practice & System Projects",
+    company: "Academic & School Projects",
     description:
-      "Architected relational schemas, PostgreSQL migrations, and Row-Level Security (RLS) policies on Supabase. Engineered data workflows for AssetLink (QR-based school asset management) and modular RESTful API endpoints.",
+      "Designed relational schemas, PostgreSQL migrations, and Row-Level Security (RLS) policies across 3 academic backend systems. Engineered backend data workflows for AssetLink (QR-based school asset management) and modular RESTful API endpoints.",
     hasProjectLink: true,
   },
   {
     title: "Front-End Developer",
     timeline: "2023 - 2024",
-    company: "UI Engineering & Web Practice",
+    company: "Self-Directed & UI Practice",
     description:
       "Engineered responsive, accessible single-page web applications using modern React, TypeScript, and Tailwind CSS. Built MovieStream with fluid animations, debounced search caching, and live TMDB API integrations.",
     hasProjectLink: true,

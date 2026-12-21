@@ -44,6 +44,7 @@ const circuitPairings = [
   ["Python", "FastAPI", "PostgreSQL"],
   ["Supabase", "PostgreSQL", "React"],
   ["Prisma", "PostgreSQL", "TypeScript"],
+  ["Rust", "Tokio", "Tauri v2", "SQLite", "React", "TypeScript", "Tailwind CSS"],
 ];
 type CircuitSelection = { category: string; tech?: string };
 

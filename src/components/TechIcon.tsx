@@ -10,6 +10,10 @@ import {
   SiPython,
   SiRust,
   SiTauri,
+  SiTokio,
+  SiDeno,
+  SiFfmpeg,
+  SiGooglechrome,
   SiGo,
   SiCplusplus,
   SiSharp,
@@ -100,7 +104,7 @@ import {
 } from "react-icons/si";
 import { RiOpenaiFill } from "react-icons/ri";
 import { VscVscode } from "react-icons/vsc";
-import { LuQrCode } from "react-icons/lu";
+import { LuQrCode, LuDownload } from "react-icons/lu";
 
 const ZustandIcon: IconType = (props) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
@@ -137,6 +141,9 @@ const ICON_REGISTRY: Record<string, IconConfig> = {
   rust: { component: SiRust, color: "#DEA584" },
   tauri: { component: SiTauri, color: "#24C8D8" },
   tauriv2: { component: SiTauri, color: "#24C8D8" },
+  tokio: { component: SiTokio, isThemeAware: true },
+  deno: { component: SiDeno, isThemeAware: true },
+  manifestv3: { component: SiGooglechrome, color: "#4285F4" },
   go: { component: SiGo, color: "#00ADD8" },
   golang: { component: SiGo, color: "#00ADD8" },
   cplusplus: { component: SiCplusplus, color: "#00599C" },
@@ -287,6 +294,8 @@ const ICON_REGISTRY: Record<string, IconConfig> = {
   linux: { component: SiLinux, color: "#FCC624" },
   postman: { component: SiPostman, color: "#FF6C37" },
   figma: { component: SiFigma, color: "#F24E1E" },
+  ffmpeg: { component: SiFfmpeg, color: "#007808" },
+  ytdlp: { component: LuDownload, color: "#FF0000" },
 };
 
 function resolveTechIconConfig(name: string): { isVsCode: true } | { isVsCode: false; config: IconConfig | undefined } {

@@ -690,6 +690,8 @@ export const techSections: TechSection[] = [
       "Flutter",
       "Dart",
       "Capacitor",
+      "Tauri v2",
+      "Manifest V3",
     ],
   },
   {
@@ -703,6 +705,9 @@ export const techSections: TechSection[] = [
       "FastAPI",
       "GraphQL",
       "Prisma",
+      "Rust",
+      "Tokio",
+      "Deno",
     ],
   },
   {
@@ -711,6 +716,7 @@ export const techSections: TechSection[] = [
       "Supabase",
       "MySQL",
       "PostgreSQL",
+      "SQLite",
       "MongoDB",
       "Firebase",
     ],
@@ -746,6 +752,8 @@ export const techSections: TechSection[] = [
       "VS Code",
       "Postman",
       "Vercel",
+      "FFmpeg",
+      "yt-dlp",
     ],
   },
 ];
@@ -1062,37 +1070,39 @@ export function getVerifyPlatformLabel(cert: CertificationItem): string {
 
 export const experiences: ExperienceItem[] = [
   {
-    role: "Full-Stack Developer",
-    company: "Student Developer · Personal Projects",
+    role: "Software Developer",
+    company: "Student Developer · Independent & Capstone Projects",
     year: "2025 - Present",
     yearNode: "PRESENT",
     isCurrent: true,
     description:
-      "Building web & mobile applications, solving real problems, and learning every day.",
+      "Building full-stack web apps, desktop software, and developer tooling independently and for capstone work.",
     details: [
-      "Engineering full-stack architectures combining Next.js, React, and TypeScript with Supabase backends.",
-      "Developing MKBRiderTrack (workforce attendance & logistics platform with biometric verification).",
-      "Building Naphix Résumé (split-screen résumé workspace with real-time ISO A4 preview & dual export).",
-      "Implementing responsive UI systems, role-based access control, and scalable REST/Edge API pipelines.",
+      "Building end-to-end software across web, desktop, and developer tooling using Next.js, TypeScript, Supabase, and Rust.",
+      "Built MKBRiderTrack (capstone workforce attendance & logistics platform with biometric verification).",
+      "Built PhierDL (Rust/Tauri v2 desktop download manager), AUDIT/WEB (Playwright & axe-core inspection workbench), and Naphix Résumé.",
+      "Designing responsive UI systems, role-based access control, local-first storage, and REST/Edge API pipelines.",
     ],
-    technologies: ["Next.js", "React 18", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    technologies: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Rust", "Tauri v2", "Tailwind CSS"],
     projects: [
-      { title: "MKBRiderTrack", href: "/projects/mkbridertrack" },
+      { title: "MKBRiderTrack", href: "/projects/mkb-ridertrack" },
+      { title: "PhierDL", href: "/projects/phierdl" },
+      { title: "AUDIT/WEB", href: "/projects/audit-web" },
       { title: "Naphix Résumé", href: "/projects/naphix-resume" },
     ],
   },
   {
     role: "Backend Developer",
-    company: "Technical Practice & System Projects",
+    company: "Academic & School Projects",
     year: "2024 - 2025",
     yearNode: "2025",
     description:
-      "Focused on building scalable APIs, databases, and server-side logic.",
+      "Built backend logic, relational databases, and APIs across 3 academic backend systems.",
     details: [
-      "Designed relational schemas and database migrations with PostgreSQL, Supabase, and Prisma ORM.",
+      "Designed relational schemas and database migrations with PostgreSQL, Supabase, and Prisma ORM across 3 school backend systems.",
       "Architected backend and data flows for AssetLink, a QR-based school asset tracking and maintenance platform.",
       "Implemented Row-Level Security (RLS) policies, token-based authentication, and transaction safety.",
-      "Practiced building modular RESTful endpoints with Node.js, Express, and Python FastAPI.",
+      "Built modular RESTful endpoints with Node.js, Express, and Python FastAPI.",
     ],
     technologies: ["Node.js", "Express.js", "PostgreSQL", "Supabase", "Prisma", "REST APIs"],
     projects: [
@@ -1101,7 +1111,7 @@ export const experiences: ExperienceItem[] = [
   },
   {
     role: "Front-End Developer",
-    company: "UI Engineering & Web Practice",
+    company: "Self-Directed & UI Practice",
     year: "2023 - 2024",
     yearNode: "2024",
     description:

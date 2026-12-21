@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AUTHOR_INFO, AVAILABILITY, SOCIAL_PROFILES } from "@/lib/siteConfig";
 import { CalBookingTrigger } from "@/components/CalBookingModal";
 import { EditorialBio } from "@/components/EditorialBio";
+import { RotatingRole } from "@/components/RotatingRole";
 
 /**
  * MinimalIntro
@@ -37,7 +38,7 @@ export function MinimalIntro() {
             {AUTHOR_INFO.name}
           </h1>
           <p className="font-serif text-sm sm:text-base text-zinc-600 dark:text-[#9e998e] mt-0.5">
-            {AUTHOR_INFO.jobTitle}
+            <RotatingRole mode="title" />
           </p>
         </div>
       </div>

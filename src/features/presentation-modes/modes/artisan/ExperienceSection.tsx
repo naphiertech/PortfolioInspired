@@ -15,6 +15,7 @@ import {
   LuDatabase,
   LuPalette,
   LuChevronDown,
+  LuDownload,
 } from "react-icons/lu";
 import {
   SiHtml5,
@@ -54,6 +55,13 @@ import {
   SiGithub,
   SiPostman,
   SiVercel,
+  SiRust,
+  SiTauri,
+  SiTokio,
+  SiDeno,
+  SiSqlite,
+  SiFfmpeg,
+  SiGooglechrome,
 } from "react-icons/si";
 import { FaReact, FaDocker } from "react-icons/fa6";
 import { RiSupabaseFill, RiOpenaiFill } from "react-icons/ri";
@@ -127,6 +135,14 @@ const SKILL_ICONS: Record<string, IconType> = {
   "VS Code": VscVscode,
   Postman: SiPostman,
   Vercel: SiVercel,
+  Rust: SiRust,
+  "Tauri v2": SiTauri,
+  Tokio: SiTokio,
+  Deno: SiDeno,
+  SQLite: SiSqlite,
+  "Manifest V3": SiGooglechrome,
+  FFmpeg: SiFfmpeg,
+  "yt-dlp": LuDownload,
 };
 
 const LEARNING_MARKERS = new Set([

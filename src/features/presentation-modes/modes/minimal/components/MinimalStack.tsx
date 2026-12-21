@@ -6,7 +6,7 @@ import { TechIcon } from "@/components/TechIcon";
 import { techSections } from "@/lib/data";
 import styles from "./MinimalStack.module.css";
 
-const languages = new Set(["HTML5", "CSS3", "JavaScript", "TypeScript", "Dart", "PHP", "Python"]);
+const languages = new Set(["HTML5", "CSS3", "JavaScript", "TypeScript", "Dart", "PHP", "Python", "Rust"]);
 const platforms = new Set(["Docker", "Jenkins", "GitHub Actions", "Vercel"]);
 const catalog = new Set(techSections.flatMap(group => group.items));
 const itemsIn = (title: string) => techSections.find(group => group.title === title)?.items ?? [];

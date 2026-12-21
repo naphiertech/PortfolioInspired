@@ -11,19 +11,19 @@ interface TechGroup {
 const techGroups: TechGroup[] = [
   {
     domain: "Frontend & UI",
-    items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Vue.js", "Flutter"],
+    items: ["TypeScript", "JavaScript", "React", "Next.js", "Tailwind CSS", "Vue.js", "Flutter", "Tauri v2", "Manifest V3"],
   },
   {
     domain: "Backend & APIs",
-    items: ["Node.js", "Express.js", "Python", "FastAPI", "PHP", "Laravel", "Prisma"],
+    items: ["Node.js", "Express.js", "Python", "FastAPI", "PHP", "Laravel", "Prisma", "Rust", "Tokio", "Deno"],
   },
   {
     domain: "Databases & Storage",
-    items: ["PostgreSQL", "Supabase", "MySQL", "MongoDB", "Firebase"],
+    items: ["PostgreSQL", "Supabase", "MySQL", "SQLite", "MongoDB", "Firebase"],
   },
   {
     domain: "DevOps & Tools",
-    items: ["Docker", "Git", "GitHub Actions", "Vercel", "Gemini", "Claude", "VS Code"],
+    items: ["Docker", "Git", "GitHub Actions", "Vercel", "Gemini", "Claude", "VS Code", "FFmpeg", "yt-dlp"],
   },
 ];
 

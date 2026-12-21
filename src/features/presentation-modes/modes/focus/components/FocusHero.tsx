@@ -7,6 +7,7 @@ import { FaGithub as Github, FaLinkedin as Linkedin, FaInstagram as Instagram } 
 import { LocalTime } from "@/components/LocalTime";
 import { ProfileFrameOverlay } from "@/components/ProfileFrameOverlay";
 import { StatusBadge } from "@/components/ProjectStatusBadge";
+import { RotatingRole } from "@/components/RotatingRole";
 import styles from "./FocusHero.module.css";
 import {
   AUTHOR_INFO,
@@ -28,7 +29,9 @@ export function FocusHero() {
             <span className={styles.firstName}>{AUTHOR_INFO.shortName}</span>
             <span className={styles.surname}>{surname}</span>
           </h1>
-          <p className={styles.role}>{AUTHOR_INFO.jobTitle}</p>
+          <p className={styles.role}>
+            <RotatingRole mode="title" />
+          </p>
           <p data-creative-note="about" data-guide="about" className={styles.bio}>{SITE_DEFAULT_DESCRIPTION}</p>
           <div className="mt-4">
             <StatusBadge status="available" label={AVAILABILITY.openTo} size="sm" />

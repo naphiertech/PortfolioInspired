@@ -33,6 +33,7 @@ import { CertificationPreviewModal } from "./CertificationCard";
 import { ArtisanOverviewSections } from "./ArtisanOverviewSections";
 import { ArtisanGithubContributions } from "./ArtisanGithubContributions";
 import { HERO_DATA } from "./data";
+import { RotatingRole } from "@/components/RotatingRole";
 import {
   certifications,
   CertificationItem,
@@ -168,7 +169,7 @@ export function HeroSection({
                 <span className="block font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground mb-1">
                   {SITE_NAME}
                 </span>
-                <span>{HERO_DATA.title}</span>
+                <RotatingRole mode="title" />
               </h1>
             ) : (
               <p className="text-3xl sm:text-4xl md:text-5xl leading-tight font-semibold font-serif tracking-tight text-foreground min-h-[2.25rem] sm:min-h-[2.75rem] lg:min-h-0">

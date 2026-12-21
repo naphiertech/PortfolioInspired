@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
-import { Code2, Monitor, Rocket, Smartphone, Sparkles } from "lucide-react";
+import { Monitor, Rocket, Smartphone, Sparkles } from "lucide-react";
 import { SiClaude, SiCursor, SiGooglegemini } from "react-icons/si";
 import { RiOpenaiFill } from "react-icons/ri";
 import { useUISound } from "@/context/SoundContext";
+import { RotatingRole } from "@/components/RotatingRole";
 
 interface EditorialBioProps {
   variant: "standard" | "minimal";
@@ -85,7 +86,7 @@ function InlineChip({
  * micro-motion, and an interactive fanned monochrome AI sticker deck.
  */
 export function EditorialBio({ variant, className = "" }: EditorialBioProps) {
-  const { playHover } = useUISound();
+  const { playHover, playClick } = useUISound();
   const isMinimal = variant === "minimal";
 
   const wrapperClass = isMinimal
@@ -108,15 +109,12 @@ export function EditorialBio({ variant, className = "" }: EditorialBioProps) {
     <div data-creative-note="about" data-guide="about" className={`${wrapperClass} ${className}`}>
       <p>
         I&apos;m an IT student and{" "}
-        <InlineChip
-          variant={variant}
-          icon={<Code2 className="w-3 h-3" />}
-          chipHoverClass="hover:-translate-y-[1.5px] hover:-rotate-[1deg]"
-          iconHoverClass="group-hover/chip:scale-110"
+        <RotatingRole
+          mode="chip"
+          chipVariant={variant}
           onHover={playHover}
-        >
-          full-stack
-        </InlineChip>{" "}
+          onCycle={playClick}
+        />{" "}
         developer. I turn ideas into practical{" "}
         <InlineChip
           variant={variant}

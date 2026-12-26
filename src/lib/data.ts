@@ -164,6 +164,76 @@ export const projectStatusConfig: Record<
 // Single Source of Truth: All Featured & Side Projects
 export const fullProjects: FullProjectItem[] = [
   {
+    slug: "bezell",
+    title: "Bezell",
+    category: "Desktop Application",
+    year: "2026",
+    image: "/projects/bezell.webp",
+    color: "bg-[#f8f8f7]",
+    role: "Creator & Systems Developer",
+    client: "Open Source Project",
+    tags: ["Rust", "Tauri v2", "TypeScript", "React", "SQLite"],
+    overview:
+      "Bezell is a free, source-available Dynamic Island for Windows 10 & 11 built natively in Rust and Tauri v2 with 12 local-first widgets, live hardware HUDs, and zero telemetry.",
+    fullDescription:
+      "Bezell is a calm, always-within-reach liquid island docked to any edge of your Windows 10 & 11 screen. Powered natively by Rust (Tauri v2, Win32, WinRT, WASAPI, and local SQLite) with a shared React + TypeScript island UI and interactive Next.js companion simulator, it brings 12 reorderable native widgets — including cross-source Now Playing with synced lyrics, Focus Timer & Zen Mode, per-app WASAPI Volume Mixer, Quick Controls & screen eyedropper, keyless Open-Meteo Weather, System Vitals, Clipboard History, Coding Agents detection, and bidirectional OLE drag-and-drop Files Shelf — plus transient Windows hardware HUDs on a click-through 60–360Hz+ transparent canvas with 0% idle CPU.",
+    gallery: ["/projects/bezell-1.webp", "/projects/bezell-2.webp"],
+    designScreens: [
+      "/projects/bezell.webp",
+      "/projects/bezell-1.webp",
+      "/projects/bezell-2.webp",
+    ],
+    techStack: [
+      "Rust",
+      "Tauri v2",
+      "TypeScript",
+      "React",
+      "SQLite",
+      "Next.js",
+      "Win32 / WinRT",
+      "WASAPI",
+    ],
+    features: [
+      "12 individually toggleable, reorderable local-first widgets: Now Playing (SMTC + synced lyrics), Quick Controls & eyedropper, Focus Timer & Zen Mode, Volume Mixer, Weather, System Vitals, Clipboard history, Notes, World Clock, Inbox, Coding Agents, and Files Shelf",
+      "Live Windows hardware HUDs for Bluetooth headset connect & battery, AC charging, display brightness, Caps/Num Lock, and camera/microphone privacy alerts with browser call-site detection",
+      "Fixed transparent click-through canvas at 60–360Hz+ with tiered Visible / Maximized / Fullscreen auto-hide per monitor and Windows Focus Assist / Do Not Disturb awareness",
+      "Bidirectional native Windows OLE (CF_HDROP) Files Shelf drag-and-drop between Explorer, Discord, Chrome, and Slack, plus native Win32 RegisterHotKey global shortcut",
+      "Fractional DPI sharpness (125%–200% DirectWrite sub-pixel demotion), live monitor re-anchoring, on-demand telemetry polling, and 0% idle CPU footprint",
+      "100% local-first SQLite persistence in %LOCALAPPDATA%\\Bezell with zero accounts, zero cloud sync, and zero telemetry, paired with an interactive Next.js web simulator",
+    ],
+    technicalDecisions: [
+      {
+        title: "Why a native Rust (Win32 / WinRT / WASAPI) backend inside Tauri v2?",
+        description:
+          "Interacting directly with Windows SMTC media sessions, per-app WASAPI audio streams, OLE CF_HDROP drag-and-drop, global hotkeys, and per-monitor click-through window geometry requires low-level OS APIs with minimal memory and 0% idle CPU overhead.",
+      },
+      {
+        title: "Why share island-core and island-ui across desktop and Next.js web?",
+        description:
+          "Splitting types, idle-pill policies, and all 12 widgets into shared monorepo packages backed by an IslandBackendAdapter lets the exact same UI run natively over Tauri IPC on Windows and interactively in the browser via a mock adapter.",
+      },
+    ],
+    learnings: [
+      {
+        title: "Transparent desktop overlays demand strict click-through and DPI discipline",
+        description:
+          "Demoting settled CSS transforms (transform: none) keeps DirectWrite text sharp at 125%–200% Windows scaling, while precise hit-region management ensures browser tabs behind the canvas stay 100% clickable.",
+      },
+      {
+        title: "Ambient desktop tools succeed by respecting focus states",
+        description:
+          "Distinguishing fullscreen apps, maximized windows, and Windows Focus Assist keeps hardware HUDs and notifications helpful without interrupting games, calls, or deep work.",
+      },
+    ],
+    live: "https://bezell.vercel.app/",
+    github: "https://github.com/naphiertech/Bezell",
+    status: "live",
+    featured: true,
+    focusHighlight: "The liquid island for Windows — built in Rust.",
+    focusDescription:
+      "Calm, local-first Windows Dynamic Island with 12 native widgets, live hardware HUDs, synced lyrics, and 0% idle CPU.",
+  },
+  {
     slug: "phierdl",
     title: "PhierDL",
     category: "Desktop Application",

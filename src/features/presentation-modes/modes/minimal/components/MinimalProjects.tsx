@@ -10,6 +10,8 @@ import {
   Download,
   FileText,
   Globe,
+  HardDrive,
+  LayoutGrid,
   MapPin,
   Puzzle,
   QrCode,
@@ -17,6 +19,7 @@ import {
   ScanFace,
   ScanSearch,
   ShieldCheck,
+  SlidersHorizontal,
   Truck,
   Wrench,
 } from "lucide-react";
@@ -75,6 +78,40 @@ function MinimalProjectOverview({
   onHover: () => void;
 }) {
   switch (project.slug) {
+    case "bezell":
+      return (
+        <p className="font-serif text-[15px] sm:text-[15.5px] text-zinc-700 dark:text-[#beb9ad] leading-[1.78]">
+          Bezell is a calm, local-first liquid island for Windows built natively in Rust &amp; Tauri v2 with{" "}
+          <WorkInlineChip
+            icon={<LayoutGrid className="w-3 h-3" />}
+            chipHoverClass="hover:-translate-y-[1.5px] hover:-rotate-[1deg]"
+            iconHoverClass="group-hover/chip:scale-110"
+            onHover={onHover}
+          >
+            12 native widgets
+          </WorkInlineChip>
+          , live{" "}
+          <WorkInlineChip
+            icon={<SlidersHorizontal className="w-3 h-3" />}
+            chipHoverClass="hover:-translate-y-[1.5px] hover:rotate-[1deg]"
+            iconHoverClass="group-hover/chip:scale-110"
+            onHover={onHover}
+          >
+            Windows hardware HUDs
+          </WorkInlineChip>
+          , and{" "}
+          <WorkInlineChip
+            icon={<HardDrive className="w-3 h-3" />}
+            chipHoverClass="hover:-translate-y-[1.5px] hover:-rotate-[1deg]"
+            iconHoverClass="group-hover/chip:scale-110"
+            onHover={onHover}
+          >
+            100% local SQLite
+          </WorkInlineChip>{" "}
+          storage.
+        </p>
+      );
+
     case "phierdl":
       return (
         <p className="font-serif text-[15px] sm:text-[15.5px] text-zinc-700 dark:text-[#beb9ad] leading-[1.78]">
@@ -358,7 +395,7 @@ export function MinimalProjects() {
   const [expanded, setExpanded] = useState(false);
   const reducedMotion = useReducedMotion();
 
-  const targetSlugs = ["phierdl", "audit-web", "mkb-ridertrack", "naphix-resume", "assetlink"];
+  const targetSlugs = ["bezell", "phierdl", "audit-web", "mkb-ridertrack", "naphix-resume", "assetlink"];
   const projects = targetSlugs
     .map((slug) => fullProjects.find((p) => p.slug === slug))
     .filter((p): p is FullProjectItem => Boolean(p));

@@ -10,10 +10,8 @@ import {
   type ContributionData,
   fetchCombinedContributions,
   formatContributionCellCount,
+  getContributionCountTextClass,
 } from "@/lib/githubContributions";
-
-const CELL_SIZE = 9;
-const CELL_GAP = 2;
 
 /**
  * MinimalContributions
@@ -31,18 +29,17 @@ export function MinimalContributions() {
   const [data, setData] = useState<ContributionData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [showCounts, setShowCounts] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!showCounts) return;
+    if (!data) return;
     const raf = requestAnimationFrame(() => {
       if (scrollRef.current) {
         scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
       }
     });
     return () => cancelAnimationFrame(raf);
-  }, [showCounts]);
+  }, [data]);
 
   useEffect(() => {
     let isMounted = true;
@@ -106,8 +103,8 @@ export function MinimalContributions() {
   }
 
   const columnCount = data.weeks.length;
-  const cellSize = showCounts ? CONTRIBUTION_COUNTS_CELL_SIZE : CELL_SIZE;
-  const cellGap = showCounts ? CONTRIBUTION_COUNTS_CELL_GAP : CELL_GAP;
+  const cellSize = CONTRIBUTION_COUNTS_CELL_SIZE;
+  const cellGap = CONTRIBUTION_COUNTS_CELL_GAP;
 
   return (
     <section data-creative-note="activity" className="space-y-4 pt-8 pb-10 border-b border-zinc-200/80 dark:border-white/[0.08]">
@@ -165,15 +162,13 @@ export function MinimalContributions() {
                   return (
                     <div
                       key={`empty-${weekIdx}-${dayIdx}`}
-                      className="w-full h-full rounded-[1.5px] opacity-0"
+                      className="w-full h-full rounded-[2.5px] opacity-0"
                     />
                   );
                 }
 
                 const safeLevel = Math.max(0, Math.min(4, day.level));
-                const countLabel = showCounts
-                  ? formatContributionCellCount(day.count)
-                  : null;
+                const countLabel = formatContributionCellCount(day.count);
 
                 let levelStyle: React.CSSProperties = {};
                 if (safeLevel === 0) {
@@ -197,20 +192,14 @@ export function MinimalContributions() {
                 return (
                   <div
                     key={day.date}
-                    className={`w-full h-full ${
-                      showCounts
-                        ? "rounded-[2.5px] flex items-center justify-center transition-transform duration-100 hover:scale-110"
-                        : "rounded-[1.5px]"
-                    }`}
+                    className="w-full h-full rounded-[2.5px] flex items-center justify-center transition-transform duration-100 hover:scale-110"
                     style={levelStyle}
                     title={day.tooltip}
                   >
                     {countLabel && (
                       <span
                         aria-hidden="true"
-                        className={`font-mono leading-none font-semibold tabular-nums tracking-[-0.04em] pointer-events-none select-none ${
-                          countLabel.length >= 3 ? "text-[7.5px]" : "text-[8.5px]"
-                        }`}
+                        className={getContributionCountTextClass(countLabel)}
                       >
                         {countLabel}
                       </span>
@@ -223,8 +212,8 @@ export function MinimalContributions() {
         </div>
       </div>
 
-      {/* GitHub Profile Link & Counts Toggle */}
-      <div className="flex items-center justify-between gap-3 text-xs sm:text-[13px] font-mono text-zinc-600 dark:text-[#a09a8e] pt-1">
+      {/* GitHub Profile Link */}
+      <div className="flex items-center justify-between text-xs sm:text-[13px] font-mono text-zinc-600 dark:text-[#a09a8e] pt-1">
         <a
           href={SOCIAL_PROFILES.github}
           target="_blank"
@@ -233,21 +222,6 @@ export function MinimalContributions() {
         >
           github.com/{GITHUB_USERNAME}<span aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transform-none motion-reduce:transition-none">↗</span>
         </a>
-
-        <button
-          type="button"
-          onClick={() => setShowCounts((prev) => !prev)}
-          aria-pressed={showCounts}
-          title={showCounts ? "Switch back to compact heatmap" : "Show commit counts inside cells"}
-          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] border font-mono text-[11px] leading-tight transition-colors cursor-pointer select-none ${
-            showCounts
-              ? "bg-zinc-900 text-zinc-50 border-zinc-900 dark:bg-[#eae6df] dark:text-[#111211] dark:border-[#eae6df]"
-              : "bg-zinc-100/75 text-zinc-600 border-zinc-200/90 hover:text-zinc-900 hover:border-zinc-400/70 dark:bg-white/[0.04] dark:text-[#a09a8e] dark:border-white/[0.11] dark:hover:text-[#eae6df] dark:hover:border-white/[0.24]"
-          }`}
-        >
-          <span aria-hidden="true">#</span>
-          <span>Counts</span>
-        </button>
       </div>
     </section>
   );

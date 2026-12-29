@@ -12,6 +12,7 @@ import {
   type ContributionData,
   fetchCombinedContributions,
   formatContributionCellCount,
+  getContributionCountTextClass,
 } from "@/lib/githubContributions";
 
 const useIsomorphicLayoutEffect =
@@ -111,7 +112,6 @@ export function GithubContributions() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [showCounts, setShowCounts] = useState(false);
   const [hoveredCell, setHoveredCell] = useState<{
     text: string;
     target: HTMLElement;
@@ -128,14 +128,14 @@ export function GithubContributions() {
   }, []);
 
   useEffect(() => {
-    if (!showCounts) return;
+    if (!data) return;
     const raf = requestAnimationFrame(() => {
       if (scrollRef.current) {
         scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
       }
     });
     return () => cancelAnimationFrame(raf);
-  }, [showCounts]);
+  }, [data]);
 
   useEffect(() => {
     let isMounted = true;
@@ -193,22 +193,6 @@ export function GithubContributions() {
 
   // Calculate column count
   const columnCount = data.weeks.length;
-  const countsToggleButton = (
-    <button
-      type="button"
-      onClick={() => setShowCounts((prev) => !prev)}
-      aria-pressed={showCounts}
-      title={showCounts ? "Switch back to compact heatmap" : "Show commit counts inside cells"}
-      className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] border font-mono text-[10px] leading-none transition-colors cursor-pointer select-none ${
-        showCounts
-          ? "bg-ink text-page border-ink"
-          : "bg-surface/80 text-muted-foreground border-border-hairline hover:text-ink hover:border-ink/40"
-      }`}
-    >
-      <span aria-hidden="true">#</span>
-      <span>Counts</span>
-    </button>
-  );
 
   return (
     <div ref={containerRef} className="w-full">
@@ -216,27 +200,23 @@ export function GithubContributions() {
       <div className="relative min-w-0">
         <div
           ref={scrollRef}
-          className={showCounts ? styles.countsScroller : "w-full"}
-          tabIndex={showCounts ? 0 : undefined}
-          role={showCounts ? "region" : undefined}
-          aria-label={showCounts ? "Scrollable GitHub commit counts grid" : undefined}
+          className={styles.countsScroller}
+          tabIndex={0}
+          role="region"
+          aria-label="GitHub contribution calendar with daily commit counts"
         >
-          <div className={showCounts ? "inline-block min-w-max" : "w-full"}>
+          <div className="inline-block min-w-max">
             {/* Month Labels Header */}
-            <div
-              className={`${styles.months} ${
-                showCounts ? "block" : "hidden sm:block"
-              } font-mono text-muted-foreground/90`}
-            >
+            <div className={`${styles.months} block font-mono text-muted-foreground/90`}>
               {data.months.map((m, idx) => {
-                const leftStyle = showCounts
-                  ? `${m.weekIndex * (CONTRIBUTION_COUNTS_CELL_SIZE + CONTRIBUTION_COUNTS_CELL_GAP)}px`
-                  : `${(m.weekIndex / columnCount) * 100}%`;
+                const leftPos =
+                  m.weekIndex *
+                  (CONTRIBUTION_COUNTS_CELL_SIZE + CONTRIBUTION_COUNTS_CELL_GAP);
                 return (
                   <span
                     key={`${m.name}-${idx}`}
                     className={styles.month}
-                    style={{ left: leftStyle }}
+                    style={{ left: `${leftPos}px` }}
                   >
                     {m.name}
                   </span>
@@ -247,17 +227,11 @@ export function GithubContributions() {
             {/* 7-Row Contribution Grid */}
             <div
               className={styles.grid}
-              style={
-                showCounts
-                  ? {
-                      gridTemplateColumns: `repeat(${columnCount}, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
-                      gridTemplateRows: `repeat(7, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
-                      gap: CONTRIBUTION_COUNTS_CELL_GAP,
-                    }
-                  : {
-                      gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
-                    }
-              }
+              style={{
+                gridTemplateColumns: `repeat(${columnCount}, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
+                gridTemplateRows: `repeat(7, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
+                gap: CONTRIBUTION_COUNTS_CELL_GAP,
+              }}
             >
               {data.weeks.map((week, weekIdx) =>
                 week.days.map((day, dayIdx) => {
@@ -271,9 +245,7 @@ export function GithubContributions() {
                   }
 
                   const safeLevel = Math.max(0, Math.min(4, day.level));
-                  const countLabel = showCounts
-                    ? formatContributionCellCount(day.count)
-                    : null;
+                  const countLabel = formatContributionCellCount(day.count);
 
                   // Inline level styles for perfect theme matching matching user reference screenshot
                   let levelStyle: React.CSSProperties = {};
@@ -296,11 +268,7 @@ export function GithubContributions() {
                   return (
                     <div
                       key={day.date}
-                      className={`${styles.cell} transition-transform duration-100 ${
-                        showCounts
-                          ? "flex items-center justify-center rounded-[2px] hover:scale-110"
-                          : "hover:scale-125"
-                      } cursor-pointer relative group`}
+                      className={`${styles.cell} flex items-center justify-center !rounded-[2.5px] transition-transform duration-100 hover:scale-110 cursor-pointer relative group`}
                       style={levelStyle}
                       title={day.tooltip}
                       onClick={(e) => {
@@ -325,9 +293,7 @@ export function GithubContributions() {
                       {countLabel && (
                         <span
                           aria-hidden="true"
-                          className={`font-mono leading-none font-semibold tabular-nums tracking-[-0.04em] pointer-events-none select-none ${
-                            countLabel.length >= 3 ? "text-[7.5px]" : "text-[8.5px]"
-                          }`}
+                          className={getContributionCountTextClass(countLabel)}
                         >
                           {countLabel}
                         </span>
@@ -356,17 +322,14 @@ export function GithubContributions() {
           </span>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          {countsToggleButton}
-          <a
-            href={SOCIAL_PROFILES.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground/70 hover:text-ink transition-colors duration-150 text-[10px] sm:text-[11px] whitespace-nowrap"
-          >
-            {AUTHOR_INFO.handle} ↗
-          </a>
-        </div>
+        <a
+          href={SOCIAL_PROFILES.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-muted-foreground/70 hover:text-ink transition-colors duration-150 text-[10px] sm:text-[11px] whitespace-nowrap"
+        >
+          {AUTHOR_INFO.handle} ↗
+        </a>
       </div>
 
       {/* Floating Tooltip Portal (Anchored directly to hovered cell, escaping transformed ancestors) */}
@@ -378,15 +341,12 @@ export function GithubContributions() {
       )}
     </ContributionTruck>
 
-    {/* Mobile-only controls & swipe hint */}
-    <div className="flex sm:hidden items-center justify-between gap-2 mt-1.5 px-0.5">
-      {countsToggleButton}
-      <span
-        className="font-mono text-[9px] text-muted-foreground/40 select-none tracking-wider"
-        aria-hidden="true"
-      >
-        ← swipe to explore →
-      </span>
+    {/* Mobile-only subtle swipe hint */}
+    <div
+      className="flex sm:hidden items-center justify-end gap-1 mt-1.5 px-0.5 font-mono text-[9px] text-muted-foreground/40 select-none tracking-wider"
+      aria-hidden="true"
+    >
+      <span>← swipe to explore →</span>
     </div>
   </div>
 );

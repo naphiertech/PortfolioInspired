@@ -176,8 +176,8 @@ export async function fetchUserContributions(
   }
 }
 
-export const CONTRIBUTION_COUNTS_CELL_SIZE = 18;
-export const CONTRIBUTION_COUNTS_CELL_GAP = 3;
+export const CONTRIBUTION_COUNTS_CELL_SIZE = 15;
+export const CONTRIBUTION_COUNTS_CELL_GAP = 2;
 
 export const CALENDAR_CELL_INK_VARS = [
   "transparent",
@@ -188,13 +188,24 @@ export const CALENDAR_CELL_INK_VARS = [
 ] as const;
 
 /**
- * Formats a day's commit count for rendering inside an 18x18 contribution cell.
+ * Formats a day's commit count for rendering inside a contribution cell.
  * Returns null for zero/invalid days (blank cell) and caps 100+ days at "99+".
  */
 export function formatContributionCellCount(count: number): string | null {
   if (!Number.isFinite(count) || count <= 0) return null;
   const whole = Math.floor(count);
   return whole > 99 ? "99+" : String(whole);
+}
+
+/**
+ * Sizing classes tuned for 1-, 2-, and 3-character counts inside a 15x15px cell.
+ */
+export function getContributionCountTextClass(label: string): string {
+  const base =
+    "font-mono font-bold leading-none tabular-nums pointer-events-none select-none";
+  if (label.length >= 3) return `${base} text-[6.5px] tracking-[-0.07em]`;
+  if (label.length === 2) return `${base} text-[7.5px] tracking-[-0.05em]`;
+  return `${base} text-[8.5px]`;
 }
 
 /**

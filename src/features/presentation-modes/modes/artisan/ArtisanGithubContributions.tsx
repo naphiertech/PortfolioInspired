@@ -11,6 +11,7 @@ import {
   type ContributionData,
   fetchCombinedContributions,
   formatContributionCellCount,
+  getContributionCountTextClass,
 } from "@/lib/githubContributions";
 
 const useIsomorphicLayoutEffect =
@@ -119,7 +120,6 @@ export function ArtisanGithubContributions({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [showCounts, setShowCounts] = useState(false);
   const [hoveredCell, setHoveredCell] = useState<{
     text: string;
     target: HTMLElement;
@@ -136,14 +136,14 @@ export function ArtisanGithubContributions({
   }, []);
 
   useEffect(() => {
-    if (!showCounts) return;
+    if (!data || variant === "compact") return;
     const raf = requestAnimationFrame(() => {
       if (editorialScrollRef.current) {
         editorialScrollRef.current.scrollLeft = editorialScrollRef.current.scrollWidth;
       }
     });
     return () => cancelAnimationFrame(raf);
-  }, [showCounts]);
+  }, [data, variant]);
 
   useEffect(() => {
     let isMounted = true;
@@ -277,9 +277,7 @@ export function ArtisanGithubContributions({
             {countLabel && (
               <span
                 aria-hidden="true"
-                className={`font-mono leading-none font-semibold tabular-nums tracking-[-0.04em] pointer-events-none select-none ${
-                  countLabel.length >= 3 ? "text-[7.5px]" : "text-[8.5px]"
-                }`}
+                className={getContributionCountTextClass(countLabel)}
               >
                 {countLabel}
               </span>
@@ -363,8 +361,8 @@ export function ArtisanGithubContributions({
   return (
     <div className="rounded-2xl p-1.5 border border-black/[0.07] dark:border-white/[0.07] bg-black/[0.015] dark:bg-white/[0.02]">
       <div className="rounded-xl border border-black/10 dark:border-white/10 bg-background p-4 sm:p-5 space-y-3.5">
-        {/* Card Header: Total Count, Counts Toggle & Scale Legend */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
+        {/* Card Header: Total Count & Scale Legend */}
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-3">
           <div className="flex items-baseline gap-2 flex-wrap">
             <span className="font-sans text-sm font-semibold text-foreground tabular-nums">
               {data.total.toLocaleString()} contributions
@@ -376,23 +374,7 @@ export function ArtisanGithubContributions({
               ({accountLabel})
             </span>
           </div>
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <button
-              type="button"
-              onClick={() => setShowCounts((prev) => !prev)}
-              aria-pressed={showCounts}
-              title={showCounts ? "Switch back to compact heatmap" : "Show commit counts inside cells"}
-              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border font-mono text-[10.5px] leading-none transition-colors cursor-pointer select-none ${
-                showCounts
-                  ? "bg-foreground text-background border-foreground"
-                  : "bg-black/[0.025] dark:bg-white/[0.04] text-muted-foreground border-black/10 dark:border-white/15 hover:text-foreground hover:border-black/25 dark:hover:border-white/30"
-              }`}
-            >
-              <span aria-hidden="true">#</span>
-              <span>Counts</span>
-            </button>
-            {legend}
-          </div>
+          {legend}
         </div>
 
         {/* Month Labels + 7-Row Matrix */}
@@ -403,17 +385,17 @@ export function ArtisanGithubContributions({
           role="region"
           aria-label={`GitHub contribution graph showing ${data.total.toLocaleString()} contributions in ${yearLabel}`}
         >
-          <div className={showCounts ? "inline-block min-w-max" : "min-w-[560px] sm:min-w-0 w-full"}>
+          <div className="inline-block min-w-max">
             <div className="relative h-4 mb-1.5 font-sans text-[11px] text-muted-foreground">
               {data.months.map((m, idx) => {
-                const leftStyle = showCounts
-                  ? `${m.weekIndex * (CONTRIBUTION_COUNTS_CELL_SIZE + CONTRIBUTION_COUNTS_CELL_GAP)}px`
-                  : `${(m.weekIndex / columnCount) * 100}%`;
+                const leftPos =
+                  m.weekIndex *
+                  (CONTRIBUTION_COUNTS_CELL_SIZE + CONTRIBUTION_COUNTS_CELL_GAP);
                 return (
                   <span
                     key={`${m.name}-${idx}`}
                     className="absolute leading-none"
-                    style={{ left: leftStyle }}
+                    style={{ left: `${leftPos}px` }}
                   >
                     {m.name}
                   </span>
@@ -422,25 +404,14 @@ export function ArtisanGithubContributions({
             </div>
 
             <div
-              className="grid grid-flow-col grid-rows-7 gap-[3px] w-full"
-              style={
-                showCounts
-                  ? {
-                      gridTemplateColumns: `repeat(${columnCount}, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
-                      gridTemplateRows: `repeat(7, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
-                      gap: CONTRIBUTION_COUNTS_CELL_GAP,
-                    }
-                  : {
-                      gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
-                    }
-              }
+              className="grid grid-flow-col grid-rows-7"
+              style={{
+                gridTemplateColumns: `repeat(${columnCount}, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
+                gridTemplateRows: `repeat(7, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
+                gap: CONTRIBUTION_COUNTS_CELL_GAP,
+              }}
             >
-              {renderGridCells(
-                showCounts
-                  ? "w-full h-full rounded-[3px]"
-                  : "w-full min-w-0 aspect-square rounded-[2px]",
-                showCounts,
-              )}
+              {renderGridCells("w-full h-full rounded-[3px]", true)}
             </div>
           </div>
         </div>

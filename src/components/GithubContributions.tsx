@@ -6,8 +6,12 @@ import { ContributionTruck } from "./ContributionTruck";
 import styles from "./ContributionTruck.module.css";
 import { AUTHOR_INFO, SOCIAL_PROFILES } from "@/lib/siteConfig";
 import {
+  CALENDAR_CELL_INK_VARS,
+  CONTRIBUTION_COUNTS_CELL_GAP,
+  CONTRIBUTION_COUNTS_CELL_SIZE,
   type ContributionData,
   fetchCombinedContributions,
+  formatContributionCellCount,
 } from "@/lib/githubContributions";
 
 const useIsomorphicLayoutEffect =
@@ -107,12 +111,14 @@ export function GithubContributions() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [showCounts, setShowCounts] = useState(false);
   const [hoveredCell, setHoveredCell] = useState<{
     text: string;
     target: HTMLElement;
   } | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const tooltipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     setMounted(true);
@@ -120,6 +126,16 @@ export function GithubContributions() {
       if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!showCounts) return;
+    const raf = requestAnimationFrame(() => {
+      if (scrollRef.current) {
+        scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [showCounts]);
 
   useEffect(() => {
     let isMounted = true;
@@ -177,89 +193,150 @@ export function GithubContributions() {
 
   // Calculate column count
   const columnCount = data.weeks.length;
+  const countsToggleButton = (
+    <button
+      type="button"
+      onClick={() => setShowCounts((prev) => !prev)}
+      aria-pressed={showCounts}
+      title={showCounts ? "Switch back to compact heatmap" : "Show commit counts inside cells"}
+      className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] border font-mono text-[10px] leading-none transition-colors cursor-pointer select-none ${
+        showCounts
+          ? "bg-ink text-page border-ink"
+          : "bg-surface/80 text-muted-foreground border-border-hairline hover:text-ink hover:border-ink/40"
+      }`}
+    >
+      <span aria-hidden="true">#</span>
+      <span>Counts</span>
+    </button>
+  );
 
   return (
     <div ref={containerRef} className="w-full">
       <ContributionTruck>
       <div className="relative min-w-0">
-        <div className="w-full">
-          {/* Month Labels Header */}
-          <div className={`${styles.months} hidden sm:block font-mono text-muted-foreground/90`}>
-            {data.months.map((m, idx) => {
-              // Keep month labels aligned with the fluid week columns.
-              const leftPos = (m.weekIndex / columnCount) * 100;
-              return (
-                <span
-                  key={`${m.name}-${idx}`}
-                  className={styles.month}
-                  style={{ left: `${leftPos}%` }}
-                >
-                  {m.name}
-                </span>
-              );
-            })}
-          </div>
+        <div
+          ref={scrollRef}
+          className={showCounts ? styles.countsScroller : "w-full"}
+          tabIndex={showCounts ? 0 : undefined}
+          role={showCounts ? "region" : undefined}
+          aria-label={showCounts ? "Scrollable GitHub commit counts grid" : undefined}
+        >
+          <div className={showCounts ? "inline-block min-w-max" : "w-full"}>
+            {/* Month Labels Header */}
+            <div
+              className={`${styles.months} ${
+                showCounts ? "block" : "hidden sm:block"
+              } font-mono text-muted-foreground/90`}
+            >
+              {data.months.map((m, idx) => {
+                const leftStyle = showCounts
+                  ? `${m.weekIndex * (CONTRIBUTION_COUNTS_CELL_SIZE + CONTRIBUTION_COUNTS_CELL_GAP)}px`
+                  : `${(m.weekIndex / columnCount) * 100}%`;
+                return (
+                  <span
+                    key={`${m.name}-${idx}`}
+                    className={styles.month}
+                    style={{ left: leftStyle }}
+                  >
+                    {m.name}
+                  </span>
+                );
+              })}
+            </div>
 
-          {/* 7-Row Contribution Grid */}
-          <div
-            className={styles.grid}
-            style={{
-              gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
-            }}
-          >
-            {data.weeks.map((week, weekIdx) =>
-              week.days.map((day, dayIdx) => {
-                if (!day) {
+            {/* 7-Row Contribution Grid */}
+            <div
+              className={styles.grid}
+              style={
+                showCounts
+                  ? {
+                      gridTemplateColumns: `repeat(${columnCount}, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
+                      gridTemplateRows: `repeat(7, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
+                      gap: CONTRIBUTION_COUNTS_CELL_GAP,
+                    }
+                  : {
+                      gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
+                    }
+              }
+            >
+              {data.weeks.map((week, weekIdx) =>
+                week.days.map((day, dayIdx) => {
+                  if (!day) {
+                    return (
+                      <div
+                        key={`empty-${weekIdx}-${dayIdx}`}
+                        className={`${styles.cell} opacity-0`}
+                      />
+                    );
+                  }
+
+                  const safeLevel = Math.max(0, Math.min(4, day.level));
+                  const countLabel = showCounts
+                    ? formatContributionCellCount(day.count)
+                    : null;
+
+                  // Inline level styles for perfect theme matching matching user reference screenshot
+                  let levelStyle: React.CSSProperties = {};
+                  if (safeLevel === 0) {
+                    levelStyle = { backgroundColor: "var(--calendar-cell-empty, rgba(120, 120, 128, 0.15))" };
+                  } else if (safeLevel === 1) {
+                    levelStyle = { backgroundColor: "var(--calendar-cell-lvl-1, #52525b)" };
+                  } else if (safeLevel === 2) {
+                    levelStyle = { backgroundColor: "var(--calendar-cell-lvl-2, #71717a)" };
+                  } else if (safeLevel === 3) {
+                    levelStyle = { backgroundColor: "var(--calendar-cell-lvl-3, #a1a1aa)" };
+                  } else if (safeLevel === 4) {
+                    levelStyle = { backgroundColor: "var(--calendar-cell-lvl-4, #f4f4f5)" };
+                  }
+
+                  if (countLabel) {
+                    levelStyle.color = CALENDAR_CELL_INK_VARS[safeLevel];
+                  }
+
                   return (
                     <div
-                      key={`empty-${weekIdx}-${dayIdx}`}
-                      className={`${styles.cell} opacity-0`}
-                    />
-                  );
-                }
-
-                // Inline level styles for perfect theme matching matching user reference screenshot
-                let levelStyle: React.CSSProperties = {};
-                if (day.level === 0) {
-                  levelStyle = { backgroundColor: "var(--calendar-cell-empty, rgba(120, 120, 128, 0.15))" };
-                } else if (day.level === 1) {
-                  levelStyle = { backgroundColor: "var(--calendar-cell-lvl-1, #52525b)" };
-                } else if (day.level === 2) {
-                  levelStyle = { backgroundColor: "var(--calendar-cell-lvl-2, #71717a)" };
-                } else if (day.level === 3) {
-                  levelStyle = { backgroundColor: "var(--calendar-cell-lvl-3, #a1a1aa)" };
-                } else if (day.level === 4) {
-                  levelStyle = { backgroundColor: "var(--calendar-cell-lvl-4, #f4f4f5)" };
-                }
-
-                return (
-                  <div
-                    key={day.date}
-                    className={`${styles.cell} transition-transform duration-100 hover:scale-125 cursor-pointer relative group`}
-                    style={levelStyle}
-                    title={day.tooltip}
-                    onClick={(e) => {
-                      if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
-                      const target = e.currentTarget;
-                      setHoveredCell({ text: day.tooltip, target });
-                    }}
-                    onMouseEnter={(e) => {
-                      if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
-                      const target = e.currentTarget;
-                      tooltipTimerRef.current = setTimeout(() => {
+                      key={day.date}
+                      className={`${styles.cell} transition-transform duration-100 ${
+                        showCounts
+                          ? "flex items-center justify-center rounded-[2px] hover:scale-110"
+                          : "hover:scale-125"
+                      } cursor-pointer relative group`}
+                      style={levelStyle}
+                      title={day.tooltip}
+                      onClick={(e) => {
+                        if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
+                        const target = e.currentTarget;
+                        setHoveredCell({ text: day.tooltip, target });
+                      }}
+                      onMouseEnter={(e) => {
+                        if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
+                        const target = e.currentTarget;
+                        tooltipTimerRef.current = setTimeout(() => {
+                          tooltipTimerRef.current = null;
+                          if (target.isConnected) setHoveredCell({ text: day.tooltip, target });
+                        }, 80);
+                      }}
+                      onMouseLeave={() => {
+                        if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
                         tooltipTimerRef.current = null;
-                        if (target.isConnected) setHoveredCell({ text: day.tooltip, target });
-                      }, 80);
-                    }}
-                    onMouseLeave={() => {
-                      if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
-                      tooltipTimerRef.current = null;
-                      setHoveredCell(null);
-                    }}
-                  />
-                );
-              }),
-            )}
+                        setHoveredCell(null);
+                      }}
+                    >
+                      {countLabel && (
+                        <span
+                          aria-hidden="true"
+                          className={`font-mono leading-none font-semibold tabular-nums tracking-[-0.04em] pointer-events-none select-none ${
+                            countLabel.length >= 3 ? "text-[7.5px]" : "text-[8.5px]"
+                          }`}
+                        >
+                          {countLabel}
+                        </span>
+                      )}
+                    </div>
+                  );
+                }),
+              )}
+            </div>
           </div>
         </div>
       </div>
@@ -279,14 +356,17 @@ export function GithubContributions() {
           </span>
         </div>
 
-        <a
-          href={SOCIAL_PROFILES.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-muted-foreground/70 hover:text-ink transition-colors duration-150 text-[10px] sm:text-[11px] whitespace-nowrap"
-        >
-          {AUTHOR_INFO.handle} ↗
-        </a>
+        <div className="flex items-center gap-2.5">
+          {countsToggleButton}
+          <a
+            href={SOCIAL_PROFILES.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-muted-foreground/70 hover:text-ink transition-colors duration-150 text-[10px] sm:text-[11px] whitespace-nowrap"
+          >
+            {AUTHOR_INFO.handle} ↗
+          </a>
+        </div>
       </div>
 
       {/* Floating Tooltip Portal (Anchored directly to hovered cell, escaping transformed ancestors) */}
@@ -298,12 +378,15 @@ export function GithubContributions() {
       )}
     </ContributionTruck>
 
-    {/* Mobile-only subtle swipe hint */}
-    <div
-      className="flex sm:hidden items-center justify-end gap-1 mt-1.5 px-0.5 font-mono text-[9px] text-muted-foreground/40 select-none tracking-wider"
-      aria-hidden="true"
-    >
-      <span>← swipe to explore →</span>
+    {/* Mobile-only controls & swipe hint */}
+    <div className="flex sm:hidden items-center justify-between gap-2 mt-1.5 px-0.5">
+      {countsToggleButton}
+      <span
+        className="font-mono text-[9px] text-muted-foreground/40 select-none tracking-wider"
+        aria-hidden="true"
+      >
+        ← swipe to explore →
+      </span>
     </div>
   </div>
 );

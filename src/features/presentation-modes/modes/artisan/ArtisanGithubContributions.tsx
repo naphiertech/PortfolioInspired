@@ -5,8 +5,12 @@ import { createPortal } from "react-dom";
 import { FaGithub, LuArrowUpRight } from "./ArtisanIcons";
 import { AUTHOR_INFO, GITHUB_USERNAME, SOCIAL_PROFILES } from "@/lib/siteConfig";
 import {
+  CALENDAR_CELL_INK_VARS,
+  CONTRIBUTION_COUNTS_CELL_GAP,
+  CONTRIBUTION_COUNTS_CELL_SIZE,
   type ContributionData,
   fetchCombinedContributions,
+  formatContributionCellCount,
 } from "@/lib/githubContributions";
 
 const useIsomorphicLayoutEffect =
@@ -115,11 +119,13 @@ export function ArtisanGithubContributions({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [showCounts, setShowCounts] = useState(false);
   const [hoveredCell, setHoveredCell] = useState<{
     text: string;
     target: HTMLElement;
   } | null>(null);
 
+  const editorialScrollRef = useRef<HTMLDivElement>(null);
   const tooltipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -128,6 +134,16 @@ export function ArtisanGithubContributions({
       if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!showCounts) return;
+    const raf = requestAnimationFrame(() => {
+      if (editorialScrollRef.current) {
+        editorialScrollRef.current.scrollLeft = editorialScrollRef.current.scrollWidth;
+      }
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [showCounts]);
 
   useEffect(() => {
     let isMounted = true;
@@ -210,7 +226,7 @@ export function ArtisanGithubContributions({
     ? "@naphiertech + @bagatata05"
     : `@${data.username}`;
 
-  const renderGridCells = (cellClassName: string) =>
+  const renderGridCells = (cellClassName: string, withCounts = false) =>
     data.weeks.map((week, weekIdx) =>
       week.days.map((day, dayIdx) => {
         if (!day) {
@@ -223,12 +239,22 @@ export function ArtisanGithubContributions({
         }
 
         const safeLevel = Math.max(0, Math.min(4, day.level));
+        const countLabel = withCounts
+          ? formatContributionCellCount(day.count)
+          : null;
 
         return (
           <div
             key={day.date}
-            className={`${cellClassName} transition-transform duration-100 hover:scale-125 cursor-pointer`}
-            style={{ backgroundColor: LEVEL_COLORS[safeLevel] }}
+            className={`${cellClassName} transition-transform duration-100 ${
+              withCounts
+                ? "flex items-center justify-center hover:scale-110"
+                : "hover:scale-125"
+            } cursor-pointer`}
+            style={{
+              backgroundColor: LEVEL_COLORS[safeLevel],
+              color: countLabel ? CALENDAR_CELL_INK_VARS[safeLevel] : undefined,
+            }}
             title={day.tooltip}
             onClick={(e) => {
               if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
@@ -247,7 +273,18 @@ export function ArtisanGithubContributions({
               tooltipTimerRef.current = null;
               setHoveredCell(null);
             }}
-          />
+          >
+            {countLabel && (
+              <span
+                aria-hidden="true"
+                className={`font-mono leading-none font-semibold tabular-nums tracking-[-0.04em] pointer-events-none select-none ${
+                  countLabel.length >= 3 ? "text-[7.5px]" : "text-[8.5px]"
+                }`}
+              >
+                {countLabel}
+              </span>
+            )}
+          </div>
         );
       })
     );
@@ -326,8 +363,8 @@ export function ArtisanGithubContributions({
   return (
     <div className="rounded-2xl p-1.5 border border-black/[0.07] dark:border-white/[0.07] bg-black/[0.015] dark:bg-white/[0.02]">
       <div className="rounded-xl border border-black/10 dark:border-white/10 bg-background p-4 sm:p-5 space-y-3.5">
-        {/* Card Header: Total Count & Scale Legend */}
-        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-3">
+        {/* Card Header: Total Count, Counts Toggle & Scale Legend */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-3">
           <div className="flex items-baseline gap-2 flex-wrap">
             <span className="font-sans text-sm font-semibold text-foreground tabular-nums">
               {data.total.toLocaleString()} contributions
@@ -339,25 +376,44 @@ export function ArtisanGithubContributions({
               ({accountLabel})
             </span>
           </div>
-          {legend}
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setShowCounts((prev) => !prev)}
+              aria-pressed={showCounts}
+              title={showCounts ? "Switch back to compact heatmap" : "Show commit counts inside cells"}
+              className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border font-mono text-[10.5px] leading-none transition-colors cursor-pointer select-none ${
+                showCounts
+                  ? "bg-foreground text-background border-foreground"
+                  : "bg-black/[0.025] dark:bg-white/[0.04] text-muted-foreground border-black/10 dark:border-white/15 hover:text-foreground hover:border-black/25 dark:hover:border-white/30"
+              }`}
+            >
+              <span aria-hidden="true">#</span>
+              <span>Counts</span>
+            </button>
+            {legend}
+          </div>
         </div>
 
         {/* Month Labels + 7-Row Matrix */}
         <div
+          ref={editorialScrollRef}
           className="w-full overflow-x-auto scrollbar-hide select-none pb-0.5"
           tabIndex={0}
           role="region"
           aria-label={`GitHub contribution graph showing ${data.total.toLocaleString()} contributions in ${yearLabel}`}
         >
-          <div className="min-w-[560px] sm:min-w-0 w-full">
+          <div className={showCounts ? "inline-block min-w-max" : "min-w-[560px] sm:min-w-0 w-full"}>
             <div className="relative h-4 mb-1.5 font-sans text-[11px] text-muted-foreground">
               {data.months.map((m, idx) => {
-                const leftPos = (m.weekIndex / columnCount) * 100;
+                const leftStyle = showCounts
+                  ? `${m.weekIndex * (CONTRIBUTION_COUNTS_CELL_SIZE + CONTRIBUTION_COUNTS_CELL_GAP)}px`
+                  : `${(m.weekIndex / columnCount) * 100}%`;
                 return (
                   <span
                     key={`${m.name}-${idx}`}
                     className="absolute leading-none"
-                    style={{ left: `${leftPos}%` }}
+                    style={{ left: leftStyle }}
                   >
                     {m.name}
                   </span>
@@ -367,11 +423,24 @@ export function ArtisanGithubContributions({
 
             <div
               className="grid grid-flow-col grid-rows-7 gap-[3px] w-full"
-              style={{
-                gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
-              }}
+              style={
+                showCounts
+                  ? {
+                      gridTemplateColumns: `repeat(${columnCount}, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
+                      gridTemplateRows: `repeat(7, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
+                      gap: CONTRIBUTION_COUNTS_CELL_GAP,
+                    }
+                  : {
+                      gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
+                    }
+              }
             >
-              {renderGridCells("w-full min-w-0 aspect-square rounded-[2px]")}
+              {renderGridCells(
+                showCounts
+                  ? "w-full h-full rounded-[3px]"
+                  : "w-full min-w-0 aspect-square rounded-[2px]",
+                showCounts,
+              )}
             </div>
           </div>
         </div>

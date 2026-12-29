@@ -176,6 +176,27 @@ export async function fetchUserContributions(
   }
 }
 
+export const CONTRIBUTION_COUNTS_CELL_SIZE = 18;
+export const CONTRIBUTION_COUNTS_CELL_GAP = 3;
+
+export const CALENDAR_CELL_INK_VARS = [
+  "transparent",
+  "var(--calendar-cell-ink-1, #f4f5f8)",
+  "var(--calendar-cell-ink-2, #ffffff)",
+  "var(--calendar-cell-ink-3, #09090b)",
+  "var(--calendar-cell-ink-4, #09090b)",
+] as const;
+
+/**
+ * Formats a day's commit count for rendering inside an 18x18 contribution cell.
+ * Returns null for zero/invalid days (blank cell) and caps 100+ days at "99+".
+ */
+export function formatContributionCellCount(count: number): string | null {
+  if (!Number.isFinite(count) || count <= 0) return null;
+  const whole = Math.floor(count);
+  return whole > 99 ? "99+" : String(whole);
+}
+
 /**
  * Fetches pre-merged contribution data for multiple accounts directly from the server route.
  * Combines in a single request, eliminating client-side network waterfalls and race conditions.

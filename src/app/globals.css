@@ -69,6 +69,10 @@
   --calendar-cell-lvl-2: #666a77;
   --calendar-cell-lvl-3: #9ea3b3;
   --calendar-cell-lvl-4: #f4f5f8;
+  --calendar-cell-ink-1: #f4f5f8;
+  --calendar-cell-ink-2: #ffffff;
+  --calendar-cell-ink-3: #09090b;
+  --calendar-cell-ink-4: #09090b;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -120,6 +124,10 @@
   --calendar-cell-lvl-2: #8f94a3;
   --calendar-cell-lvl-3: #585c69;
   --calendar-cell-lvl-4: #18191c;
+  --calendar-cell-ink-1: #111317;
+  --calendar-cell-ink-2: #09090b;
+  --calendar-cell-ink-3: #ffffff;
+  --calendar-cell-ink-4: #fafafa;
 
   --shadow-tactile:
     0px 2px 4px rgba(0, 0, 0, 0.06),

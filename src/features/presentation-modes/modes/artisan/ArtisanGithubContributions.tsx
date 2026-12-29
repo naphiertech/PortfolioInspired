@@ -5,13 +5,8 @@ import { createPortal } from "react-dom";
 import { FaGithub, LuArrowUpRight } from "./ArtisanIcons";
 import { AUTHOR_INFO, GITHUB_USERNAME, SOCIAL_PROFILES } from "@/lib/siteConfig";
 import {
-  CALENDAR_CELL_INK_VARS,
-  CONTRIBUTION_COUNTS_CELL_GAP,
-  CONTRIBUTION_COUNTS_CELL_SIZE,
   type ContributionData,
   fetchCombinedContributions,
-  formatContributionCellCount,
-  getContributionCountTextClass,
 } from "@/lib/githubContributions";
 
 const useIsomorphicLayoutEffect =
@@ -125,7 +120,6 @@ export function ArtisanGithubContributions({
     target: HTMLElement;
   } | null>(null);
 
-  const editorialScrollRef = useRef<HTMLDivElement>(null);
   const tooltipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -134,16 +128,6 @@ export function ArtisanGithubContributions({
       if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
     };
   }, []);
-
-  useEffect(() => {
-    if (!data || variant === "compact") return;
-    const raf = requestAnimationFrame(() => {
-      if (editorialScrollRef.current) {
-        editorialScrollRef.current.scrollLeft = editorialScrollRef.current.scrollWidth;
-      }
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [data, variant]);
 
   useEffect(() => {
     let isMounted = true;
@@ -226,7 +210,7 @@ export function ArtisanGithubContributions({
     ? "@naphiertech + @bagatata05"
     : `@${data.username}`;
 
-  const renderGridCells = (cellClassName: string, withCounts = false) =>
+  const renderGridCells = (cellClassName: string) =>
     data.weeks.map((week, weekIdx) =>
       week.days.map((day, dayIdx) => {
         if (!day) {
@@ -239,22 +223,12 @@ export function ArtisanGithubContributions({
         }
 
         const safeLevel = Math.max(0, Math.min(4, day.level));
-        const countLabel = withCounts
-          ? formatContributionCellCount(day.count)
-          : null;
 
         return (
           <div
             key={day.date}
-            className={`${cellClassName} transition-transform duration-100 ${
-              withCounts
-                ? "flex items-center justify-center hover:scale-110"
-                : "hover:scale-125"
-            } cursor-pointer`}
-            style={{
-              backgroundColor: LEVEL_COLORS[safeLevel],
-              color: countLabel ? CALENDAR_CELL_INK_VARS[safeLevel] : undefined,
-            }}
+            className={`${cellClassName} transition-transform duration-100 hover:scale-125 cursor-pointer`}
+            style={{ backgroundColor: LEVEL_COLORS[safeLevel] }}
             title={day.tooltip}
             onClick={(e) => {
               if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
@@ -273,16 +247,7 @@ export function ArtisanGithubContributions({
               tooltipTimerRef.current = null;
               setHoveredCell(null);
             }}
-          >
-            {countLabel && (
-              <span
-                aria-hidden="true"
-                className={getContributionCountTextClass(countLabel)}
-              >
-                {countLabel}
-              </span>
-            )}
-          </div>
+          />
         );
       })
     );
@@ -379,23 +344,20 @@ export function ArtisanGithubContributions({
 
         {/* Month Labels + 7-Row Matrix */}
         <div
-          ref={editorialScrollRef}
           className="w-full overflow-x-auto scrollbar-hide select-none pb-0.5"
           tabIndex={0}
           role="region"
           aria-label={`GitHub contribution graph showing ${data.total.toLocaleString()} contributions in ${yearLabel}`}
         >
-          <div className="inline-block min-w-max">
+          <div className="min-w-[560px] sm:min-w-0 w-full">
             <div className="relative h-4 mb-1.5 font-sans text-[11px] text-muted-foreground">
               {data.months.map((m, idx) => {
-                const leftPos =
-                  m.weekIndex *
-                  (CONTRIBUTION_COUNTS_CELL_SIZE + CONTRIBUTION_COUNTS_CELL_GAP);
+                const leftPos = (m.weekIndex / columnCount) * 100;
                 return (
                   <span
                     key={`${m.name}-${idx}`}
                     className="absolute leading-none"
-                    style={{ left: `${leftPos}px` }}
+                    style={{ left: `${leftPos}%` }}
                   >
                     {m.name}
                   </span>
@@ -404,14 +366,12 @@ export function ArtisanGithubContributions({
             </div>
 
             <div
-              className="grid grid-flow-col grid-rows-7"
+              className="grid grid-flow-col grid-rows-7 gap-[3px] w-full"
               style={{
-                gridTemplateColumns: `repeat(${columnCount}, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
-                gridTemplateRows: `repeat(7, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
-                gap: CONTRIBUTION_COUNTS_CELL_GAP,
+                gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
               }}
             >
-              {renderGridCells("w-full h-full rounded-[3px]", true)}
+              {renderGridCells("w-full min-w-0 aspect-square rounded-[2px]")}
             </div>
           </div>
         </div>

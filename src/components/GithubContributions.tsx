@@ -6,13 +6,8 @@ import { ContributionTruck } from "./ContributionTruck";
 import styles from "./ContributionTruck.module.css";
 import { AUTHOR_INFO, SOCIAL_PROFILES } from "@/lib/siteConfig";
 import {
-  CALENDAR_CELL_INK_VARS,
-  CONTRIBUTION_COUNTS_CELL_GAP,
-  CONTRIBUTION_COUNTS_CELL_SIZE,
   type ContributionData,
   fetchCombinedContributions,
-  formatContributionCellCount,
-  getContributionCountTextClass,
 } from "@/lib/githubContributions";
 
 const useIsomorphicLayoutEffect =
@@ -118,7 +113,6 @@ export function GithubContributions() {
   } | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
   const tooltipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => {
     setMounted(true);
@@ -126,16 +120,6 @@ export function GithubContributions() {
       if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
     };
   }, []);
-
-  useEffect(() => {
-    if (!data) return;
-    const raf = requestAnimationFrame(() => {
-      if (scrollRef.current) {
-        scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
-      }
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [data]);
 
   useEffect(() => {
     let isMounted = true;
@@ -198,111 +182,84 @@ export function GithubContributions() {
     <div ref={containerRef} className="w-full">
       <ContributionTruck>
       <div className="relative min-w-0">
-        <div
-          ref={scrollRef}
-          className={styles.countsScroller}
-          tabIndex={0}
-          role="region"
-          aria-label="GitHub contribution calendar with daily commit counts"
-        >
-          <div className="inline-block min-w-max">
-            {/* Month Labels Header */}
-            <div className={`${styles.months} block font-mono text-muted-foreground/90`}>
-              {data.months.map((m, idx) => {
-                const leftPos =
-                  m.weekIndex *
-                  (CONTRIBUTION_COUNTS_CELL_SIZE + CONTRIBUTION_COUNTS_CELL_GAP);
-                return (
-                  <span
-                    key={`${m.name}-${idx}`}
-                    className={styles.month}
-                    style={{ left: `${leftPos}px` }}
-                  >
-                    {m.name}
-                  </span>
-                );
-              })}
-            </div>
+        <div className="w-full">
+          {/* Month Labels Header */}
+          <div className={`${styles.months} hidden sm:block font-mono text-muted-foreground/90`}>
+            {data.months.map((m, idx) => {
+              // Keep month labels aligned with the fluid week columns.
+              const leftPos = (m.weekIndex / columnCount) * 100;
+              return (
+                <span
+                  key={`${m.name}-${idx}`}
+                  className={styles.month}
+                  style={{ left: `${leftPos}%` }}
+                >
+                  {m.name}
+                </span>
+              );
+            })}
+          </div>
 
-            {/* 7-Row Contribution Grid */}
-            <div
-              className={styles.grid}
-              style={{
-                gridTemplateColumns: `repeat(${columnCount}, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
-                gridTemplateRows: `repeat(7, ${CONTRIBUTION_COUNTS_CELL_SIZE}px)`,
-                gap: CONTRIBUTION_COUNTS_CELL_GAP,
-              }}
-            >
-              {data.weeks.map((week, weekIdx) =>
-                week.days.map((day, dayIdx) => {
-                  if (!day) {
-                    return (
-                      <div
-                        key={`empty-${weekIdx}-${dayIdx}`}
-                        className={`${styles.cell} opacity-0`}
-                      />
-                    );
-                  }
-
-                  const safeLevel = Math.max(0, Math.min(4, day.level));
-                  const countLabel = formatContributionCellCount(day.count);
-
-                  // Inline level styles for perfect theme matching matching user reference screenshot
-                  let levelStyle: React.CSSProperties = {};
-                  if (safeLevel === 0) {
-                    levelStyle = { backgroundColor: "var(--calendar-cell-empty, rgba(120, 120, 128, 0.15))" };
-                  } else if (safeLevel === 1) {
-                    levelStyle = { backgroundColor: "var(--calendar-cell-lvl-1, #52525b)" };
-                  } else if (safeLevel === 2) {
-                    levelStyle = { backgroundColor: "var(--calendar-cell-lvl-2, #71717a)" };
-                  } else if (safeLevel === 3) {
-                    levelStyle = { backgroundColor: "var(--calendar-cell-lvl-3, #a1a1aa)" };
-                  } else if (safeLevel === 4) {
-                    levelStyle = { backgroundColor: "var(--calendar-cell-lvl-4, #f4f4f5)" };
-                  }
-
-                  if (countLabel) {
-                    levelStyle.color = CALENDAR_CELL_INK_VARS[safeLevel];
-                  }
-
+          {/* 7-Row Contribution Grid */}
+          <div
+            className={styles.grid}
+            style={{
+              gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))`,
+            }}
+          >
+            {data.weeks.map((week, weekIdx) =>
+              week.days.map((day, dayIdx) => {
+                if (!day) {
                   return (
                     <div
-                      key={day.date}
-                      className={`${styles.cell} flex items-center justify-center !rounded-[2.5px] transition-transform duration-100 hover:scale-110 cursor-pointer relative group`}
-                      style={levelStyle}
-                      title={day.tooltip}
-                      onClick={(e) => {
-                        if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
-                        const target = e.currentTarget;
-                        setHoveredCell({ text: day.tooltip, target });
-                      }}
-                      onMouseEnter={(e) => {
-                        if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
-                        const target = e.currentTarget;
-                        tooltipTimerRef.current = setTimeout(() => {
-                          tooltipTimerRef.current = null;
-                          if (target.isConnected) setHoveredCell({ text: day.tooltip, target });
-                        }, 80);
-                      }}
-                      onMouseLeave={() => {
-                        if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
-                        tooltipTimerRef.current = null;
-                        setHoveredCell(null);
-                      }}
-                    >
-                      {countLabel && (
-                        <span
-                          aria-hidden="true"
-                          className={getContributionCountTextClass(countLabel)}
-                        >
-                          {countLabel}
-                        </span>
-                      )}
-                    </div>
+                      key={`empty-${weekIdx}-${dayIdx}`}
+                      className={`${styles.cell} opacity-0`}
+                    />
                   );
-                }),
-              )}
-            </div>
+                }
+
+                // Inline level styles for perfect theme matching matching user reference screenshot
+                let levelStyle: React.CSSProperties = {};
+                if (day.level === 0) {
+                  levelStyle = { backgroundColor: "var(--calendar-cell-empty, rgba(120, 120, 128, 0.15))" };
+                } else if (day.level === 1) {
+                  levelStyle = { backgroundColor: "var(--calendar-cell-lvl-1, #52525b)" };
+                } else if (day.level === 2) {
+                  levelStyle = { backgroundColor: "var(--calendar-cell-lvl-2, #71717a)" };
+                } else if (day.level === 3) {
+                  levelStyle = { backgroundColor: "var(--calendar-cell-lvl-3, #a1a1aa)" };
+                } else if (day.level === 4) {
+                  levelStyle = { backgroundColor: "var(--calendar-cell-lvl-4, #f4f4f5)" };
+                }
+
+                return (
+                  <div
+                    key={day.date}
+                    className={`${styles.cell} transition-transform duration-100 hover:scale-125 cursor-pointer relative group`}
+                    style={levelStyle}
+                    title={day.tooltip}
+                    onClick={(e) => {
+                      if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
+                      const target = e.currentTarget;
+                      setHoveredCell({ text: day.tooltip, target });
+                    }}
+                    onMouseEnter={(e) => {
+                      if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
+                      const target = e.currentTarget;
+                      tooltipTimerRef.current = setTimeout(() => {
+                        tooltipTimerRef.current = null;
+                        if (target.isConnected) setHoveredCell({ text: day.tooltip, target });
+                      }, 80);
+                    }}
+                    onMouseLeave={() => {
+                      if (tooltipTimerRef.current !== null) clearTimeout(tooltipTimerRef.current);
+                      tooltipTimerRef.current = null;
+                      setHoveredCell(null);
+                    }}
+                  />
+                );
+              }),
+            )}
           </div>
         </div>
       </div>

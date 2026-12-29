@@ -1,17 +1,15 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { GITHUB_USERNAME, SOCIAL_PROFILES } from "@/lib/siteConfig";
 import { useTheme } from "@/components/ThemeProvider";
 import {
-  CALENDAR_CELL_INK_VARS,
-  CONTRIBUTION_COUNTS_CELL_GAP,
-  CONTRIBUTION_COUNTS_CELL_SIZE,
   type ContributionData,
   fetchCombinedContributions,
-  formatContributionCellCount,
-  getContributionCountTextClass,
 } from "@/lib/githubContributions";
+
+const CELL_SIZE = 9;
+const CELL_GAP = 2;
 
 /**
  * MinimalContributions
@@ -29,17 +27,6 @@ export function MinimalContributions() {
   const [data, setData] = useState<ContributionData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!data) return;
-    const raf = requestAnimationFrame(() => {
-      if (scrollRef.current) {
-        scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
-      }
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [data]);
 
   useEffect(() => {
     let isMounted = true;
@@ -103,8 +90,6 @@ export function MinimalContributions() {
   }
 
   const columnCount = data.weeks.length;
-  const cellSize = CONTRIBUTION_COUNTS_CELL_SIZE;
-  const cellGap = CONTRIBUTION_COUNTS_CELL_GAP;
 
   return (
     <section data-creative-note="activity" className="space-y-4 pt-8 pb-10 border-b border-zinc-200/80 dark:border-white/[0.08]">
@@ -123,18 +108,12 @@ export function MinimalContributions() {
       </div>
 
       {/* Contribution Calendar Grid without scrollbar */}
-      <div
-        ref={scrollRef}
-        className="w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden select-none pb-1"
-        tabIndex={0}
-        role="region"
-        aria-label="GitHub contribution calendar, scroll horizontally to see all months"
-      >
+      <div className="w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain scrollbar-hide [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden select-none pb-1" tabIndex={0} role="region" aria-label="GitHub contribution calendar, scroll horizontally to see all months">
         <div className="inline-block min-w-max">
           {/* Month Header */}
           <div className="relative h-4 mb-2 font-mono text-[11px] text-zinc-600 dark:text-[#a09a8e]">
             {data.months.map((m, idx) => {
-              const leftPos = m.weekIndex * (cellSize + cellGap);
+              const leftPos = m.weekIndex * (CELL_SIZE + CELL_GAP);
               return (
                 <span
                   key={`${m.name}-${idx}`}
@@ -151,9 +130,9 @@ export function MinimalContributions() {
           <div
             className="grid grid-flow-col"
             style={{
-              gridTemplateColumns: `repeat(${columnCount}, ${cellSize}px)`,
-              gridTemplateRows: `repeat(7, ${cellSize}px)`,
-              gap: cellGap,
+              gridTemplateColumns: `repeat(${columnCount}, ${CELL_SIZE}px)`,
+              gridTemplateRows: `repeat(7, ${CELL_SIZE}px)`,
+              gap: CELL_GAP,
             }}
           >
             {data.weeks.map((week, weekIdx) =>
@@ -162,49 +141,33 @@ export function MinimalContributions() {
                   return (
                     <div
                       key={`empty-${weekIdx}-${dayIdx}`}
-                      className="w-full h-full rounded-[2.5px] opacity-0"
+                      className="w-full h-full rounded-[1.5px] opacity-0"
                     />
                   );
                 }
 
-                const safeLevel = Math.max(0, Math.min(4, day.level));
-                const countLabel = formatContributionCellCount(day.count);
-
                 let levelStyle: React.CSSProperties = {};
-                if (safeLevel === 0) {
+                if (day.level === 0) {
                   levelStyle = {
                     backgroundColor: isDark ? "#222222" : "#eeeeee",
                   };
-                } else if (safeLevel === 1) {
+                } else if (day.level === 1) {
                   levelStyle = { backgroundColor: isDark ? "#404040" : "#cccccc" };
-                } else if (safeLevel === 2) {
+                } else if (day.level === 2) {
                   levelStyle = { backgroundColor: isDark ? "#696969" : "#999999" };
-                } else if (safeLevel === 3) {
+                } else if (day.level === 3) {
                   levelStyle = { backgroundColor: isDark ? "#a0a0a0" : "#666666" };
-                } else if (safeLevel === 4) {
+                } else if (day.level === 4) {
                   levelStyle = { backgroundColor: isDark ? "#eeeeee" : "#242424" };
-                }
-
-                if (countLabel) {
-                  levelStyle.color = CALENDAR_CELL_INK_VARS[safeLevel];
                 }
 
                 return (
                   <div
                     key={day.date}
-                    className="w-full h-full rounded-[2.5px] flex items-center justify-center transition-transform duration-100 hover:scale-110"
+                    className="w-full h-full rounded-[1.5px]"
                     style={levelStyle}
                     title={day.tooltip}
-                  >
-                    {countLabel && (
-                      <span
-                        aria-hidden="true"
-                        className={getContributionCountTextClass(countLabel)}
-                      >
-                        {countLabel}
-                      </span>
-                    )}
-                  </div>
+                  />
                 );
               })
             )}

@@ -28,6 +28,7 @@ import { TechIcon } from "@/components/TechIcon";
 import { StatusBadge } from "@/components/ProjectStatusBadge";
 import { useUISound } from "@/context/SoundContext";
 import { TechStackSection, CertificationsSection } from "./ExperienceSections";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function ExperienceClient() {
   const { playHover, playClick } = useUISound();
@@ -101,12 +102,14 @@ export function ExperienceClient() {
             </p>
           </div>
 
-          <StatusBadge
-            status="available"
-            label={AVAILABILITY.label}
-            size="sm"
-            className="self-start sm:self-auto"
-          />
+          <div className="flex items-center gap-2.5 self-start sm:self-auto">
+            <ClaudeSprite id="coffee" size={46} mobileSize={36} quipAlign="right" />
+            <StatusBadge
+              status="available"
+              label={AVAILABILITY.label}
+              size="sm"
+            />
+          </div>
         </div>
       </div>
 

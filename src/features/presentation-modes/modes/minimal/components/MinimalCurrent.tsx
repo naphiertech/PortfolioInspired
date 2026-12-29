@@ -3,6 +3,7 @@
 import React from "react";
 import { currentBuild } from "@/lib/data";
 import { AUTHOR_INFO, EDUCATION } from "@/lib/siteConfig";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 /**
  * MinimalCurrent
@@ -15,9 +16,12 @@ import { AUTHOR_INFO, EDUCATION } from "@/lib/siteConfig";
 export function MinimalCurrent() {
   return (
     <section className="space-y-4 pt-8 pb-10 border-b border-zinc-200/80 dark:border-white/[0.08]">
-      <h2 className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
-        Currently
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
+          Currently
+        </h2>
+        <ClaudeSprite id="astronaut" size={40} mobileSize={34} tone="muted" quipAlign="right" className="-my-2" />
+      </div>
 
       <dl className="space-y-3 font-serif text-[15px] sm:text-[16px] text-zinc-700 dark:text-[#beb9ad] leading-relaxed">
         <div>

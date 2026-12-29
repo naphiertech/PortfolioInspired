@@ -7,6 +7,7 @@ import {
   type ContributionData,
   fetchCombinedContributions,
 } from "@/lib/githubContributions";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 const CELL_SIZE = 9;
 const CELL_GAP = 2;
@@ -93,10 +94,13 @@ export function MinimalContributions() {
 
   return (
     <section data-creative-note="activity" className="space-y-4 pt-8 pb-10 border-b border-zinc-200/80 dark:border-white/[0.08]">
-      <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-3">
-        <h2 className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
-          GitHub Contributions
-        </h2>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-3">
+        <div className="flex items-center gap-2">
+          <h2 className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
+            GitHub Contributions
+          </h2>
+          <ClaudeSprite id="builder" size={38} mobileSize={32} tone="muted" quipAlign="left" className="-my-2" />
+        </div>
         <div className="flex items-baseline gap-2 flex-wrap">
           <span className="font-mono text-xs sm:text-[13px] text-zinc-600 dark:text-[#a09a8e]">
             {data.total.toLocaleString()} contributions{data.year ? ` in ${data.year}` : ""}

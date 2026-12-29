@@ -11,6 +11,7 @@ import { useUISound } from "@/context/SoundContext";
 import { sectionContainerVariants } from "@/lib/motion";
 import { CreativeSceneReveal, useCreativeMode } from "@/features/creative-mode";
 import { CampfireGutter } from "@/features/margin-easter-eggs";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 const RocketMountain = dynamic(
   () => import("./RocketMountain").then((m) => m.RocketMountain),
@@ -47,6 +48,7 @@ export function FieldNotesSection() {
         description="Things I've been thinking about while building."
         actionHref="/notes"
         actionLabel="all notes"
+        sprite={<ClaudeSprite id="thinker" size={40} mobileSize={32} quipAlign="right" className="-my-1.5" />}
         className="mb-1 pb-2 border-b border-border-divider"
       />
 

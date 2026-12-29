@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { fieldNotes } from "@/lib/fieldNotes";
 import { EditorialDivider } from "@/components/EditorialDivider";
 import { useUISound } from "@/context/SoundContext";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function NotesPageClient() {
   const { playHover, playClick } = useUISound();
@@ -30,9 +31,12 @@ export function NotesPageClient() {
               {"// Things I've been thinking about while building."}
             </p>
           </div>
-          <span className="font-mono text-xs text-muted-foreground bg-muted-subtle px-2.5 py-1 rounded border border-border-hairline flex-shrink-0">
-            {fieldNotes.length} notes
-          </span>
+          <div className="flex items-center gap-2.5 flex-shrink-0">
+            <ClaudeSprite id="thinker" size={46} mobileSize={36} quipAlign="right" />
+            <span className="font-mono text-xs text-muted-foreground bg-muted-subtle px-2.5 py-1 rounded border border-border-hairline flex-shrink-0">
+              {fieldNotes.length} notes
+            </span>
+          </div>
         </div>
       </div>
 

@@ -7,6 +7,7 @@ import { fieldNotes } from "@/lib/fieldNotes";
 import { EditorialDivider } from "@/components/EditorialDivider";
 import { useUISound } from "@/context/SoundContext";
 import { FocusNavigation } from "../components/FocusNavigation";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 /**
  * FocusNotesPage
@@ -36,13 +37,16 @@ export function FocusNotesPage() {
             <span>cd .. / home</span>
           </Link>
 
-          <div className="space-y-1.5">
-            <h1 className="font-sans text-2xl sm:text-3xl font-bold text-ink tracking-tight">
-              Field Notes
-            </h1>
-            <p className="font-mono text-xs sm:text-[13px] text-zinc-500 dark:text-zinc-400 mt-1">
-              Things I&apos;ve been thinking about while building.
-            </p>
+          <div className="flex items-start sm:items-center justify-between gap-3">
+            <div className="space-y-1.5">
+              <h1 className="font-sans text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+                Field Notes
+              </h1>
+              <p className="font-mono text-xs sm:text-[13px] text-zinc-500 dark:text-zinc-400 mt-1">
+                Things I&apos;ve been thinking about while building.
+              </p>
+            </div>
+            <ClaudeSprite id="thinker" size={44} mobileSize={34} tone="muted" quipAlign="right" className="shrink-0" />
           </div>
         </div>
 

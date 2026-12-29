@@ -10,13 +10,10 @@ import { ProjectMedia } from "@/components/ProjectMedia";
 import { EditorialDivider } from "@/components/EditorialDivider";
 import { useUISound } from "@/context/SoundContext";
 import { PROJECT_CURSOR_LABELS } from "@/lib/cursorConfig";
-import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
-import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function ProjectsPageClient() {
   const { playHover, playClick } = useUISound();
-  const { mode } = usePresentationMode();
-  const showSnow = isDecemberSeason() && mode === "default";
 
   return (
     <div className="w-full select-none">
@@ -41,9 +38,12 @@ export function ProjectsPageClient() {
               {"// Selected software engineering, full-stack, and mobile applications"}
             </p>
           </div>
-          <span className="font-mono text-xs text-muted-foreground bg-muted-subtle px-2.5 py-1 rounded border border-border-hairline">
-            {fullProjects.length} builds
-          </span>
+          <div className="flex items-center gap-2.5 flex-shrink-0">
+            <ClaudeSprite id="coder" size={46} mobileSize={36} quipAlign="right" />
+            <span className="font-mono text-xs text-muted-foreground bg-muted-subtle px-2.5 py-1 rounded border border-border-hairline">
+              {fullProjects.length} builds
+            </span>
+          </div>
         </div>
       </div>
 
@@ -52,12 +52,11 @@ export function ProjectsPageClient() {
 
       {/* 2-Column Responsive CAD Project Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        {fullProjects.map((project, idx) => (
+        {fullProjects.map((project) => (
           <article
             key={project.slug}
             className="cad-project-card group relative flex flex-col justify-between"
           >
-            {showSnow && <SnowDriftCap variant="card" seed={idx} />}
             {/* Full Card Clickable Link to Detail Page */}
             <Link
               href={`/projects/${project.slug}`}

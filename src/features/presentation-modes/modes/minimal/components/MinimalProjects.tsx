@@ -28,6 +28,7 @@ import { MinimalProjectActions } from "./MinimalActionPreview";
 import { PROJECT_CURSOR_LABELS } from "@/lib/cursorConfig";
 import { hasTechIcon, TechIcon } from "@/components/TechIcon";
 import { useUISound } from "@/context/SoundContext";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 const INITIAL_PROJECTS_COUNT = 2;
 
@@ -406,9 +407,12 @@ export function MinimalProjects() {
   return (
     <TooltipPrimitive.Provider delayDuration={100} skipDelayDuration={150}>
       <section data-guide="projects" data-creative-note="projects" className="space-y-6 pt-8 pb-10 border-b border-zinc-200/80 dark:border-white/[0.08]">
-        <h2 className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
-          Selected Work
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
+            Selected Work
+          </h2>
+          <ClaudeSprite id="coder" size={40} mobileSize={34} tone="muted" quipAlign="right" className="-my-2" />
+        </div>
 
         <div className="space-y-8">
           {visibleProjects.map((project) => (

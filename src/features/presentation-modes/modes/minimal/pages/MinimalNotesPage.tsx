@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { fieldNotes } from "@/lib/fieldNotes";
 import { ebGaramond } from "../fonts";
 import { MinimalHeader } from "../components/MinimalHeader";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 /**
  * MinimalNotesPage
@@ -36,9 +37,12 @@ export function MinimalNotesPage() {
 
         {/* Page Heading */}
         <header className="space-y-2 border-b border-zinc-200/80 dark:border-white/[0.08] pb-6">
-          <h1 className="font-serif italic text-2xl sm:text-3xl text-zinc-900 dark:text-[#eae6df] font-normal tracking-tight">
-            Field Notes Archive
-          </h1>
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="font-serif italic text-2xl sm:text-3xl text-zinc-900 dark:text-[#eae6df] font-normal tracking-tight">
+              Field Notes Archive
+            </h1>
+            <ClaudeSprite id="thinker" size={42} mobileSize={34} tone="muted" quipAlign="right" className="shrink-0" />
+          </div>
           <p className="font-serif text-[15px] sm:text-[16px] text-zinc-600 dark:text-[#9e998e] leading-relaxed">
             Observations on interface ergonomics, system resilience, AI-assisted development velocity, and software craftsmanship.
           </p>

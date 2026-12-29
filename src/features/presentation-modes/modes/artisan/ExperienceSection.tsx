@@ -76,6 +76,7 @@ import {
 } from "@/lib/data";
 import { EXPERIENCE_DATA, EDUCATION_DATA } from "./data";
 import { useTheme } from "@/components/ThemeProvider";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 interface ExperienceSectionProps {
   isDark?: boolean;
@@ -237,15 +238,18 @@ export function ExperienceSection({
 
       {/* 2. Heading */}
       <div className="space-y-3 text-center max-w-xl px-4 pt-2 pb-10">
-        {standalone ? (
-          <h1 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
-            The Journey So Far
-          </h1>
-        ) : (
-          <h2 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
-            The Journey So Far
-          </h2>
-        )}
+        <div className="inline-flex items-center justify-center gap-2.5">
+          {standalone ? (
+            <h1 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
+              The Journey So Far
+            </h1>
+          ) : (
+            <h2 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
+              The Journey So Far
+            </h2>
+          )}
+          <ClaudeSprite id="coffee" size={46} mobileSize={36} quipAlign="right" />
+        </div>
         <p className="font-sans font-medium text-sm md:text-base text-foreground/80 leading-relaxed">
           Full-stack and UI/UX journey. <br />
           Building practical applications, experimenting, and picking up new skills at every stop.
@@ -293,9 +297,12 @@ export function ExperienceSection({
           {/* Skills Section */}
           <div id="tech-stack" className="space-y-6 pt-4 border-t border-black/10 dark:border-white/10 scroll-mt-20">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="font-mono text-xl font-semibold tracking-wider text-foreground">
-                Skills
-              </h3>
+              <div className="flex items-center gap-2">
+                <h3 className="font-mono text-xl font-semibold tracking-wider text-foreground">
+                  Skills
+                </h3>
+                <ClaudeSprite id="alchemist" size={40} mobileSize={32} quipAlign="left" className="-my-2" />
+              </div>
               <div className="flex gap-2 items-center text-xs md:text-sm text-muted-foreground">
                 <IoBookSharp className="size-3" />
                 <span>Learning & Exploring</span>
@@ -345,10 +352,11 @@ export function ExperienceSection({
           {/* Certifications Section */}
           <div id="certifications" className="space-y-5 pt-4 border-t border-black/10 dark:border-white/10 scroll-mt-20">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-baseline gap-2.5">
+              <div className="flex items-center gap-2.5">
                 <h3 className="font-mono text-xl font-semibold tracking-wider text-foreground">
                   Certifications
                 </h3>
+                <ClaudeSprite id="knight" size={40} mobileSize={32} quipAlign="left" className="-my-2" />
                 <span className="font-sans text-xs text-muted-foreground tabular-nums">
                   {certifications.length} Verified
                 </span>

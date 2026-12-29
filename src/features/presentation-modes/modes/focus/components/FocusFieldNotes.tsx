@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { fieldNotes } from "@/lib/fieldNotes";
 import { useUISound } from "@/context/SoundContext";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 /**
  * FocusFieldNotes
@@ -27,9 +28,12 @@ export function FocusFieldNotes() {
         <h2 className="tracking-wider font-medium font-mono text-xs">
           [ 02 // FIELD NOTES ]
         </h2>
-        <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
-          ENGINEERING NOTES ({fieldNotes.length})
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
+            ENGINEERING NOTES ({fieldNotes.length})
+          </span>
+          <ClaudeSprite id="thinker" size={40} mobileSize={32} tone="muted" quipAlign="right" className="-my-2" />
+        </div>
       </div>
 
       {/* Structured Technical Index */}

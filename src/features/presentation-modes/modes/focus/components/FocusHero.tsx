@@ -8,6 +8,7 @@ import { LocalTime } from "@/components/LocalTime";
 import { ProfileFrameOverlay } from "@/components/ProfileFrameOverlay";
 import { StatusBadge } from "@/components/ProjectStatusBadge";
 import { RotatingRole } from "@/components/RotatingRole";
+import { ClaudeSprite } from "@/features/claude-sprites";
 import styles from "./FocusHero.module.css";
 import {
   AUTHOR_INFO,
@@ -21,7 +22,10 @@ export function FocusHero() {
   const surname = AUTHOR_INFO.name.slice(AUTHOR_INFO.shortName.length).trim();
   return (
     <section aria-label="Identity and candidate overview" className={styles.hero}>
-      <div className={styles.marker}>[ 00 // PROFILE ]</div>
+      <div className="flex items-center justify-between gap-2">
+        <div className={styles.marker}>[ 00 // PROFILE ]</div>
+        <ClaudeSprite id="sparkler" size={40} mobileSize={32} tone="muted" quipAlign="right" className="-my-2" />
+      </div>
       <div className={styles.split}>
         <div className={styles.identity}>
           <p className={styles.availability}><span aria-hidden="true" />{AVAILABILITY.status} for opportunities</p>

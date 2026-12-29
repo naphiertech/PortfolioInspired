@@ -15,6 +15,7 @@ import {
   CertificationInspectorModal,
   IssuerLogo,
 } from "@/components/CertificationShared";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 function getDisplayCertTitle(name: string): string {
   return name.replace(/\s+Career Path$/i, "");
@@ -124,13 +125,16 @@ export function MinimalCertifications() {
         data-creative-note="certifications"
         className="pt-8 pb-10 border-b border-zinc-200/80 dark:border-white/[0.08]"
       >
-        <div className="flex items-baseline justify-between gap-3 pb-3.5 border-b border-dashed border-zinc-200/90 dark:border-white/[0.1]">
+        <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-dashed border-zinc-200/90 dark:border-white/[0.1]">
           <h2 className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
             Certificates
           </h2>
-          <span className="font-mono text-xs text-zinc-500 dark:text-[#827d73] tabular-nums">
-            {certifications.length} verified
-          </span>
+          <div className="flex items-center gap-2">
+            <ClaudeSprite id="knight" size={38} mobileSize={32} tone="muted" quipAlign="right" className="-my-2" />
+            <span className="font-mono text-xs text-zinc-500 dark:text-[#827d73] tabular-nums">
+              {certifications.length} verified
+            </span>
+          </div>
         </div>
 
         {/* 2-Column Hairline-Divided Compact Certificate Grid */}

@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
+import { isNewYearSeason } from "@/features/new-year-fireworks/isNewYearSeason";
 
 const DustCanvas = dynamic(
   () => import("@/components/DustCanvas").then((m) => m.DustCanvas),
@@ -16,6 +17,14 @@ const FlickeringGrid = dynamic(
 
 const StarsBackground = dynamic(
   () => import("@/components/StarsBackground").then((m) => m.StarsBackground),
+  { ssr: false }
+);
+
+const NewYearFireworksCanvas = dynamic(
+  () =>
+    import("@/features/new-year-fireworks/NewYearFireworksCanvas").then(
+      (m) => m.NewYearFireworksCanvas
+    ),
   { ssr: false }
 );
 
@@ -44,6 +53,11 @@ const PortfolioGuideModal = dynamic(
 export function AppOverlays() {
   const pathname = usePathname();
   const { mode, starsEnabled, gridEnabled } = usePresentationMode();
+  const [newYearActive, setNewYearActive] = useState(false);
+
+  useEffect(() => {
+    setNewYearActive(isNewYearSeason());
+  }, []);
 
   const isArtisan = mode === "agent" || pathname === "/artisan";
 
@@ -64,6 +78,9 @@ export function AppOverlays() {
 
       {/* 2. Ambient Global Stars Background Canvas (Fixed behind content) */}
       {starsEnabled && <StarsBackground />}
+
+      {/* 2.5 Seasonal Pixel-Art New Year Fireworks Background (Standard mode only, Dec 29 – Jan 3) */}
+      {mode === "default" && newYearActive && <NewYearFireworksCanvas />}
 
       {/* 3. AI Assistant Chat Widget */}
       <ChatWidget />

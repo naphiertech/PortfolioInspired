@@ -26,6 +26,7 @@ import {
   ResourceSubItem,
 } from "@/features/resources-drawer";
 import { useUISound } from "@/context/SoundContext";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 interface ResourcesSectionProps {
   standalone?: boolean;
@@ -125,12 +126,15 @@ export function ResourcesSection({
 
       {/* 1. Centered Editorial Header (Matches Selected Projects & Experience) */}
       <div className="space-y-3 text-center max-w-xl px-4 pb-6">
-        <h1
-          id="resources-page-heading"
-          className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground"
-        >
-          Resources &amp; Toolbook
-        </h1>
+        <div className="inline-flex items-center justify-center gap-2.5">
+          <h1
+            id="resources-page-heading"
+            className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground"
+          >
+            Resources &amp; Toolbook
+          </h1>
+          <ClaudeSprite id="astronomer" size={46} mobileSize={36} quipAlign="right" />
+        </div>
         <p className="font-sans font-medium text-sm md:text-base text-foreground/80 leading-relaxed">
           The coding agents, design skills, architectural workflows, and
           production tooling I rely on to ship full-stack software reliably.

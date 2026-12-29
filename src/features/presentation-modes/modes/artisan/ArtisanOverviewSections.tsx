@@ -16,6 +16,7 @@ import {
 import { fieldNotes } from "@/lib/fieldNotes";
 import { AUTHOR_INFO, SOCIAL_PROFILES } from "@/lib/siteConfig";
 import { EXPERIENCE_DATA, EDUCATION_DATA } from "./data";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 export interface ArtisanSkillBadge {
   name: string;
@@ -74,14 +75,17 @@ export function ArtisanOverviewSections({
             <span className={SECTION_INDEX_CLASS}>01</span>
             <span>Field Notes</span>
           </h2>
-          <Link
-            href="/notes"
-            onClick={(e) => onTabLinkClick(e, "notes")}
-            className={SECTION_LINK_CLASS}
-          >
-            All {fieldNotes.length} notes
-            <LuArrowUpRight className="size-3" aria-hidden={true} />
-          </Link>
+          <div className="flex items-center gap-2 shrink-0">
+            <ClaudeSprite id="thinker" size={38} mobileSize={32} quipAlign="right" className="-my-2" />
+            <Link
+              href="/notes"
+              onClick={(e) => onTabLinkClick(e, "notes")}
+              className={SECTION_LINK_CLASS}
+            >
+              All {fieldNotes.length} notes
+              <LuArrowUpRight className="size-3" aria-hidden={true} />
+            </Link>
+          </div>
         </div>
 
         <div className="divide-y divide-black/10 dark:divide-white/10">
@@ -133,14 +137,17 @@ export function ArtisanOverviewSections({
             <span className={SECTION_INDEX_CLASS}>02</span>
             <span>Projects</span>
           </h2>
-          <Link
-            href="/projects"
-            onClick={(e) => onTabLinkClick(e, "projects")}
-            className={SECTION_LINK_CLASS}
-          >
-            All {fullProjects.length} projects
-            <LuArrowUpRight className="size-3" aria-hidden={true} />
-          </Link>
+          <div className="flex items-center gap-2 shrink-0">
+            <ClaudeSprite id="coder" size={38} mobileSize={32} quipAlign="right" className="-my-2" />
+            <Link
+              href="/projects"
+              onClick={(e) => onTabLinkClick(e, "projects")}
+              className={SECTION_LINK_CLASS}
+            >
+              All {fullProjects.length} projects
+              <LuArrowUpRight className="size-3" aria-hidden={true} />
+            </Link>
+          </div>
         </div>
 
         <div className="relative mx-auto w-full h-[360px] sm:h-[400px] flex items-center justify-center overflow-x-clip">
@@ -300,14 +307,17 @@ export function ArtisanOverviewSections({
               <span className={SECTION_INDEX_CLASS}>03</span>
               <span>Experience</span>
             </h2>
-            <Link
-              href="/experience"
-              onClick={(e) => onTabLinkClick(e, "experience")}
-              className={SECTION_LINK_CLASS}
-            >
-              Full history
-              <LuArrowUpRight className="size-3" aria-hidden={true} />
-            </Link>
+            <div className="flex items-center gap-2 shrink-0">
+              <ClaudeSprite id="coffee" size={38} mobileSize={32} quipAlign="right" className="-my-2" />
+              <Link
+                href="/experience"
+                onClick={(e) => onTabLinkClick(e, "experience")}
+                className={SECTION_LINK_CLASS}
+              >
+                Full history
+                <LuArrowUpRight className="size-3" aria-hidden={true} />
+              </Link>
+            </div>
           </div>
 
           <div className="divide-y divide-black/10 dark:divide-white/10">
@@ -356,14 +366,17 @@ export function ArtisanOverviewSections({
             <h3 className="font-mono text-lg font-semibold tracking-wider text-foreground">
               Core Stack
             </h3>
-            <Link
-              href="/tech-stack"
-              onClick={(e) => onTabLinkClick(e, "experience#tech-stack")}
-              className={SECTION_LINK_CLASS}
-            >
-              All skills
-              <LuArrowUpRight className="size-3" aria-hidden={true} />
-            </Link>
+            <div className="flex items-center gap-2 shrink-0">
+              <ClaudeSprite id="alchemist" size={38} mobileSize={32} quipAlign="right" className="-my-2" />
+              <Link
+                href="/tech-stack"
+                onClick={(e) => onTabLinkClick(e, "experience#tech-stack")}
+                className={SECTION_LINK_CLASS}
+              >
+                All skills
+                <LuArrowUpRight className="size-3" aria-hidden={true} />
+              </Link>
+            </div>
           </div>
           <div className="flex flex-wrap gap-2">
             {skills.map((skill) => {
@@ -394,14 +407,17 @@ export function ArtisanOverviewSections({
             <span className={SECTION_INDEX_CLASS}>04</span>
             <span>Certifications</span>
           </h2>
-          <Link
-            href="/certifications"
-            onClick={(e) => onTabLinkClick(e, "experience#certifications")}
-            className={SECTION_LINK_CLASS}
-          >
-            {certifications.length} Verified
-            <LuArrowUpRight className="size-3" aria-hidden={true} />
-          </Link>
+          <div className="flex items-center gap-2 shrink-0">
+            <ClaudeSprite id="knight" size={38} mobileSize={32} quipAlign="right" className="-my-2" />
+            <Link
+              href="/certifications"
+              onClick={(e) => onTabLinkClick(e, "experience#certifications")}
+              className={SECTION_LINK_CLASS}
+            >
+              {certifications.length} Verified
+              <LuArrowUpRight className="size-3" aria-hidden={true} />
+            </Link>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
@@ -422,15 +438,18 @@ export function ArtisanOverviewSections({
             <span className={SECTION_INDEX_CLASS}>05</span>
             <span>GitHub Activity</span>
           </h2>
-          <a
-            href={SOCIAL_PROFILES.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={SECTION_LINK_CLASS}
-          >
-            {AUTHOR_INFO.handle}
-            <LuArrowUpRight className="size-3" aria-hidden={true} />
-          </a>
+          <div className="flex items-center gap-2 shrink-0">
+            <ClaudeSprite id="builder" size={38} mobileSize={32} quipAlign="right" className="-my-2" />
+            <a
+              href={SOCIAL_PROFILES.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={SECTION_LINK_CLASS}
+            >
+              {AUTHOR_INFO.handle}
+              <LuArrowUpRight className="size-3" aria-hidden={true} />
+            </a>
+          </div>
         </div>
 
         <ArtisanGithubContributions variant="editorial" />

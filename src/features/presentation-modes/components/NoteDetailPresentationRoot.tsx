@@ -7,6 +7,7 @@ import { usePresentationMode } from "../context/PresentationModeContext";
 import type { FieldNote } from "@/lib/fieldNotes";
 import { NoteDetailClient } from "@/app/notes/[slug]/NoteDetailClient";
 import { ArtisanPortfolioLayout } from "../modes/artisan/ArtisanPortfolioLayout";
+import { ClaudeSprite } from "@/features/claude-sprites";
 import dynamic from "next/dynamic";
 
 const FocusNoteDetailPage = dynamic(
@@ -73,9 +74,12 @@ function ArtisanNoteDetailStandalone({
           <span>{note.readTime}</span>
         </div>
 
-        <h1 className="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-tight">
-          {note.title}
-        </h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-foreground leading-tight">
+            {note.title}
+          </h1>
+          <ClaudeSprite id="reader" size={42} mobileSize={34} quipAlign="right" className="shrink-0" />
+        </div>
 
         <div className="flex flex-wrap gap-1.5 pt-1">
           {note.tags.map((tag) => (

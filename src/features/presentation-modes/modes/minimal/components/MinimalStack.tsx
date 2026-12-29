@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { TechIcon } from "@/components/TechIcon";
 import { techSections } from "@/lib/data";
+import { ClaudeSprite } from "@/features/claude-sprites";
 import styles from "./MinimalStack.module.css";
 
 const languages = new Set(["HTML5", "CSS3", "JavaScript", "TypeScript", "Dart", "PHP", "Python", "Rust"]);
@@ -37,9 +38,12 @@ export function MinimalStack() {
 
   return (
     <section data-creative-note="tools" className="space-y-4 pt-8 pb-10 border-b border-zinc-200/80 dark:border-white/[0.08]">
-      <h2 id={sectionId + "-heading"} className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
-        Tools I use? See below
-      </h2>
+      <div className="flex items-center justify-between gap-3">
+        <h2 id={sectionId + "-heading"} className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
+          Tools I use? See below
+        </h2>
+        <ClaudeSprite id="alchemist" size={40} mobileSize={34} tone="muted" quipAlign="right" className="-my-2" />
+      </div>
       <p className={styles.intro}>
         I build web interfaces with <TechPill name="React" /> and <TechPill name="Next.js" />,
         style them with <TechPill name="Tailwind CSS" />, and work with <TechPill name="Supabase" /> and <TechPill name="PostgreSQL" /> for data.

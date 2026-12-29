@@ -15,6 +15,7 @@ import {
 import { FaGithub } from "react-icons/fa6";
 import { fullProjects, FullProjectItem } from "@/lib/data";
 import { MacbookPro } from "@/components/ui/macbook-pro";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 const EASE_SMOOTH_OUT = [0.22, 1, 0.36, 1] as const;
 
@@ -125,15 +126,18 @@ export function ProjectsSection({
     <div className="w-full flex flex-col items-center pt-8 sm:pt-10 pb-4 px-4 sm:px-6">
       {/* 1. Page Header */}
       <div className="space-y-3 text-center max-w-xl px-4 pb-6">
-        {standalone && !initialProjectSlug ? (
-          <h1 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
-            Selected Projects
-          </h1>
-        ) : (
-          <h2 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
-            Selected Projects
-          </h2>
-        )}
+        <div className="inline-flex items-center justify-center gap-2.5">
+          {standalone && !initialProjectSlug ? (
+            <h1 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
+              Selected Projects
+            </h1>
+          ) : (
+            <h2 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
+              Selected Projects
+            </h2>
+          )}
+          <ClaudeSprite id="coder" size={46} mobileSize={36} quipAlign="right" />
+        </div>
         <p className="font-sans font-medium text-sm md:text-base text-foreground/80 leading-relaxed">
           Production systems, client platforms, and privacy-first digital tools engineered with modern TypeScript and React.
         </p>

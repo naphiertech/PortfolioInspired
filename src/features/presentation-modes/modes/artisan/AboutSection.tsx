@@ -30,6 +30,7 @@ import {
 } from "./data";
 import { ArtisanResources } from "./ArtisanResources";
 import { ReadingShelf } from "@/components/ReadingShelf";
+import { ClaudeSprite } from "@/features/claude-sprites";
 import { EDUCATION, RESUME_PATH, AVAILABILITY } from "@/lib/siteConfig";
 
 function ClaudeIcon({ className = "w-5 h-5" }: { className?: string }) {
@@ -180,9 +181,12 @@ export function AboutSection({ onNavigateTab }: AboutSectionProps) {
     <div className="w-full flex flex-col items-center pt-8 sm:pt-10 pb-4 px-4 sm:px-6">
       {/* 1. Page Header */}
       <div className="w-full max-w-2xl text-center space-y-3 mb-8 sm:mb-12">
-        <h2 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
-          About Me
-        </h2>
+        <div className="inline-flex items-center justify-center gap-2.5">
+          <h2 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
+            About Me
+          </h2>
+          <ClaudeSprite id="painter" size={46} mobileSize={36} quipAlign="right" />
+        </div>
         <p className="font-sans font-medium text-sm md:text-base text-foreground/80 leading-relaxed max-w-xl mx-auto">
           Student, builder, and interface enthusiast. A glimpse into my background, craft philosophy, and life offline.
         </p>
@@ -384,7 +388,7 @@ export function AboutSection({ onNavigateTab }: AboutSectionProps) {
 
         {/* 3. Everyday Carry & Workspace */}
         <section id="about-gear" aria-label="Everyday carry and workspace" className="space-y-4 scroll-mt-20">
-          <div className="flex items-center justify-between pb-2 border-b border-black/8 dark:border-white/[0.05]">
+          <div className="flex items-end justify-between gap-3 pb-2 border-b border-black/8 dark:border-white/[0.05]">
             <div className="space-y-1">
               <h3 className="font-mono text-xl font-semibold tracking-wider text-foreground">
                 Workspace &amp; Gear
@@ -393,9 +397,12 @@ export function AboutSection({ onNavigateTab }: AboutSectionProps) {
                 The daily hardware and physical tools I rely on for building and design.
               </p>
             </div>
-            <span className="font-sans text-xs text-muted-foreground">
-              Daily Drivers
-            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <ClaudeSprite id="juggler" size={42} mobileSize={34} quipAlign="right" />
+              <span className="font-sans text-xs text-muted-foreground">
+                Daily Drivers
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-4 pt-1">
@@ -442,7 +449,7 @@ export function AboutSection({ onNavigateTab }: AboutSectionProps) {
 
         {/* 4. Moments & Photo Gallery */}
         <section id="about-moments" aria-label="Moments and photo gallery" className="space-y-4 scroll-mt-20">
-          <div className="flex items-center justify-between pb-2 border-b border-black/10 dark:border-white/10">
+          <div className="flex items-end justify-between gap-3 pb-2 border-b border-black/10 dark:border-white/10">
             <div className="space-y-1">
               <h3 className="font-mono text-xl font-semibold tracking-wider text-foreground">
                 Moments &amp; Memories
@@ -451,9 +458,12 @@ export function AboutSection({ onNavigateTab }: AboutSectionProps) {
                 Hackathons, student capstones, team milestones, and creative downtime.
               </p>
             </div>
-            <span className="font-sans text-xs text-muted-foreground">
-              {ARTISAN_GALLERY.length} Moments
-            </span>
+            <div className="flex items-center gap-2 shrink-0">
+              <ClaudeSprite id="hammock" size={42} mobileSize={34} quipAlign="right" />
+              <span className="font-sans text-xs text-muted-foreground">
+                {ARTISAN_GALLERY.length} Moments
+              </span>
+            </div>
           </div>
 
           {/* Gallery Bento Grid */}

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FieldNote, fieldNotes } from "@/lib/fieldNotes";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 const INITIAL_NOTES_COUNT = 2;
 
@@ -60,13 +61,16 @@ export function MinimalFieldNotes() {
       data-creative-note="field-notes"
       className="space-y-6 pt-8 pb-10 border-b border-zinc-200/80 dark:border-white/[0.08]"
     >
-      <div className="space-y-1">
-        <h2 className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
-          Field Notes
-        </h2>
-        <p className="font-serif italic text-zinc-600 dark:text-[#9e998e] text-[15px] sm:text-[16px]">
-          A few things I&apos;ve been thinking about while building.
-        </p>
+      <div className="flex items-end justify-between gap-3">
+        <div className="space-y-1">
+          <h2 className="font-serif italic text-lg sm:text-xl text-zinc-800 dark:text-[#dedad0] font-normal">
+            Field Notes
+          </h2>
+          <p className="font-serif italic text-zinc-600 dark:text-[#9e998e] text-[15px] sm:text-[16px]">
+            A few things I&apos;ve been thinking about while building.
+          </p>
+        </div>
+        <ClaudeSprite id="reader" size={40} mobileSize={34} tone="muted" quipAlign="right" className="shrink-0" />
       </div>
 
       <div className="space-y-7 pt-1">

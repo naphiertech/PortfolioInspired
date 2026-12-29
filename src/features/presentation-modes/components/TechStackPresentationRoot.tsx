@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { usePresentationMode } from "../context/PresentationModeContext";
 import { ArtisanPortfolioLayout } from "../modes/artisan/ArtisanPortfolioLayout";
 import { TechIcon } from "@/components/TechIcon";
+import { ClaudeSprite } from "@/features/claude-sprites";
 import { getProjectsUsingTech, techSections, techStackIntro } from "@/lib/data";
 
 function ArtisanTechStackStandalone() {
@@ -31,9 +32,12 @@ function ArtisanTechStackStandalone() {
               {techStackIntro.headline} {techStackIntro.footer}
             </p>
           </div>
-          <span className="font-sans text-xs text-muted-foreground tabular-nums px-3 py-1 rounded-full border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03]">
-            {totalTools} Tools
-          </span>
+          <div className="flex items-center gap-2.5">
+            <ClaudeSprite id="alchemist" size={44} mobileSize={34} quipAlign="right" />
+            <span className="font-sans text-xs text-muted-foreground tabular-nums px-3 py-1 rounded-full border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03]">
+              {totalTools} Tools
+            </span>
+          </div>
         </div>
       </div>
 

@@ -1,14 +1,11 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
 import { ProfileFrameOverlay } from "./ProfileFrameOverlay";
 import NextImage from "next/image";
 import { useTheme } from "./ThemeProvider";
 import { ThemeToggle } from "./ThemeToggle";
 import { SoundToggle } from "./SoundToggle";
-import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
-import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
 import dynamic from "next/dynamic";
 
 const CreativeModeToggle = dynamic(
@@ -25,7 +22,7 @@ import { StatusBadge } from "./ProjectStatusBadge";
 import { CalBookingTrigger } from "./CalBookingModal";
 import { EditorialBio } from "./EditorialBio";
 import { RetroComputerWidget } from "@/features/retro-computer";
-import { ChristmasTreeGutter } from "@/features/margin-easter-eggs";
+import { ClaudeSprite } from "@/features/claude-sprites";
 import {
   AUTHOR_INFO,
   AVAILABILITY,
@@ -189,10 +186,7 @@ const SOCIAL_ACTIONS = [
 
 export function ProfileHeader() {
   const { resolvedTheme } = useTheme();
-  const { mode } = usePresentationMode();
-  const pathname = usePathname();
   const isDark = resolvedTheme === "dark";
-  const showSnow = isDecemberSeason() && mode === "default" && pathname === "/";
   return (
     <section data-creative-note="hero" className="relative w-full select-none mb-2 sm:mb-3">
       {/* Top Portfolio Visual Banner */}
@@ -224,7 +218,15 @@ export function ProfileHeader() {
             <ThemeToggle variant="default" />
           </div>
         </div>
-        {showSnow && <SnowDriftCap variant="banner" />}
+        {/* Stationary Sparkler Claude tucked cleanly in the open right blueprint bay beside the Hero banner */}
+        <ClaudeSprite
+          id="sparkler"
+          size={48}
+          flip
+          quip="Cheers to 2027!"
+          quipAlign="right"
+          className="hidden xl:inline-flex !absolute -right-[66px] bottom-2 z-20"
+        />
       </div>
 
       {/* Profile Header Content Container */}
@@ -390,16 +392,13 @@ export function ProfileHeader() {
       </div>
 
       {/* Horizontal Structural Rail before Developer Profile Matrix */}
-      <div className="relative mt-5 mb-3 sm:mt-6 sm:mb-4">
-        <EditorialDivider variant="hatch" snowy={showSnow} snowSeed={0} className="my-0" />
-        {showSnow && <ChristmasTreeGutter />}
-      </div>
+      <EditorialDivider variant="hatch" className="mt-5 mb-3 sm:mt-6 sm:mb-4" />
 
       {/* Structured Developer Profile Matrix (Current Focus, Capabilities, Principles) */}
       <ProfileInfoBlock />
 
       {/* Horizontal Structural Rail before GitHub Graph */}
-      <EditorialDivider variant="hatch" snowy={showSnow} snowSeed={1} className="my-3 sm:my-4" />
+      <EditorialDivider variant="hatch" className="my-3 sm:my-4" />
 
       {/* Real GitHub Contribution Graph */}
       <DeferredGithubContributions />

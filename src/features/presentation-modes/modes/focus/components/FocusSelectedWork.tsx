@@ -6,6 +6,7 @@ import { fullProjects, FullProjectItem } from "@/lib/data";
 import { ProjectStatusBadge } from "@/components/ProjectStatusBadge";
 import { TechIcon } from "@/components/TechIcon";
 import { PROJECT_CURSOR_LABELS } from "@/lib/cursorConfig";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function FocusSelectedWork() {
   // Key projects to highlight in Focus Mode
@@ -21,9 +22,12 @@ export function FocusSelectedWork() {
         <h2 className="tracking-wider font-medium font-mono text-xs">
           [ 03 // PROJECTS ]
         </h2>
-        <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
-          SELECTED PROJECTS ({projects.length})
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
+            SELECTED PROJECTS ({projects.length})
+          </span>
+          <ClaudeSprite id="coder" size={42} mobileSize={32} tone="muted" quipAlign="right" className="-my-2" />
+        </div>
       </div>
 
       {/* Alternating Editorial Project Showcase */}

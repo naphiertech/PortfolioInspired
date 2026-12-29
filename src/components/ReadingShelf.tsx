@@ -8,6 +8,7 @@ import { BookSpine } from "./BookSpine";
 import { SectionHeader } from "./SectionHeader";
 import { useUISound } from "@/context/SoundContext";
 import { sectionContainerVariants, contentBlockVariants } from "@/lib/motion";
+import { ClaudeSprite } from "@/features/claude-sprites";
 import styles from "./ReadingShelf.module.css";
 
 export interface ReadingShelfProps {
@@ -177,9 +178,12 @@ export function ReadingShelf({
           <h2 className="tracking-wider font-medium font-mono text-xs">
             [ 06 // READING SHELF ]
           </h2>
-          <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
-            BOOKS I KEEP COMING BACK TO
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
+              BOOKS I KEEP COMING BACK TO
+            </span>
+            <ClaudeSprite id="reader" size={40} mobileSize={32} tone="muted" quipAlign="right" />
+          </div>
         </div>
 
         <div className="border-t border-dashed border-border-dashed pt-2">
@@ -199,7 +203,7 @@ export function ReadingShelf({
       >
         <MarginAnnotation visibilityClass="hidden min-[1360px]:block" />
 
-        <div className="flex items-baseline justify-between pb-2 border-b border-black/10 dark:border-white/10">
+        <div className="flex items-end justify-between gap-3 pb-2 border-b border-black/10 dark:border-white/10">
           <div className="space-y-1">
             <h3 className="font-mono text-xl font-semibold tracking-wider text-foreground">
               Reading Shelf
@@ -208,9 +212,12 @@ export function ReadingShelf({
               Books I keep coming back to. Select any spine to inspect its cover.
             </p>
           </div>
-          <span className="font-sans text-xs text-muted-foreground shrink-0">
-            {READING_SHELF_BOOKS.length} Books
-          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <ClaudeSprite id="reader" size={44} mobileSize={34} quipAlign="right" />
+            <span className="font-sans text-xs text-muted-foreground shrink-0">
+              {READING_SHELF_BOOKS.length} Books
+            </span>
+          </div>
         </div>
 
         <div className="pt-1">{shelfCore}</div>
@@ -238,22 +245,25 @@ export function ReadingShelf({
         label="READING-SHELF"
         description="Books that shaped how I think, design, and build."
         actionComponent={
-          openId ? (
-            <button
-              type="button"
-              onClick={() => {
-                playClose();
-                setOpenId(null);
-              }}
-              className="font-mono text-xs text-muted-foreground hover:text-ink transition-colors cursor-pointer"
-            >
-              close cover ×
-            </button>
-          ) : (
-            <span className="font-mono text-xs text-muted-foreground/80 tabular-nums">
-              {READING_SHELF_BOOKS.length} books
-            </span>
-          )
+          <div className="flex items-center gap-2">
+            <ClaudeSprite id="reader" size={42} mobileSize={34} quipAlign="right" />
+            {openId ? (
+              <button
+                type="button"
+                onClick={() => {
+                  playClose();
+                  setOpenId(null);
+                }}
+                className="font-mono text-xs text-muted-foreground hover:text-ink transition-colors cursor-pointer"
+              >
+                close cover ×
+              </button>
+            ) : (
+              <span className="font-mono text-xs text-muted-foreground/80 tabular-nums">
+                {READING_SHELF_BOOKS.length} books
+              </span>
+            )}
+          </div>
         }
         className="mb-2 pb-2 border-b border-border-hairline/40"
       />

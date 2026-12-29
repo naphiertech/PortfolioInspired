@@ -41,6 +41,7 @@ import { CalBookingTrigger } from "@/components/CalBookingModal";
 import { StatusBadge, ProjectStatusBadge } from "@/components/ProjectStatusBadge";
 import { useUISound } from "@/context/SoundContext";
 import { FocusNavigation } from "../components/FocusNavigation";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 const categorySyntaxMap: Record<string, string> = {
   Frontend: "<FRONTEND/>",
@@ -212,6 +213,7 @@ export function FocusExperiencePage() {
               My work, skills, certificates, and the roles I’m looking for.
             </p>
           </div>
+          <ClaudeSprite id="coffee" size={44} mobileSize={34} tone="muted" quipAlign="right" />
         </div>
       </div>
 

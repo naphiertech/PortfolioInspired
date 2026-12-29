@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { experiences } from "@/lib/data";
 import { StatusBadge } from "@/components/ProjectStatusBadge";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function FocusExperience() {
   return (
@@ -12,9 +13,12 @@ export function FocusExperience() {
         <h2 className="tracking-wider font-medium font-mono text-xs">
           [ 05 // EXPERIENCE ]
         </h2>
-        <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
-          EXPERIENCE & EDUCATION
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
+            EXPERIENCE & EDUCATION
+          </span>
+          <ClaudeSprite id="coffee" size={40} mobileSize={32} tone="muted" quipAlign="right" className="-my-2" />
+        </div>
       </div>
 
       {/* Chronological Balanced Rows: 160px Period on Desktop, Structured Stack on Mobile */}

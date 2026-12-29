@@ -25,6 +25,7 @@ import {
 import { TechIconTile } from "@/components/TechIconTile";
 import { ProjectStatusBadge } from "@/components/ProjectStatusBadge";
 import { useUISound } from "@/context/SoundContext";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 const categorySyntaxMap: Record<string, string> = {
   Frontend: "<frontend/>",
@@ -88,13 +89,16 @@ export function TechStackSection({ defaultShowAll = false }: { defaultShowAll?: 
 
   return (
     <section id="tech-stack" className="scroll-mt-20 sm:scroll-mt-24 space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <span className="font-caps text-xs text-muted-foreground uppercase tracking-wider font-mono font-semibold">
           &lt;skills-and-tools/&gt;
         </span>
-        <span className="font-mono text-xs text-muted-foreground">
-          {totalSkills} tools in {techSections.length} groups
-        </span>
+        <div className="flex items-center gap-2">
+          <ClaudeSprite id="alchemist" size={38} mobileSize={32} quipAlign="right" className="-my-2" />
+          <span className="font-mono text-xs text-muted-foreground">
+            {totalSkills} tools in {techSections.length} groups
+          </span>
+        </div>
       </div>
 
       <p className="max-w-2xl font-sans text-sm leading-relaxed text-muted-foreground">
@@ -279,9 +283,12 @@ export function CertificationsSection({
           <span className="font-caps text-xs text-muted-foreground uppercase tracking-wider font-mono font-semibold">
             &lt;certificates/&gt;
           </span>
-          <span className="font-mono text-xs text-muted-foreground tabular-nums">
-            {certifications.length} verified
-          </span>
+          <div className="flex items-center gap-2">
+            <ClaudeSprite id="knight" size={38} mobileSize={32} quipAlign="right" className="-my-2" />
+            <span className="font-mono text-xs text-muted-foreground tabular-nums">
+              {certifications.length} verified
+            </span>
+          </div>
         </div>
 
         {/* Segmented Category Filter */}

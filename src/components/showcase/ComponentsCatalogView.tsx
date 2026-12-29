@@ -14,7 +14,7 @@ import { MinimalHeader } from "@/features/presentation-modes/modes/minimal/compo
 import { ebGaramond } from "@/features/presentation-modes/modes/minimal/fonts";
 import { EditorialDivider } from "@/components/EditorialDivider";
 import { useUISound } from "@/context/SoundContext";
-import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 type FilterValue = "all" | ComponentCategory;
 
@@ -68,7 +68,6 @@ export function ComponentsCatalogView({
   const isFocus = mode === "focus";
   const isMinimal = mode === "minimal";
   const isArtisan = mode === "agent" || insideArtisanShell;
-  const showSnow = isDecemberSeason() && mode === "default" && !insideArtisanShell;
 
   const filteredItems = useMemo(() => {
     if (filter === "all") return COMPONENTS_CATALOG;
@@ -174,11 +173,45 @@ export function ComponentsCatalogView({
 
         {/* Mode-Native Hero */}
         <header className="space-y-3">
-          <div className={isArtisan ? "text-center space-y-2 pb-1" : "space-y-2"}>
-            <h1 className={titleClass}>Drop in. Customize. Ship.</h1>
-            <p className={`${subtitleClass} ${isArtisan ? "mx-auto" : ""}`}>
-              Interactive UI primitives and pixel-art scenes extracted from this portfolio — inspect props live and copy the code directly.
-            </p>
+          <div
+            className={
+              isArtisan
+                ? "text-center space-y-2 pb-1"
+                : "flex items-end justify-between gap-3"
+            }
+          >
+            <div className="space-y-2">
+              <div
+                className={
+                  isArtisan
+                    ? "inline-flex items-center justify-center gap-2.5"
+                    : "block"
+                }
+              >
+                <h1 className={titleClass}>Drop in. Customize. Ship.</h1>
+                {isArtisan && (
+                  <ClaudeSprite
+                    id="wizard"
+                    size={46}
+                    mobileSize={36}
+                    quipAlign="right"
+                  />
+                )}
+              </div>
+              <p className={`${subtitleClass} ${isArtisan ? "mx-auto" : ""}`}>
+                Interactive UI primitives and pixel-art scenes extracted from this portfolio — inspect props live and copy the code directly.
+              </p>
+            </div>
+            {!isArtisan && (
+              <ClaudeSprite
+                id="wizard"
+                size={46}
+                mobileSize={36}
+                tone={isFocus || isMinimal ? "muted" : "vivid"}
+                quipAlign="right"
+                className="shrink-0"
+              />
+            )}
           </div>
 
           {/* Category Filter Chips */}
@@ -221,6 +254,14 @@ export function ComponentsCatalogView({
                 </button>
               );
             })}
+            <ClaudeSprite
+              id="arcade"
+              size={38}
+              mobileSize={32}
+              tone={isFocus || isMinimal ? "muted" : "vivid"}
+              quipAlign="right"
+              className={isArtisan ? "hidden sm:inline-flex" : "ml-auto hidden sm:inline-flex"}
+            />
           </div>
         </header>
 
@@ -240,7 +281,7 @@ export function ComponentsCatalogView({
           <MarginHandNote visibilityClass={marginVisibility} />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
-            {filteredItems.map((item, idx) => (
+            {filteredItems.map((item) => (
               <Link
                 key={item.slug}
                 href={`/components/${item.slug}`}
@@ -248,7 +289,6 @@ export function ComponentsCatalogView({
                 onClick={playClick}
                 className={cardClass}
               >
-                {showSnow && <SnowDriftCap variant="card" seed={idx} />}
                 <div className={thumbFrameClass}>
                   <ComponentThumbnail slug={item.slug} className="size-10" />
                 </div>

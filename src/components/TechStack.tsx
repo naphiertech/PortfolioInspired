@@ -14,6 +14,7 @@ import {
   gridItemVariants,
 } from "@/lib/motion";
 import { CreativeSceneReveal, useCreativeMode } from "@/features/creative-mode";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 const CircuitPlatform = dynamic(
   () => import("./CircuitPlatform").then((m) => m.CircuitPlatform),
@@ -80,6 +81,7 @@ export function TechStack() {
         description="Technologies, frameworks, and development tools I work with."
         actionHref="/experience#tech-stack"
         actionLabel="all technologies"
+        sprite={<ClaudeSprite id="alchemist" size={40} mobileSize={32} quipAlign="right" className="-my-1.5" />}
         className="mb-2 pb-2 border-b border-border-hairline/40"
       />
 

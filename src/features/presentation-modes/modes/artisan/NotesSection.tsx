@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { LuArrowRight, LuX, LuExternalLink } from "react-icons/lu";
 import { fieldNotes, FieldNote } from "@/lib/fieldNotes";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 interface NotesSectionProps {
   standalone?: boolean;
@@ -34,15 +35,18 @@ export function NotesSection({ standalone = false }: NotesSectionProps) {
     <div className="w-full flex flex-col items-center pt-8 sm:pt-10 pb-4 px-4 sm:px-6">
       {/* 1. Page Header */}
       <div className="w-full max-w-2xl text-center space-y-3 mb-8 sm:mb-12">
-        {standalone ? (
-          <h1 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
-            Field Notes
-          </h1>
-        ) : (
-          <h2 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
-            Field Notes
-          </h2>
-        )}
+        <div className="inline-flex items-center justify-center gap-2.5">
+          {standalone ? (
+            <h1 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
+              Field Notes
+            </h1>
+          ) : (
+            <h2 className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground">
+              Field Notes
+            </h2>
+          )}
+          <ClaudeSprite id="thinker" size={46} mobileSize={36} quipAlign="right" />
+        </div>
         <p className="font-sans font-medium text-sm md:text-base text-foreground/80 leading-relaxed max-w-xl mx-auto">
           Things I&apos;ve been thinking about while building. Reflections on interface design, system architecture, AI development, and software craft.
         </p>

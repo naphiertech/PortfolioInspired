@@ -50,6 +50,7 @@ import {
 
 import { Hero3DBackground } from "./Hero3DBackground";
 import { usePerformanceTier } from "@/lib/performanceTier";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 interface HeroSectionProps {
   isDark: boolean;
@@ -317,6 +318,15 @@ export function HeroSection({
                 )}
               </button>
             )}
+
+            <ClaudeSprite
+              id="sparkler"
+              size={42}
+              mobileSize={34}
+              quip="Welcome to the studio!"
+              quipAlign="left"
+              className="-my-1.5"
+            />
           </div>
 
           {isSidebarOpen && (

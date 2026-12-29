@@ -1,14 +1,11 @@
 "use client";
 
 import { type ReactNode, useEffect, useId, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
 import { useUISound } from "@/context/SoundContext";
 import {
   createTruckHornAudio,
   type TruckHornAudioAdapter,
 } from "@/lib/truckHornAudio";
-import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
-import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
 import styles from "./ContributionTruck.module.css";
 
 function CabSVG({
@@ -397,9 +394,6 @@ function RoadSVG() {
 
 export function ContributionTruck({ children }: { children: ReactNode }) {
   const { isSoundEnabled } = useUISound();
-  const { mode } = usePresentationMode();
-  const pathname = usePathname();
-  const showSnow = isDecemberSeason() && mode === "default" && pathname === "/";
   const truckRef = useRef<HTMLDivElement>(null);
   const hornAudioRef = useRef<TruckHornAudioAdapter | null>(null);
   const honkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -487,7 +481,6 @@ export function ContributionTruck({ children }: { children: ReactNode }) {
         <div className={styles.mobileTruckViewport}>
           <div className={styles.mobileTruckCanvas}>
             <div className={`${styles.container} ${styles.mobileTruckContainer}`}>
-              {showSnow && <SnowDriftCap variant="truck" />}
               <div className={styles.cornerTL} aria-hidden="true" />
               <div className={styles.cornerTR} aria-hidden="true" />
               <div className={styles.cornerBL} aria-hidden="true" />

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { Target, Layers, Workflow } from "lucide-react";
 import { profileInfo } from "@/lib/data";
@@ -11,14 +10,9 @@ import {
   gridItemVariants,
 } from "@/lib/motion";
 import { PeekingMascotsStrip } from "@/features/peeking-mascots";
-import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
-import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
 
 export function ProfileInfoBlock() {
   const shouldReduceMotion = useReducedMotion();
-  const { mode } = usePresentationMode();
-  const pathname = usePathname();
-  const showSnow = isDecemberSeason() && mode === "default" && pathname === "/";
 
   return (
     <div
@@ -28,7 +22,6 @@ export function ProfileInfoBlock() {
     >
       {/* Trio of Interactive Eye-Tracking Mascots perched along the top border */}
       <PeekingMascotsStrip />
-      {showSnow && <SnowDriftCap variant="mascots-gap" />}
 
       {/* Architectural Cohesive Matrix: Editorial Focus, Structured Capabilities, Concise Principles */}
       <motion.div

@@ -1,0 +1,196 @@
+.root {
+  --cs-size: 48px;
+  --cs-mobile-size: 38px;
+  --cs-idle-speed: 2s;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cs-mobile-size);
+  height: var(--cs-mobile-size);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+  transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (min-width: 640px) {
+  .root {
+    width: var(--cs-size);
+    height: var(--cs-size);
+  }
+}
+
+.root:focus-visible {
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--text-ink, currentColor);
+}
+
+.root:hover,
+.root:focus-visible {
+  transform: translateY(-2px);
+}
+
+.root:active {
+  transform: scale(0.94);
+}
+
+/* Muted tone for Focus & Minimal layouts: calm grayscale at rest, blooms into color on hover */
+.muted {
+  filter: grayscale(1) contrast(0.95);
+  opacity: 0.72;
+}
+
+.muted:hover,
+.muted:focus-visible,
+.muted[data-state="touch"],
+.muted[data-state="hit"] {
+  filter: grayscale(0) contrast(1);
+  opacity: 1;
+}
+
+.sprite {
+  --cs-frame: var(--cs-mobile-size);
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-image: var(--cs-url);
+  background-repeat: no-repeat;
+  background-size: calc(var(--cs-frame) * 24) var(--cs-frame);
+  background-position: 0 0;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+}
+
+.flipped {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 640px) {
+  .sprite {
+    --cs-frame: var(--cs-size);
+  }
+}
+
+.idle {
+  background-position: 0 0;
+  animation: cs-idle var(--cs-idle-speed) steps(6, end) infinite;
+}
+
+.touch {
+  background-position: calc(var(--cs-frame) * -6) 0;
+  animation: cs-touch 0.8s steps(6, end) infinite;
+}
+
+.hit {
+  background-position: calc(var(--cs-frame) * -18) 0;
+  animation: cs-hit 0.75s steps(6, end) 1;
+}
+
+@keyframes cs-idle {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(var(--cs-frame) * -6);
+  }
+}
+
+@keyframes cs-touch {
+  from {
+    background-position-x: calc(var(--cs-frame) * -6);
+  }
+  to {
+    background-position-x: calc(var(--cs-frame) * -12);
+  }
+}
+
+@keyframes cs-hit {
+  from {
+    background-position-x: calc(var(--cs-frame) * -18);
+  }
+  to {
+    background-position-x: calc(var(--cs-frame) * -24);
+  }
+}
+
+/* Micro speech-bubble quip shown cleanly on hover/focus/click */
+.quip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translate(-50%, 4px) scale(0.95);
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  padding: 2.5px 8px;
+  border-radius: 6px;
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--text-ink, #fafafa);
+  background-color: var(--bg-surface, #1d1d20);
+  border: 1px solid var(--border-dashed, rgba(255, 255, 255, 0.16));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  z-index: 40;
+  transition:
+    opacity 140ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.root:hover .quip,
+.root:focus-visible .quip,
+.root[data-state="touch"] .quip,
+.root[data-state="hit"] .quip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.quipLeft {
+  left: 0;
+  transform: translate(0, 4px) scale(0.95);
+}
+
+.root:hover .quipLeft,
+.root:focus-visible .quipLeft,
+.root[data-state="touch"] .quipLeft,
+.root[data-state="hit"] .quipLeft {
+  transform: translate(0, 0) scale(1);
+}
+
+.quipRight {
+  left: auto;
+  right: 0;
+  transform: translate(0, 4px) scale(0.95);
+}
+
+.root:hover .quipRight,
+.root:focus-visible .quipRight,
+.root[data-state="touch"] .quipRight,
+.root[data-state="hit"] .quipRight {
+  transform: translate(0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idle,
+  .touch,
+  .hit {
+    animation: none !important;
+  }
+
+  .root,
+  .quip {
+    transition-duration: 0.01ms !important;
+  }
+}

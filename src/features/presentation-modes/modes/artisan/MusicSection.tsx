@@ -18,6 +18,7 @@ import {
   MusicTrack,
 } from "@/features/music-drawer";
 import { useUISound } from "@/context/SoundContext";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 interface MusicSectionProps {
   standalone?: boolean;
@@ -99,12 +100,15 @@ export function MusicSection({ standalone = false }: MusicSectionProps) {
 
       {/* 1. Centered Editorial Header (Matches Selected Projects & Experience) */}
       <div className="space-y-3 text-center max-w-xl px-4 pb-6">
-        <h1
-          id="music-page-heading"
-          className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground"
-        >
-          Music &amp; Rotation
-        </h1>
+        <div className="inline-flex items-center justify-center gap-2.5">
+          <h1
+            id="music-page-heading"
+            className="text-2xl sm:text-3xl font-mono font-semibold tracking-tight text-foreground"
+          >
+            Music &amp; Rotation
+          </h1>
+          <ClaudeSprite id="drummer" size={46} mobileSize={36} quipAlign="right" />
+        </div>
         <p className="font-sans font-medium text-sm md:text-base text-foreground/80 leading-relaxed">
           The OPM, R&amp;B, and late-night records keeping build sessions
           moving. Select any track below to cue it on the platter and launch

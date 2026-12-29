@@ -1,5 +1,6 @@
 import React from "react";
 import { Layers, Database, LayoutTemplate } from "lucide-react";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 interface CapabilityPillar {
   id: string;
@@ -49,9 +50,12 @@ export function FocusCapabilities() {
         <h2 className="tracking-wider font-medium font-mono text-xs">
           [ 01 // SKILLS ]
         </h2>
-        <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
-          CORE AREAS
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
+            CORE AREAS
+          </span>
+          <ClaudeSprite id="astronaut" size={40} mobileSize={32} tone="muted" quipAlign="right" className="-my-2" />
+        </div>
       </div>
 
       {/* --- DESKTOP 3-COLUMN / MOBILE CLEAN STACKED GROUPS --- */}

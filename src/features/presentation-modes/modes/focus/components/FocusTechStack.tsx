@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { TechIcon } from "@/components/TechIcon";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 interface TechGroup {
   domain: string;
@@ -35,9 +36,12 @@ export function FocusTechStack() {
         <h2 className="tracking-wider font-medium font-mono text-xs">
           [ 04 // TECH STACK ]
         </h2>
-        <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
-          CORE TECHNOLOGIES
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
+            CORE TECHNOLOGIES
+          </span>
+          <ClaudeSprite id="alchemist" size={40} mobileSize={32} tone="muted" quipAlign="right" className="-my-2" />
+        </div>
       </div>
 
       {/* Domain Rows: 180px Label + Left-Aligned Wrapped Badges */}

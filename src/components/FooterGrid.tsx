@@ -11,6 +11,7 @@ import {
   sectionLineVariants,
   sectionLabelVariants,
 } from "@/lib/motion";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function FooterGrid() {
   const shouldReduceMotion = useReducedMotion();
@@ -45,6 +46,7 @@ export function FooterGrid() {
               variants={shouldReduceMotion ? undefined : sectionLineVariants}
               className="h-[1px] flex-1 bg-border-hairline/30 origin-left"
             />
+            <ClaudeSprite id="explorer" size={40} mobileSize={34} quipAlign="right" className="-my-2" />
           </div>
 
           <div className="space-y-2">
@@ -83,6 +85,7 @@ export function FooterGrid() {
               variants={shouldReduceMotion ? undefined : sectionLineVariants}
               className="h-[1px] flex-1 bg-border-hairline/30 origin-left"
             />
+            <ClaudeSprite id="greeter" size={40} mobileSize={34} quipAlign="right" className="-my-2" />
           </div>
 
           <div className="grid grid-cols-3 gap-2">

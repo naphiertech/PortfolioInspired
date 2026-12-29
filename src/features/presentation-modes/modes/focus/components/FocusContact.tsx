@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Mail, FileText, ArrowUpRight, Copy, Check } from "lucide-react";
 import { AUTHOR_INFO, AVAILABILITY, SOCIAL_PROFILES } from "@/lib/siteConfig";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function FocusContact() {
   const [copied, setCopied] = useState(false);
@@ -24,9 +25,12 @@ export function FocusContact() {
         <h2 className="tracking-wider font-medium font-mono text-xs">
           [ 07 // CONTACT ]
         </h2>
-        <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
-          CONTACT & AVAILABILITY
-        </span>
+        <div className="flex items-center gap-2">
+          <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
+            CONTACT & AVAILABILITY
+          </span>
+          <ClaudeSprite id="greeter" size={40} mobileSize={32} tone="muted" quipAlign="right" className="-my-2" />
+        </div>
       </div>
 
       {/* Main Structural Contact Row */}

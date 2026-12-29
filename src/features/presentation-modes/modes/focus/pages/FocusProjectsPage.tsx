@@ -11,6 +11,7 @@ import { TechIcon } from "@/components/TechIcon";
 import { useUISound } from "@/context/SoundContext";
 import { FocusNavigation } from "../components/FocusNavigation";
 import { PROJECT_CURSOR_LABELS } from "@/lib/cursorConfig";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 /**
  * FocusProjectsPage
@@ -47,6 +48,7 @@ export function FocusProjectsPage() {
               Web applications, logistics tools, and developer platforms.
             </p>
           </div>
+          <ClaudeSprite id="coder" size={44} mobileSize={34} tone="muted" quipAlign="right" />
         </div>
       </div>
 

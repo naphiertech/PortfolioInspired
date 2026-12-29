@@ -3,13 +3,11 @@
 import React, { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
 import { galleryImages } from "@/lib/data";
-import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
-import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
+import { ClaudeSprite } from "@/features/claude-sprites";
 import styles from "./Gallery.module.css";
 
 const MomentsEnvironment = dynamic(
@@ -72,9 +70,6 @@ export function Gallery() {
   const [mounted, setMounted] = useState(false);
   const { playOpen, playClose, playClick } = useUISound();
   const shouldReduceMotion = useReducedMotion();
-  const { mode } = usePresentationMode();
-  const pathname = usePathname();
-  const showSnow = isDecemberSeason() && mode === "default" && pathname === "/";
 
   useEffect(() => {
     setMounted(true);
@@ -160,10 +155,11 @@ export function Gallery() {
       <div className={styles.scene}>
         {/* Section Heading & Carousel Controls: above on mobile, inside open sky on desktop/tablet */}
         <div className={styles.header}>
-          <div>
+          <div className="flex items-center gap-2">
             <span data-creative-note="moments" className="font-mono text-xs tracking-wider text-muted-foreground uppercase select-none">
               &lt;MOMENTS-AND-EVENTS/&gt;
             </span>
+            <ClaudeSprite id="painter" size={38} mobileSize={32} quipAlign="left" className="-my-2" />
           </div>
           <div className="flex items-center gap-1">
             <button
@@ -204,7 +200,6 @@ export function Gallery() {
             }}
             className={`relative cursor-pointer group ${styles.card}`}
           >
-            {showSnow && <SnowDriftCap variant="gallery" seed={idx} />}
             <div className="relative w-full h-full rounded-lg overflow-hidden bg-surface border border-border-hairline group-hover:border-border shadow-2xs transition-colors duration-200">
               <Image
                 src={src}

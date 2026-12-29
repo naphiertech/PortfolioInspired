@@ -25,6 +25,7 @@ import {
   milestoneVariants,
 } from "@/lib/motion";
 import { useCreativeMode } from "@/features/creative-mode";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 // Compact disclosure copy; full experience descriptions remain in the shared data.
 const disclosureHighlights: Record<string, string[]> = {
@@ -113,6 +114,7 @@ export function ExperienceTimeline() {
         label="EXPERIENCE-TIMELINE"
         description="A timeline of my growth, from my first line of code to where I am today."
         actionHref="/experience#work"
+        sprite={<ClaudeSprite id="coffee" size={40} mobileSize={32} quipAlign="right" className="-my-1.5" />}
         actionLabel="view all experience"
         className="mb-2 pb-2 border-b border-border-hairline/40"
       />

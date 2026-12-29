@@ -15,6 +15,7 @@ interface SectionHeaderProps {
   actionHref?: string;
   actionLabel?: string;
   actionComponent?: ReactNode;
+  sprite?: ReactNode;
   className?: string;
   hasDivider?: boolean;
 }
@@ -25,6 +26,7 @@ export function SectionHeader({
   actionHref,
   actionLabel,
   actionComponent,
+  sprite,
   className = "mb-4",
   hasDivider,
 }: SectionHeaderProps) {
@@ -66,16 +68,17 @@ export function SectionHeader({
           )}
         </div>
 
-        {(actionComponent || (actionHref && actionLabel)) && (
+        {(sprite || actionComponent || (actionHref && actionLabel)) && (
           <motion.div
             variants={shouldReduceMotion ? undefined : contentBlockVariants}
-            className="flex items-center gap-2 flex-shrink-0 self-start sm:self-auto"
+            className="flex items-center gap-2.5 flex-shrink-0 self-start sm:self-auto"
           >
+            {sprite}
             {actionComponent ? (
               actionComponent
-            ) : (
+            ) : actionHref && actionLabel ? (
               <Link
-                href={actionHref!}
+                href={actionHref}
                 prefetch={false}
                 className="font-mono text-xs text-muted-foreground hover:text-ink flex items-center gap-1 transition-colors duration-200 group"
               >
@@ -84,7 +87,7 @@ export function SectionHeader({
                   -&gt;
                 </span>
               </Link>
-            )}
+            ) : null}
           </motion.div>
         )}
       </div>

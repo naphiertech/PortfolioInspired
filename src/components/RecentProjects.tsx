@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
@@ -12,8 +11,6 @@ import { SectionHeader } from "./SectionHeader";
 import { ProjectStatusBadge } from "./ProjectStatusBadge";
 import { ProjectMedia } from "./ProjectMedia";
 import { useUISound } from "@/context/SoundContext";
-import { isDecemberSeason, SnowDriftCap } from "@/features/december-snow";
-import { usePresentationMode } from "@/features/presentation-modes/context/PresentationModeContext";
 
 const ProjectsIsland = dynamic(
   () => import("./ProjectsIsland").then((m) => m.ProjectsIsland),
@@ -30,15 +27,13 @@ import {
 import { PROJECT_CURSOR_LABELS } from "@/lib/cursorConfig";
 import { CreativeSceneReveal, useCreativeMode } from "@/features/creative-mode";
 import { VaderGutter } from "@/features/margin-easter-eggs";
+import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function RecentProjects() {
   const featuredProjects = fullProjects.slice(0, 4);
   const { playHover, playClick } = useUISound();
   const shouldReduceMotion = useReducedMotion();
   const { active: creativeActive, effectiveMotion } = useCreativeMode();
-  const { mode } = usePresentationMode();
-  const pathname = usePathname();
-  const showSnow = isDecemberSeason() && mode === "default" && pathname === "/";
 
   return (
     <motion.section
@@ -56,6 +51,7 @@ export function RecentProjects() {
         description="Selected software engineering, full-stack, and mobile applications."
         actionHref="/projects"
         actionLabel="all projects"
+        sprite={<ClaudeSprite id="coder" size={40} mobileSize={32} quipAlign="right" className="-my-1.5" />}
         className="mb-2 pb-2 border-b border-border-hairline/40"
       />
 
@@ -65,7 +61,7 @@ export function RecentProjects() {
           variants={shouldReduceMotion ? undefined : staggeredGridVariants}
           className="grid grid-cols-1 sm:grid-cols-2 gap-3 relative z-10"
         >
-        {featuredProjects.map((project, idx) => (
+        {featuredProjects.map((project) => (
           <motion.div
             key={project.slug}
             variants={shouldReduceMotion ? undefined : gridItemVariants}
@@ -79,7 +75,6 @@ export function RecentProjects() {
               data-cursor-label={PROJECT_CURSOR_LABELS[project.slug] || "One of my full-stack projects."}
               className="cad-project-card group flex flex-col justify-between h-full cursor-pointer"
             >
-              {showSnow && <SnowDriftCap variant="card" seed={idx} />}
               {/* CAD Drafting Reticles (Four corner L-brackets revealing on hover) */}
               <div className="cad-reticle cad-reticle--tl" />
               <div className="cad-reticle cad-reticle--tr" />

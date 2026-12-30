@@ -232,19 +232,23 @@ export function ExperienceClient() {
                       }}
                       className="overflow-hidden"
                     >
-                      <div className="pt-3 pb-1 pl-0 sm:pl-[176px] space-y-3">
+                      <div className="pt-3 pb-1 pl-0 sm:pl-[184px] sm:pr-16 space-y-3.5">
                         {exp.details && exp.details.length > 0 && (
-                          <ul className="space-y-1.5 list-disc list-inside text-xs sm:text-[13px] text-muted-foreground font-sans">
+                          <ul className="space-y-2 text-xs sm:text-[13px] leading-relaxed text-muted-foreground font-sans">
                             {exp.details.map((bullet, idx) => (
-                              <li key={idx} className="leading-relaxed">
-                                {bullet}
+                              <li key={idx} className="flex items-start gap-2.5">
+                                <span
+                                  className="mt-[0.58em] h-[4.5px] w-[4.5px] rounded-full bg-muted-foreground opacity-75 flex-shrink-0"
+                                  aria-hidden="true"
+                                />
+                                <span className="min-w-0 flex-1">{bullet}</span>
                               </li>
                             ))}
                           </ul>
                         )}
 
                         {exp.technologies && exp.technologies.length > 0 && (
-                          <div className="mt-3 flex flex-wrap gap-1.5 pt-1">
+                          <div className="flex flex-wrap gap-1.5 pt-0.5">
                             {exp.technologies.map((tech) => (
                               <span key={tech} className="skill-pill">
                                 <TechIcon name={tech} className="w-3.5 h-3.5" />

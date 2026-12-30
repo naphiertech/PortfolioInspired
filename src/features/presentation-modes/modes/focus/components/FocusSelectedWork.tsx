@@ -9,11 +9,8 @@ import { PROJECT_CURSOR_LABELS } from "@/lib/cursorConfig";
 import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function FocusSelectedWork() {
-  // Key projects to highlight in Focus Mode
-  const selectedSlugs = ["bezell", "phierdl", "audit-web", "mkb-ridertrack", "naphix-resume", "assetlink", "moviestream"];
-  const projects: FullProjectItem[] = selectedSlugs
-    .map((slug) => fullProjects.find((p) => p.slug === slug))
-    .filter((p): p is FullProjectItem => Boolean(p));
+  // Show only the two latest projects on Focus Home; full catalog lives on /projects
+  const projects: FullProjectItem[] = fullProjects.slice(0, 2);
 
   return (
     <section data-guide="projects" aria-label="Selected projects" className="w-full">
@@ -24,7 +21,7 @@ export function FocusSelectedWork() {
         </h2>
         <div className="flex items-center gap-2">
           <span className="text-[10px] sm:text-[11px] uppercase tracking-widest text-muted-foreground/70">
-            SELECTED PROJECTS ({projects.length})
+            LATEST PROJECTS ({projects.length} OF {fullProjects.length})
           </span>
           <ClaudeSprite id="coder" size={42} mobileSize={32} tone="muted" quipAlign="right" className="-my-2" />
         </div>
@@ -165,12 +162,12 @@ export function FocusSelectedWork() {
       </div>
 
       {/* Full Catalog Navigation Link */}
-      <div className="mt-8 flex justify-end">
+      <div className="mt-6 flex justify-end">
         <Link
           href="/projects"
           className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground hover:text-brand transition-colors"
         >
-          <span>View all projects</span>
+          <span>View all {fullProjects.length} projects</span>
           <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
         </Link>
       </div>

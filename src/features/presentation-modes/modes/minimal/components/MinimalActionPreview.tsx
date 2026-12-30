@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
 import * as TooltipPrimitive from "@radix-ui/react-tooltip";
 import { FullProjectItem } from "@/lib/data";
+import { LivePreviewVideo } from "@/components/LivePreviewVideo";
 import styles from "./MinimalActionPreview.module.css";
 
 type PreviewType = "live" | "github" | null;
@@ -212,6 +213,12 @@ export function MinimalProjectActions({ project }: MinimalProjectActionsProps) {
                       fill
                       sizes="(max-width: 640px) 290px, 320px"
                       className="object-cover object-center"
+                    />
+                  )}
+                  {hasLiveInteracted && project.previewVideo && (
+                    <LivePreviewVideo
+                      src={project.previewVideo}
+                      active={activePreview === "live"}
                     />
                   )}
                 </div>

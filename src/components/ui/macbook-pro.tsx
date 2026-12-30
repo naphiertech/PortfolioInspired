@@ -1,15 +1,18 @@
 import React, { useId, type SVGProps } from "react";
+import { LivePreviewVideo } from "@/components/LivePreviewVideo";
 
 export interface MacbookProProps extends SVGProps<SVGSVGElement> {
   width?: number;
   height?: number;
   src?: string;
+  videoSrc?: string;
 }
 
 export function MacbookPro({
   width = 650,
   height = 400,
   src,
+  videoSrc,
   ...props
 }: MacbookProProps) {
   const uid = useId().replace(/:/g, "");
@@ -57,6 +60,19 @@ export function MacbookPro({
           preserveAspectRatio="none"
           clipPath={`url(#${clipPathId})`}
         />
+      )}
+      {videoSrc && (
+        <foreignObject
+          x="74.52"
+          y="21.32"
+          width="501.22"
+          height="323.85"
+          clipPath={`url(#${clipPathId})`}
+        >
+          <div className="relative h-full w-full overflow-hidden">
+            <LivePreviewVideo src={videoSrc} />
+          </div>
+        </foreignObject>
       )}
       <rect fill="#1d1d1d" x="69.09" y="350.51" width="512.11" height="12.48" />
 

@@ -12,6 +12,7 @@ import { useUISound } from "@/context/SoundContext";
 import { FocusNavigation } from "../components/FocusNavigation";
 import { PROJECT_CURSOR_LABELS } from "@/lib/cursorConfig";
 import { ClaudeSprite } from "@/features/claude-sprites";
+import { LivePreviewVideo } from "@/components/LivePreviewVideo";
 
 /**
  * FocusProjectsPage
@@ -86,6 +87,12 @@ export function FocusProjectsPage() {
                     priority={idx < 2}
                     className="object-cover object-center transition-[filter,opacity] duration-300 ease-out group-hover/img:brightness-[1.02] dark:group-hover/img:brightness-105"
                   />
+                  {project.previewVideo && (
+                    <LivePreviewVideo
+                      src={project.previewVideo}
+                      className="transition-[filter,opacity] duration-300 ease-out group-hover/img:brightness-[1.02] dark:group-hover/img:brightness-105"
+                    />
+                  )}
                 </Link>
 
                 {/* Title Row: Title + Status + Year */}

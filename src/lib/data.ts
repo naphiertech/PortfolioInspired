@@ -102,6 +102,7 @@ export interface FullProjectItem {
   category: string;
   year: string;
   image: string;
+  previewVideo?: string;
   color?: string;
   role?: string;
   client?: string;
@@ -169,6 +170,7 @@ export const fullProjects: FullProjectItem[] = [
     category: "Desktop Application",
     year: "2026",
     image: "/projects/bezell.webp",
+    previewVideo: "/projects/previews/bezell.mp4",
     color: "bg-[#f8f8f7]",
     role: "Creator & Systems Developer",
     client: "Open Source Project",
@@ -239,6 +241,7 @@ export const fullProjects: FullProjectItem[] = [
     category: "Desktop Application",
     year: "2026",
     image: "/projects/phierdl.webp",
+    previewVideo: "/projects/previews/phierdl.mp4",
     color: "bg-[#f8f8f7]",
     role: "Creator & Systems Developer",
     client: "Open Source Project",
@@ -309,6 +312,7 @@ export const fullProjects: FullProjectItem[] = [
     category: "Developer Tools",
     year: "2026",
     image: "/projects/audit-web.png",
+    previewVideo: "/projects/previews/audit-web.mp4",
     role: "Fullstack Developer & Creator",
     client: "Personal Project",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Playwright", "axe-core"],
@@ -365,6 +369,7 @@ export const fullProjects: FullProjectItem[] = [
     category: "Web Application",
     year: "2026",
     image: "/projects/resumebuilder.webp",
+    previewVideo: "/projects/previews/naphix-resume.mp4",
     color: "bg-[#0f172a]",
     role: "Fullstack Developer & Creator",
     client: "Personal Project",
@@ -448,6 +453,7 @@ export const fullProjects: FullProjectItem[] = [
     category: "Asset Management",
     year: "2026",
     image: "/projects/assetlink.png",
+    previewVideo: "/projects/previews/assetlink.mp4",
     color: "bg-[#E6F0FF]",
     role: "Fullstack Developer",
     client: "School Project",
@@ -515,6 +521,7 @@ export const fullProjects: FullProjectItem[] = [
     category: "Next-Gen Cinematic Experience",
     year: "2026",
     image: "/projects/moviestream.webp",
+    previewVideo: "/projects/previews/moviestream.mp4",
     color: "bg-[#0A0A0A]",
     role: "Fullstack Developer",
     client: "Personal Project",
@@ -585,6 +592,7 @@ export const fullProjects: FullProjectItem[] = [
     category: "Workforce & Logistics Platform",
     year: "2026",
     image: "/projects/mkb.png",
+    previewVideo: "/projects/previews/mkb-ridertrack.mp4",
     color: "bg-[#1a1410]",
     role: "Lead Fullstack Developer",
     client: "Capstone Project",

@@ -123,6 +123,7 @@ export function ProjectDetailClient({
         <div className="cad-reticle cad-reticle--bl" />
         <ProjectMedia
           src={project.image}
+          videoSrc={project.previewVideo}
           alt={`${project.title} primary preview`}
           priority
           sizes="(max-width: 768px) 100vw, 700px"

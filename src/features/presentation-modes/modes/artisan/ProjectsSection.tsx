@@ -160,6 +160,7 @@ export function ProjectsSection({
         >
           <MacbookPro
             src={activeProject.image}
+            videoSrc={activeProject.previewVideo}
             className="w-full h-auto text-neutral-950 drop-shadow-[0_20px_35px_rgba(0,0,0,0.12)] dark:drop-shadow-[0_24px_45px_rgba(0,0,0,0.6)] transition-transform duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:scale-[1.015]"
           />
         </div>

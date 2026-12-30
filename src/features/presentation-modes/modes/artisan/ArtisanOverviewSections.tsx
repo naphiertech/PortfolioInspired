@@ -17,6 +17,7 @@ import { fieldNotes } from "@/lib/fieldNotes";
 import { AUTHOR_INFO, SOCIAL_PROFILES } from "@/lib/siteConfig";
 import { EXPERIENCE_DATA, EDUCATION_DATA } from "./data";
 import { ClaudeSprite } from "@/features/claude-sprites";
+import { LivePreviewVideo } from "@/components/LivePreviewVideo";
 
 export interface ArtisanSkillBadge {
   name: string;
@@ -189,6 +190,13 @@ export function ArtisanOverviewSections({
                       sizes="(max-width: 640px) 265px, 330px"
                       className="object-cover object-top"
                     />
+                    {project.previewVideo && (
+                      <LivePreviewVideo
+                        src={project.previewVideo}
+                        active={isFront}
+                        className="object-top"
+                      />
+                    )}
                   </div>
 
                   <div className="p-4 pb-3 space-y-2">

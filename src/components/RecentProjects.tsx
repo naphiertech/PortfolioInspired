@@ -87,6 +87,7 @@ export function RecentProjects() {
                   {/* Cover Image Container (16:9 ratio with drafting reveal, hover preview, & pointer depth) */}
                   <ProjectMedia
                     src={project.image}
+                    videoSrc={project.previewVideo}
                     alt={project.title}
                     previewSrc={
                       project.designScreens && project.designScreens.length > 1

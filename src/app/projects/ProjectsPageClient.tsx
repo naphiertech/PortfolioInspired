@@ -77,6 +77,7 @@ export function ProjectsPageClient() {
               {/* 16:9 Thumbnail with Drafting Reveal, Hover Preview, & Pointer Depth */}
               <ProjectMedia
                 src={project.image}
+                videoSrc={project.previewVideo}
                 previewSrc={
                   project.designScreens && project.designScreens.length > 1
                     ? project.designScreens[1]

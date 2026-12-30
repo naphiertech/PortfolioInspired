@@ -4,11 +4,13 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import { easeOutCubic } from "@/lib/motion";
+import { LivePreviewVideo } from "./LivePreviewVideo";
 
 export interface ProjectMediaProps {
   src: string;
   alt: string;
   previewSrc?: string | null;
+  videoSrc?: string | null;
   aspectRatio?: string;
   priority?: boolean;
   sizes?: string;
@@ -23,6 +25,7 @@ export function ProjectMedia({
   src,
   alt,
   previewSrc,
+  videoSrc,
   aspectRatio = "aspect-video",
   priority = false,
   sizes = "(max-width: 640px) 100vw, 50vw",
@@ -88,7 +91,7 @@ export function ProjectMedia({
   };
 
   const validPreviewSrc =
-    previewSrc && previewSrc !== src && !previewError ? previewSrc : null;
+    !videoSrc && previewSrc && previewSrc !== src && !previewError ? previewSrc : null;
 
   return (
     <div
@@ -146,6 +149,14 @@ export function ProjectMedia({
                 ? "opacity-100 grayscale-0 contrast-100 brightness-100"
                 : "opacity-0 grayscale pointer-events-none"
             }`}
+          />
+        )}
+
+        {/* Viewport-Gated Live Looping Video Preview */}
+        {videoSrc && (
+          <LivePreviewVideo
+            src={videoSrc}
+            className="transition-[filter,opacity] duration-300 ease-out grayscale contrast-[1.04] brightness-[0.96] dark:brightness-[0.92] group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100"
           />
         )}
       </motion.div>

@@ -7,6 +7,7 @@ import { ProjectStatusBadge } from "@/components/ProjectStatusBadge";
 import { TechIcon } from "@/components/TechIcon";
 import { PROJECT_CURSOR_LABELS } from "@/lib/cursorConfig";
 import { ClaudeSprite } from "@/features/claude-sprites";
+import { LivePreviewVideo } from "@/components/LivePreviewVideo";
 
 export function FocusSelectedWork() {
   // Show only the two latest projects on Focus Home; full catalog lives on /projects
@@ -61,6 +62,12 @@ export function FocusSelectedWork() {
                     loading="lazy"
                     className="object-cover object-center transition-[filter,opacity] duration-300 ease-out group-hover/img:brightness-[1.02] dark:group-hover/img:brightness-105"
                   />
+                  {project.previewVideo && (
+                    <LivePreviewVideo
+                      src={project.previewVideo}
+                      className="transition-[filter,opacity] duration-300 ease-out group-hover/img:brightness-[1.02] dark:group-hover/img:brightness-105"
+                    />
+                  )}
                 </Link>
               </div>
 

@@ -70,7 +70,7 @@ export function LandscapeFooter({ mode }: { mode: keyof typeof FOOTER_ART }) {
         />
         <div className={styles.metadata}>
           {mode === "minimal" && <p className={styles.modeLabel}>Minimal presentation</p>}
-          <p>&copy; 2026 {SITE_NAME}. Designed with precision &amp; craft.</p>
+          <p>&copy; 2027 {SITE_NAME}. Designed with precision &amp; craft.</p>
           <p className={styles.build}>
             <span>Portfolio build ·</span>
             <time dateTime={BUILD_INFO.isoDate}>{BUILD_INFO.formattedDate}</time>

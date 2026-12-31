@@ -166,12 +166,14 @@ export function HeroSection({
         >
           <div data-guide="artisan-intro" className="space-y-3">
             {isHomeActive ? (
-              <h1 className="text-3xl sm:text-4xl md:text-5xl leading-tight font-semibold font-serif tracking-tight text-foreground min-h-[2.25rem] sm:min-h-[2.75rem] lg:min-h-0">
-                <span className="block font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground mb-1">
+              <div className="space-y-1">
+                <h1 className="block font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
                   {SITE_NAME}
-                </span>
-                <RotatingRole mode="title" />
-              </h1>
+                </h1>
+                <p className="text-3xl sm:text-4xl md:text-5xl leading-tight font-semibold font-serif tracking-tight text-foreground min-h-[2.25rem] sm:min-h-[2.75rem] lg:min-h-0">
+                  <RotatingRole mode="title" />
+                </p>
+              </div>
             ) : (
               <p className="text-3xl sm:text-4xl md:text-5xl leading-tight font-semibold font-serif tracking-tight text-foreground min-h-[2.25rem] sm:min-h-[2.75rem] lg:min-h-0">
                 <span className="block font-sans text-[11px] sm:text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground mb-1">

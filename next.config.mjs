@@ -82,7 +82,7 @@ export default function createNextConfig(phase) {
               value: 'naphiernode.vercel.app',
             },
           ],
-          destination: 'https://www.naphierawalie.tech/:path*',
+          destination: 'https://naphierawalie.tech/:path*',
           permanent: true,
         },
       ];

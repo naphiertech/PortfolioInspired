@@ -3,6 +3,7 @@ import { PresentationModeRoot } from "@/features/presentation-modes/components/P
 import {
   SITE_URL,
   SITE_NAME,
+  SITE_DEFAULT_TITLE,
   SITE_DEFAULT_DESCRIPTION,
   AUTHOR_INFO,
   SOCIAL_PROFILES,
@@ -15,8 +16,9 @@ export default function Home() {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        url: `${SITE_URL}/`,
+        url: SITE_URL,
         name: SITE_NAME,
+        alternateName: AUTHOR_INFO.shortName,
         description: SITE_DEFAULT_DESCRIPTION,
         publisher: {
           "@id": `${SITE_URL}/#person`,
@@ -28,7 +30,9 @@ export default function Home() {
         "@id": `${SITE_URL}/#person`,
         name: AUTHOR_INFO.name,
         url: SITE_URL,
+        image: `${SITE_URL}/web-app-manifest-512x512.png`,
         jobTitle: AUTHOR_INFO.jobTitle,
+        description: SITE_DEFAULT_DESCRIPTION,
         alumniOf: {
           "@type": "EducationalOrganization",
           name: AUTHOR_INFO.affiliation,
@@ -50,6 +54,20 @@ export default function Home() {
           "PostgreSQL",
           "UI/UX Design",
         ],
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE_URL}/#profile`,
+        url: SITE_URL,
+        name: SITE_DEFAULT_TITLE,
+        description: SITE_DEFAULT_DESCRIPTION,
+        isPartOf: {
+          "@id": `${SITE_URL}/#website`,
+        },
+        mainEntity: {
+          "@id": `${SITE_URL}/#person`,
+        },
+        inLanguage: "en-US",
       },
     ],
   };

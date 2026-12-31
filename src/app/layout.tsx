@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     "Tailwind CSS",
   ],
   alternates: {
-    canonical: `${SITE_URL}/`,
+    canonical: SITE_URL,
   },
   robots: {
     index: true,
@@ -100,7 +100,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: `${SITE_URL}/`,
+    url: SITE_URL,
     siteName: SITE_NAME,
     title: SITE_DEFAULT_TITLE,
     description: SITE_DEFAULT_DESCRIPTION,

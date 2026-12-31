@@ -23,7 +23,7 @@ export function buildBreadcrumbNode(items: BreadcrumbItem[]) {
       name: item.name,
       item: item.path.startsWith("http")
         ? item.path
-        : `${SITE_URL}${item.path === "/" ? "/" : item.path}`,
+        : `${SITE_URL}${item.path === "/" ? "" : item.path}`,
     })),
   };
 }
@@ -46,7 +46,7 @@ export function buildCollectionPageJsonLd({
   items: CollectionListItem[];
   pageType?: "CollectionPage" | "ProfilePage";
 }) {
-  const pageUrl = `${SITE_URL}${path === "/" ? "/" : path}`;
+  const pageUrl = `${SITE_URL}${path === "/" ? "" : path}`;
 
   return {
     "@context": "https://schema.org",

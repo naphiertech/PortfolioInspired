@@ -17,12 +17,12 @@ import {
   workCapabilities,
 } from "@/lib/data";
 import {
-  AUTHOR_INFO,
   AVAILABILITY,
   EDUCATION,
   SOCIAL_PROFILES,
 } from "@/lib/siteConfig";
 import { EditorialDivider } from "@/components/EditorialDivider";
+import { LocationLink } from "@/components/LocationLink";
 import { CalBookingTrigger } from "@/components/CalBookingModal";
 import { TechIcon } from "@/components/TechIcon";
 import { StatusBadge } from "@/components/ProjectStatusBadge";
@@ -124,7 +124,9 @@ export function ExperienceClient() {
         <dl className="grid grid-cols-1 gap-5 border-y border-border-hairline py-5 sm:grid-cols-3 sm:gap-6">
           <div className="min-w-0 space-y-2">
             <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Location</dt>
-            <dd className="font-sans text-sm leading-relaxed text-ink">{AUTHOR_INFO.location}</dd>
+            <dd className="font-sans text-sm leading-relaxed text-ink">
+              <LocationLink />
+            </dd>
           </div>
           <div className="min-w-0 space-y-2">
             <dt className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Looking for</dt>

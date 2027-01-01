@@ -30,13 +30,13 @@ import {
   CertificationInspectorModal,
 } from "@/components/CertificationShared";
 import {
-  AUTHOR_INFO,
   AVAILABILITY,
   EDUCATION,
   SOCIAL_PROFILES,
 } from "@/lib/siteConfig";
 import { TechIcon } from "@/components/TechIcon";
 import { EditorialDivider } from "@/components/EditorialDivider";
+import { LocationLink } from "@/components/LocationLink";
 import { CalBookingTrigger } from "@/components/CalBookingModal";
 import { StatusBadge, ProjectStatusBadge } from "@/components/ProjectStatusBadge";
 import { useUISound } from "@/context/SoundContext";
@@ -606,7 +606,7 @@ export function FocusExperiencePage() {
               Ready for web engineering and freelance roles
             </h3>
             <p className="text-[13.5px] sm:text-sm text-zinc-700 dark:text-zinc-300 font-sans leading-relaxed mt-1">
-              {AVAILABILITY.workSetup} · Based in {AUTHOR_INFO.location}. Open to{" "}
+              {AVAILABILITY.workSetup} · Based in <LocationLink className="text-ink" />. Open to{" "}
               {AVAILABILITY.openTo}.
             </p>
           </div>

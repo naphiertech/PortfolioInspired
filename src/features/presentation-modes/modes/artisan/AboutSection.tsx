@@ -30,8 +30,9 @@ import {
 } from "./data";
 import { ArtisanResources } from "./ArtisanResources";
 import { ReadingShelf } from "@/components/ReadingShelf";
+import { LocationLink } from "@/components/LocationLink";
 import { ClaudeSprite } from "@/features/claude-sprites";
-import { EDUCATION, RESUME_PATH, AVAILABILITY } from "@/lib/siteConfig";
+import { AUTHOR_INFO, EDUCATION, RESUME_PATH, AVAILABILITY } from "@/lib/siteConfig";
 
 function ClaudeIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -227,8 +228,11 @@ export function AboutSection({ onNavigateTab }: AboutSectionProps) {
                     Hi, I&apos;m Naphier Awalie
                   </h3>
                   <p className="font-sans text-xs text-muted-foreground flex items-center gap-1">
-                    <LuMapPin className="size-3 text-muted-foreground shrink-0" aria-hidden="true" />
-                    Zamboanga City, PH
+                    <LocationLink
+                      label={`${AUTHOR_INFO.city}, PH`}
+                      prefix={<LuMapPin className="size-3 text-muted-foreground shrink-0" aria-hidden="true" />}
+                      className="hover:text-foreground"
+                    />
                   </p>
                 </div>
               </div>
@@ -304,10 +308,11 @@ export function AboutSection({ onNavigateTab }: AboutSectionProps) {
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   {AVAILABILITY.label}
                 </span>
-                <span className="font-sans text-xs text-muted-foreground inline-flex items-center gap-1">
-                  <LuMapPin className="size-3 text-muted-foreground" aria-hidden="true" />
-                  Zamboanga City, PH
-                </span>
+                <LocationLink
+                  label={`${AUTHOR_INFO.city}, PH`}
+                  prefix={<LuMapPin className="size-3 text-muted-foreground shrink-0" aria-hidden="true" />}
+                  className="font-sans text-xs text-muted-foreground hover:text-foreground"
+                />
               </div>
 
               <h3 className="hidden sm:block font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">

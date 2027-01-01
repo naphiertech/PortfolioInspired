@@ -42,11 +42,11 @@ import {
 } from "@/lib/data";
 import {
   EDUCATION,
-  AUTHOR_INFO,
   RESUME_PATH,
   SITE_NAME,
   SOCIAL_PROFILES,
 } from "@/lib/siteConfig";
+import { LocationLink } from "@/components/LocationLink";
 
 import { Hero3DBackground } from "./Hero3DBackground";
 import { usePerformanceTier } from "@/lib/performanceTier";
@@ -365,8 +365,8 @@ export function HeroSection({
                   <LuMapPin className="size-3.5 shrink-0" aria-hidden="true" />
                   <span>Base</span>
                 </span>
-                <p className="text-xs font-medium text-foreground truncate">
-                  {AUTHOR_INFO.location}
+                <p className="text-xs font-medium text-foreground">
+                  <LocationLink className="max-w-full" />
                 </p>
               </div>
             </div>
@@ -592,9 +592,7 @@ export function HeroSection({
                   />
                   <span>Base</span>
                 </span>
-                <span className="font-medium text-foreground/90 truncate">
-                  {AUTHOR_INFO.location}
-                </span>
+                <LocationLink className="font-medium text-foreground/90 hover:text-foreground max-w-full" />
               </div>
             </div>
           </div>

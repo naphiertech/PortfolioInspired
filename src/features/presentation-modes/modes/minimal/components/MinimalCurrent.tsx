@@ -2,7 +2,8 @@
 
 import React from "react";
 import { currentBuild } from "@/lib/data";
-import { AUTHOR_INFO, EDUCATION } from "@/lib/siteConfig";
+import { EDUCATION } from "@/lib/siteConfig";
+import { LocationLink } from "@/components/LocationLink";
 import { ClaudeSprite } from "@/features/claude-sprites";
 
 /**
@@ -48,7 +49,10 @@ export function MinimalCurrent() {
 
         <div>
           <dt className="inline font-medium text-zinc-900 dark:text-[#eae6df]">Based in:</dt>{" "}
-          <dd className="inline">{AUTHOR_INFO.location}.</dd>
+          <dd className="inline">
+            <LocationLink className="text-zinc-900 dark:text-[#dedad0] hover:text-zinc-700 hover:dark:text-[#eae6df] underline decoration-zinc-400/60 dark:decoration-zinc-600/60 hover:decoration-current" />
+            .
+          </dd>
         </div>
       </dl>
     </section>

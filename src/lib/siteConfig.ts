@@ -43,6 +43,7 @@ export const AUTHOR_INFO = {
   city,
   affiliation: `${EDUCATION.institution} (${EDUCATION.abbreviation})`,
   location: `${city}, Philippines`,
+  locationMapsUrl: "https://www.google.com/maps/search/?api=1&query=Zamboanga+City%2C+Philippines",
   // Preserve the existing Person.sameAs entries; UI-only socials stay separate.
   socials: [SOCIAL_PROFILES.github, SOCIAL_PROFILES.linkedin],
 };

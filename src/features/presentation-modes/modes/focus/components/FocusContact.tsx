@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import { Mail, FileText, ArrowUpRight, Copy, Check } from "lucide-react";
-import { AUTHOR_INFO, AVAILABILITY, SOCIAL_PROFILES } from "@/lib/siteConfig";
+import { AVAILABILITY, SOCIAL_PROFILES } from "@/lib/siteConfig";
+import { LocationLink } from "@/components/LocationLink";
 import { ClaudeSprite } from "@/features/claude-sprites";
 
 export function FocusContact() {
@@ -41,7 +42,8 @@ export function FocusContact() {
             Available for work and collaboration.
           </h3>
           <p className="mt-1.5 text-sm sm:text-[14.5px] text-zinc-700 dark:text-zinc-300 font-sans leading-[1.6] max-w-[60ch]">
-            Open to {AVAILABILITY.openTo} ({AVAILABILITY.workSetup}). Based in {AUTHOR_INFO.location}.
+            Open to {AVAILABILITY.openTo} ({AVAILABILITY.workSetup}). Based in{" "}
+            <LocationLink className="text-ink" />.
           </p>
         </div>
 
@@ -140,9 +142,7 @@ export function FocusContact() {
           </a>
         </div>
 
-        <span className="text-zinc-600 dark:text-zinc-400 text-xs">
-          {AUTHOR_INFO.location}
-        </span>
+        <LocationLink className="text-zinc-600 dark:text-zinc-400 hover:text-ink text-xs" />
       </div>
     </section>
   );

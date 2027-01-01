@@ -5,6 +5,7 @@ import NextImage from "next/image";
 import { Mail, FileText, ArrowUpRight, MapPin, GraduationCap } from "lucide-react";
 import { FaGithub as Github, FaLinkedin as Linkedin, FaInstagram as Instagram } from "react-icons/fa";
 import { LocalTime } from "@/components/LocalTime";
+import { LocationLink } from "@/components/LocationLink";
 import { ProfileFrameOverlay } from "@/components/ProfileFrameOverlay";
 import { StatusBadge } from "@/components/ProjectStatusBadge";
 import { RotatingRole } from "@/components/RotatingRole";
@@ -41,7 +42,11 @@ export function FocusHero() {
             <StatusBadge status="available" label={AVAILABILITY.openTo} size="sm" />
           </div>
           <div className={styles.metadata}>
-            <span><MapPin size={13} aria-hidden="true" />{AUTHOR_INFO.city}, PH</span>
+            <LocationLink
+              label={`${AUTHOR_INFO.city}, PH`}
+              prefix={<MapPin size={13} aria-hidden="true" />}
+              className="hover:text-ink"
+            />
             <LocalTime />
             <span><GraduationCap size={14} aria-hidden="true" />{EDUCATION.shortDegree} @ {EDUCATION.abbreviation}</span>
           </div>
@@ -85,7 +90,14 @@ export function FocusHero() {
           <div className={styles.projectNote} aria-hidden="true">
             <span>Turning ideas into</span><strong>real projects.</strong>
           </div>
-          <p className={styles.portraitCaption}>{AUTHOR_INFO.city}, PH<span aria-hidden="true">↗</span></p>
+          <p className={styles.portraitCaption}>
+            <LocationLink
+              label={`${AUTHOR_INFO.city}, PH`}
+              suffix={<span aria-hidden="true">↗</span>}
+              flagClassName="w-[13px] h-[9px]"
+              className="hover:text-ink"
+            />
+          </p>
         </div>
         <div className={styles.processNote} aria-hidden="true">
           {["IDEAS", "DESIGN", "DEVELOP", "DEPLOY", "IMPROVE"].map((step, index) => (

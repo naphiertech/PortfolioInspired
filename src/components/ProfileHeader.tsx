@@ -16,6 +16,7 @@ const CreativeModeToggle = dynamic(
   }
 );
 import { LocalTime } from "./LocalTime";
+import { LocationLink } from "./LocationLink";
 import { ProfileInfoBlock } from "./ProfileInfoBlock";
 import { EditorialDivider } from "./EditorialDivider";
 import { StatusBadge } from "./ProjectStatusBadge";
@@ -314,9 +315,10 @@ export function ProfileHeader() {
                   <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-muted-foreground/70">
                     LOC
                   </span>
-                  <span className="font-sans text-xs font-medium text-ink truncate">
-                    {AUTHOR_INFO.location}
-                  </span>
+                  <LocationLink
+                    label={`${AUTHOR_INFO.city}, PH`}
+                    className="font-sans text-xs font-medium text-ink max-w-full"
+                  />
                 </div>
 
                 {/* Live Local Time */}

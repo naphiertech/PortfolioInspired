@@ -29,6 +29,7 @@ import {
   WORKSPACE_GEAR,
 } from "./data";
 import { ArtisanResources } from "./ArtisanResources";
+import { MomentsFolderDesk } from "./MomentsFolderDesk";
 import { ReadingShelf } from "@/components/ReadingShelf";
 import { LocationLink } from "@/components/LocationLink";
 import { ClaudeSprite } from "@/features/claude-sprites";
@@ -471,38 +472,11 @@ export function AboutSection({ onNavigateTab }: AboutSectionProps) {
             </div>
           </div>
 
-          {/* Gallery Bento Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-6 gap-3.5 sm:gap-4 pt-1">
-            {ARTISAN_GALLERY.map((item, idx) => (
-              <div
-                key={item.id}
-                onClick={() => openLightbox(item, idx)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    openLightbox(item, idx);
-                  }
-                }}
-                className={`group relative rounded-2xl overflow-hidden border border-black/10 dark:border-white/10 bg-foreground/[0.02] cursor-pointer transition-all duration-300 hover:border-black/25 dark:hover:border-white/25 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground ${
-                  idx === 0
-                    ? "sm:col-span-4 sm:row-span-2 aspect-[16/10] sm:aspect-auto sm:h-full"
-                    : idx === 1 || idx === 2
-                      ? "sm:col-span-2 sm:row-span-1 aspect-[16/10]"
-                      : "sm:col-span-2 aspect-[4/3]"
-                }`}
-              >
-                <Image
-                  src={item.src}
-                  alt={item.title}
-                  fill
-                  sizes={idx === 0 ? "(max-width: 640px) 100vw, 800px" : "(max-width: 640px) 100vw, 450px"}
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-              </div>
-            ))}
-          </div>
+          {/* Interactive Artisan Archive Folder Desk */}
+          <MomentsFolderDesk
+            items={ARTISAN_GALLERY}
+            onOpenLightbox={openLightbox}
+          />
         </section>
 
         {/* 5. Craft Philosophy */}

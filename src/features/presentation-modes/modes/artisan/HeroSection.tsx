@@ -31,7 +31,6 @@ import {
 } from "./ArtisanIcons";
 import { CertificationPreviewModal } from "./CertificationCard";
 import { ArtisanOverviewSections } from "./ArtisanOverviewSections";
-import { ArtisanGithubContributions } from "./ArtisanGithubContributions";
 import { HERO_DATA } from "./data";
 import { RotatingRole } from "@/components/RotatingRole";
 import {
@@ -529,10 +528,7 @@ export function HeroSection({
               </div>
             </div>
 
-            {/* C. GitHub Activity */}
-            <ArtisanGithubContributions variant="compact" />
-
-            {/* D. Education, Active Build & Location */}
+            {/* C. Education, Active Build & Location */}
             <div className="space-y-1.5 pt-3 border-t border-black/10 dark:border-white/10 font-sans text-xs">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">

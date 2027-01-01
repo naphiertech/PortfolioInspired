@@ -1,40 +1,48 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
-import { Doto, Figtree, JetBrains_Mono, Carrois_Gothic_SC, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const fontDoto = Doto({
-  subsets: ["latin"],
+const fontDoto = localFont({
+  src: "./fonts/doto-latin.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-doto",
   display: "swap",
   preload: false,
 });
 
-const fontFigtree = Figtree({
-  subsets: ["latin"],
+const fontFigtree = localFont({
+  src: "./fonts/figtree-latin.woff2",
+  weight: "300 900",
+  style: "normal",
   variable: "--font-figtree",
   display: "swap",
   preload: false,
 });
 
-const fontJetBrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
+const fontJetBrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin.woff2",
+  weight: "100 800",
+  style: "normal",
   variable: "--font-jetbrains-mono",
   display: "swap",
   preload: false,
 });
 
-const fontCarroisGothic = Carrois_Gothic_SC({
+const fontCarroisGothic = localFont({
+  src: "./fonts/carrois-gothic-sc-latin.woff2",
   weight: "400",
-  subsets: ["latin"],
+  style: "normal",
   variable: "--font-carrois-gothic-sc",
   display: "swap",
   preload: false,
 });
 
-const fontCaveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "600"],
+const fontCaveat = localFont({
+  src: "./fonts/caveat-latin.woff2",
+  weight: "500 600",
+  style: "normal",
   variable: "--font-handwriting",
   display: "swap",
   preload: false,

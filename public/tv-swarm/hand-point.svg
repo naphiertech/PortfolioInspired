@@ -1,0 +1,67 @@
+<svg width="60" height="68" viewBox="0 0 60 68" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M16 56L12 56L12 52L16 52L16 56Z" fill="white"/>
+<path d="M28.001 68L24.0009 68L24.0009 64L28.001 64L28.001 68Z" fill="white"/>
+<path d="M32.002 68L28.0019 68L28.0019 64L32.002 64L32.002 68Z" fill="white"/>
+<path d="M36 68L32 68L32 64L36 64L36 68Z" fill="white"/>
+<path d="M40.001 68L36.0009 68L36.0009 64L40.001 64L40.001 68Z" fill="white"/>
+<path d="M44.002 68L40.0019 68L40.0019 64L44.002 64L44.002 68Z" fill="white"/>
+<path d="M48.001 68L44.0009 68L44.0009 64L48.001 64L48.001 68Z" fill="white"/>
+<path d="M12 28H16V32H12V28Z" fill="white"/>
+<path d="M8 24H12V28H8V24Z" fill="white"/>
+<path d="M4 24H8.00004V28H4V24Z" fill="white"/>
+<path d="M0 28H4.00004V32H0V28Z" fill="white"/>
+<path d="M0 32H4.00004V36H0V32Z" fill="white"/>
+<path d="M4 36H8.00004V40H4V36Z" fill="white"/>
+<path d="M16 32.001H20V36.001H16V32.001Z" fill="white"/>
+<path d="M16 28H20V32H16V28Z" fill="white"/>
+<path d="M16 24H20V28H16V24Z" fill="white"/>
+<path d="M16 20H20V24H16V20Z" fill="white"/>
+<path d="M16 16H20V20H16V16Z" fill="white"/>
+<path d="M20 4H28V64H20V4Z" fill="black"/>
+<path d="M32.002 20H40.002V64.0002H32.002V20Z" fill="black"/>
+<path d="M12 32H16V48.0001H12V32Z" fill="black"/>
+<path d="M8 28H12V40H8V28Z" fill="black"/>
+<path d="M4 28H8V36H4V28Z" fill="black"/>
+<path d="M16 36H20V60.0001H16V36Z" fill="black"/>
+<path d="M28.001 32H32.001V64.0001H28.001V32Z" fill="black"/>
+<path d="M40 32H44V64.0001H40V32Z" fill="black"/>
+<path d="M44.001 24H48.001V64.0002H44.001V24Z" fill="black"/>
+<path d="M52 28H56V56.0001H52V28Z" fill="black"/>
+<path d="M48.001 36H52.001V60.0001H48.001V36Z" fill="black"/>
+<path d="M20.001 0H24.001V4.00004H20.001V0Z" fill="white"/>
+<path d="M16 4H20V8.00004H16V4Z" fill="white"/>
+<path d="M16 8H20V12H16V8Z" fill="white"/>
+<path d="M16 12H20V16H16V12Z" fill="white"/>
+<path d="M24 0H28V4.00004H24V0Z" fill="white"/>
+<path d="M28.001 16H32.001V20H28.001V16Z" fill="white"/>
+<path d="M28 12H32V16H28V12Z" fill="white"/>
+<path d="M27.999 8H31.9991V12H27.999V8Z" fill="white"/>
+<path d="M27.998 4H31.9981V8.00004H27.998V4Z" fill="white"/>
+<path d="M32.002 16H36.002V20H32.002V16Z" fill="white"/>
+<path d="M36 16H40V20H36V16Z" fill="white"/>
+<path d="M40 20H44V24H40V20Z" fill="white"/>
+<path d="M44.001 20H48.001V24H44.001V20Z" fill="white"/>
+<path d="M48.001 24H52.001V28H48.001V24Z" fill="white"/>
+<path d="M48.001 28H52.001V32H48.001V28Z" fill="white"/>
+<path d="M48.001 32.001H52.001V36.001H48.001V32.001Z" fill="white"/>
+<path d="M52 24H56V28H52V24Z" fill="white"/>
+<path d="M56.001 28H60.001V32H56.001V28Z" fill="white"/>
+<path d="M56.001 32.001H60.001V36.001H56.001V32.001Z" fill="white"/>
+<path d="M56.001 36H60.001V40H56.001V36Z" fill="white"/>
+<path d="M56.001 40H60.001V44H56.001V40Z" fill="white"/>
+<path d="M56.001 44H60.001V48H56.001V44Z" fill="white"/>
+<path d="M56.001 48H60.001V52H56.001V48Z" fill="white"/>
+<path d="M56.001 52.002H60.001V56.002H56.001V52.002Z" fill="white"/>
+<path d="M52 56H56V60H52V56Z" fill="white"/>
+<path d="M40 24H44V28H40V24Z" fill="white"/>
+<path d="M40 28H44V32H40V28Z" fill="white"/>
+<path d="M28.001 20H32.001V24H28.001V20Z" fill="white"/>
+<path d="M28.001 24H32.001V28H28.001V24Z" fill="white"/>
+<path d="M28.001 28H32.001V32H28.001V28Z" fill="white"/>
+<path d="M8 40H12V44H8V40Z" fill="white"/>
+<path d="M8 44H12V48H8V44Z" fill="white"/>
+<path d="M12 48H16V52H12V48Z" fill="white"/>
+<path d="M48.001 60H52.001V64H48.001V60Z" fill="white"/>
+<path d="M20.001 60L16.0009 60L16.0009 56L20.001 56L20.001 60Z" fill="white"/>
+<path d="M24 64L20 64L20 60L24 60L24 64Z" fill="white"/>
+</svg>

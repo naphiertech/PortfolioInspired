@@ -1264,3 +1264,12 @@ html[data-perf="low"] .artisan-mic-pulse {
   }
 }
 
+/* Atlas Computer interactive custom cursor modes (scoped to active tool state) */
+html.atlas-hand-cursor,
+html.atlas-hand-cursor *,
+html.atlas-mouse-cursor,
+html.atlas-mouse-cursor * {
+  cursor: none !important;
+}
+
+

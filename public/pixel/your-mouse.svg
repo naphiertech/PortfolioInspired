@@ -1,0 +1,22 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 3H15V15H3V3Z" fill="white"/>
+<path d="M9 9H21V21H9V9Z" fill="white"/>
+<path d="M3 3H6.00001V6.00001H3V3Z" fill="black"/>
+<path d="M6 6H9.00001V9.00001H6V6Z" fill="black"/>
+<path d="M9 9H12V12H9V9Z" fill="black"/>
+<path d="M0 6H3.00001V9.00001H0V6Z" fill="black"/>
+<path d="M0 9H3.00001V12H0V9Z" fill="black"/>
+<path d="M3 12H6.00001V15H3V12Z" fill="black"/>
+<path d="M6 15H9.00001V18H6V15Z" fill="black"/>
+<path d="M9 18H12V21H9V18Z" fill="black"/>
+<path d="M12 21H15V24H12V21Z" fill="black"/>
+<path d="M15 21H18V24H15V21Z" fill="black"/>
+<path d="M6 0H9.00001V3.00001H6V0Z" fill="black"/>
+<path d="M9 0H12V3.00001H9V0Z" fill="black"/>
+<path d="M12 3H15V6.00001H12V3Z" fill="black"/>
+<path d="M15 6H18V9.00001H15V6Z" fill="black"/>
+<path d="M18 9H21V12H18V9Z" fill="black"/>
+<path d="M21 12H24V15H21V12Z" fill="black"/>
+<path d="M21 15H24V18H21V15Z" fill="black"/>
+<path d="M18 18H21V21H18V18Z" fill="black"/>
+</svg>

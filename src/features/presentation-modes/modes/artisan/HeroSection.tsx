@@ -2,7 +2,9 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+import { Monitor, Cpu } from "lucide-react";
 import {
   FaXTwitter,
   FaWhatsapp,
@@ -50,6 +52,15 @@ import { LocationLink } from "@/components/LocationLink";
 import { Hero3DBackground } from "./Hero3DBackground";
 import { usePerformanceTier } from "@/lib/performanceTier";
 import { ClaudeSprite } from "@/features/claude-sprites";
+import { useUISound } from "@/context/SoundContext";
+
+const AtlasComputerStage = dynamic(
+  () => import("./AtlasComputerStage").then((m) => m.AtlasComputerStage),
+  { ssr: false }
+);
+
+type HeroStageMode = "desk" | "atlas";
+const HERO_STAGE_STORAGE_KEY = "artisan-hero-stage-v2";
 
 interface HeroSectionProps {
   isDark: boolean;
@@ -88,9 +99,40 @@ export function HeroSection({
 }: HeroSectionProps) {
   const [isTalkOpen, setIsTalkOpen] = useState(false);
   const [selectedCert, setSelectedCert] = useState<CertificationItem | null>(null);
+  const [heroStage, setHeroStage] = useState<HeroStageMode>("atlas");
+  const heroSectionRef = useRef<HTMLElement>(null);
   const talkRef = useRef<HTMLDivElement>(null);
   const { isLowPerf, isCoarseTouch } = usePerformanceTier();
+  const { playClick, playHover } = useUISound();
   const layoutMode: "position" | false = isLowPerf || isCoarseTouch ? false : "position";
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qStage = params.get("stage");
+      if (qStage === "atlas" || qStage === "desk") {
+        setHeroStage(qStage);
+        return;
+      }
+      const saved = window.localStorage.getItem(HERO_STAGE_STORAGE_KEY);
+      if (saved === "atlas" || saved === "desk") {
+        setHeroStage(saved);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }, []);
+
+  const handleSelectStage = (next: HeroStageMode) => {
+    if (next === heroStage) return;
+    playClick();
+    setHeroStage(next);
+    try {
+      window.localStorage.setItem(HERO_STAGE_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
@@ -133,6 +175,7 @@ export function HeroSection({
 
   return (
     <section
+      ref={heroSectionRef}
       className={
         isSidebarOpen
           ? "relative w-full min-h-screen overflow-x-hidden pb-12"
@@ -390,13 +433,60 @@ export function HeroSection({
                 : "lg:translate-x-[13%] xl:translate-x-[10%] 2xl:translate-x-[7%]"
             }`}
           >
-            <Hero3DBackground
-              isDark={isDark}
-              activeTab={activeTab}
-              isHomeActive={isHomeActive}
-              onNavigate={onNavigate}
-              expanded={isSidebarOpen}
-            />
+            {/* Stage Switcher: Atlas Computer (default) vs. Isometric Desk */}
+            <div
+              role="tablist"
+              aria-label="Centerpiece view"
+              className="relative z-30 mb-2 inline-flex items-center gap-0.5 rounded-full border border-black/10 dark:border-white/10 bg-background/90 backdrop-blur-md p-0.5 shadow-xs pointer-events-auto"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={heroStage === "atlas"}
+                onClick={() => handleSelectStage("atlas")}
+                onMouseEnter={playHover}
+                className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-full font-sans text-[11px] font-medium transition-all duration-150 cursor-pointer ${
+                  heroStage === "atlas"
+                    ? "bg-foreground text-background shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Cpu className="size-3" aria-hidden="true" />
+                <span>Atlas</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={heroStage === "desk"}
+                onClick={() => handleSelectStage("desk")}
+                onMouseEnter={playHover}
+                className={`inline-flex items-center gap-1.5 h-7 px-3 rounded-full font-sans text-[11px] font-medium transition-all duration-150 cursor-pointer ${
+                  heroStage === "desk"
+                    ? "bg-foreground text-background shadow-xs"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Monitor className="size-3" aria-hidden="true" />
+                <span>Desk</span>
+              </button>
+            </div>
+
+            {heroStage === "desk" ? (
+              <Hero3DBackground
+                isDark={isDark}
+                activeTab={activeTab}
+                isHomeActive={isHomeActive}
+                onNavigate={onNavigate}
+                expanded={isSidebarOpen}
+              />
+            ) : (
+              <AtlasComputerStage
+                heroSectionRef={heroSectionRef}
+                isDark={isDark}
+                isHomeActive={isHomeActive}
+                expanded={isSidebarOpen}
+              />
+            )}
           </div>
         </motion.div>
 

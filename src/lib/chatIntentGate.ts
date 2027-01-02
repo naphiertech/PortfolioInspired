@@ -232,6 +232,7 @@ function matchesKnownProject(text: string): boolean {
   const normalized = lower.replace(/[^a-z0-9]/g, "");
 
   const projectAliases = [
+    "napime",
     "mkbridertrack",
     "mkb",
     "ridertrack",

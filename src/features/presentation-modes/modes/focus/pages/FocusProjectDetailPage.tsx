@@ -173,7 +173,7 @@ export function FocusProjectDetailPage({
         {/* 05 // LINKS */}
         <section aria-labelledby="project-links-heading">
           <h2 id="project-links-heading" className="font-mono text-xs text-muted-foreground/70 uppercase tracking-wider mb-3">
-            05 // LINKS & REPOSITORY
+            {project.github ? "05 // LINKS & REPOSITORY" : "05 // LIVE LINK"}
           </h2>
           <div className="flex flex-wrap items-center gap-3">
             {project.live && (

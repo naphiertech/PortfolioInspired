@@ -165,6 +165,82 @@ export const projectStatusConfig: Record<
 // Single Source of Truth: All Featured & Side Projects
 export const fullProjects: FullProjectItem[] = [
   {
+    slug: "napime",
+    title: "NAPIME",
+    category: "Streaming & Community Platform",
+    year: "2027",
+    image: "/projects/napime.webp",
+    previewVideo: "/projects/previews/napime.mp4",
+    color: "bg-[#080808]",
+    role: "Fullstack Developer & Creator",
+    client: "Personal Project",
+    tags: ["Next.js", "React 19", "TypeScript", "Tailwind CSS", "Supabase"],
+    overview:
+      "NAPIME is an OLED-dark anime streaming, airing schedule, and community platform built with Next.js 16, React 19, Tailwind CSS v4, and Supabase — featuring a persistent PiP mini-player, cloud-synced watchlists, and multi-provider metadata.",
+    fullDescription:
+      "NAPIME is a pure OLED-dark (#080808) anime streaming, airing schedule, and community platform engineered with Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS v4, Framer Motion 12, TanStack Query, Zustand, and Supabase. It combines multi-server Sub/Dub playback with automatic failover and a draggable picture-in-picture mini-player that persists across routes, full-bleed spotlight discovery with official transparent logos and 27 cinematic genre backdrops, weekly airing schedules with next-episode countdowns and filler/recap filtering, cloud-synced watchlists with NAPIME JSON and MyAnimeList XML import/export, episode discussions and public profiles, and an installable PWA hardened with strict CSP and two-tier SWR caching.",
+    gallery: ["/projects/napime-1.webp", "/projects/napime-2.webp"],
+    designScreens: [
+      "/projects/napime.webp",
+      "/projects/napime-1.webp",
+      "/projects/napime-2.webp",
+    ],
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4.0",
+      "Supabase",
+      "Framer Motion",
+      "TanStack Query",
+      "Zustand",
+      "Zod",
+    ],
+    features: [
+      "Pure OLED-dark interface (#080808) with top-bar & collapsible side-rail layouts and 120Hz/240Hz GPU-composited motion",
+      "Persistent multi-server Sub/Dub video player with automatic failover, lights-off theater mode, and draggable picture-in-picture mini-player",
+      "Full-bleed spotlight hero with official transparent title logos, Top Airing / Upcoming / Top Rated rails, 27 cinematic genre backdrops, and Surprise Me picker",
+      "Weekly airing schedules with live next-episode countdowns, multi-season franchise switching, and one-click Hide Filler episode filtering",
+      "Cloud-synced watchlists, personal 1–10 ratings, watch history, and client-side NAPIME JSON / MyAnimeList XML import & export",
+      "Episode discussions, categorized community feed, public profiles (/u/[username]) with Top 4 favorites, notification bell, and installable PWA",
+    ],
+    technicalDecisions: [
+      {
+        title: "Why a two-tier Stale-While-Revalidate cache with FNV-1a change detection?",
+        description:
+          "Aggregating live catalog metadata across AniList GraphQL, Jikan (MAL), Kitsu, AniZip, and Yuna can hit upstream rate limits quickly. Pairing an in-memory L1 cache with persistent L2 disk storage and FNV-1a hash checks keeps pages fast while eliminating redundant writes and API traffic.",
+      },
+      {
+        title: "Why a persistent player host with zero-rerender translate3d PiP dragging?",
+        description:
+          "Mounting the player host above App Router transitions keeps playback uninterrupted while users browse schedules, search, or community threads, while GPU-composited transforms keep the draggable mini-player locked at 120Hz/240Hz.",
+      },
+      {
+        title: "Why strict CSP, magic-byte upload checks, and exact postMessage origin verification?",
+        description:
+          "Combining third-party media embeds with user avatar uploads demands tight boundary security: exact origin/source checks prevent cross-frame spoofing, magic-byte inspection rejects forged uploads, and Supabase RLS isolates user library and profile records.",
+      },
+    ],
+    learnings: [
+      {
+        title: "Controlling App Router prefetching dramatically reduces serverless invocations",
+        description:
+          "Disabling eager prefetch on high-cardinality catalog cards, deduplicating TanStack Query polling across mounted notification slots, and tightening middleware matchers kept free-tier compute usage minimal.",
+      },
+      {
+        title: "Hydration-safe client stores prevent dark-mode SSR flicker",
+        description:
+          "Guarding Zustand watchlist and navigation preferences behind explicit hydration hooks kept server HTML deterministic while restoring watch history, ratings, and sidebar state cleanly on load.",
+      },
+    ],
+    live: "https://napime.vercel.app/",
+    status: "live",
+    featured: true,
+    focusHighlight: "OLED-dark anime streaming, schedules & community.",
+    focusDescription:
+      "Full-stack Next.js 16 & Supabase anime platform with persistent PiP playback, airing countdowns, cloud watchlists, and community threads.",
+  },
+  {
     slug: "bezell",
     title: "Bezell",
     category: "Desktop Application",

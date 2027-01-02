@@ -6,6 +6,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Accessibility,
   Calculator,
+  CalendarClock,
+  Cloud,
   Columns2,
   Download,
   FileText,
@@ -13,6 +15,7 @@ import {
   HardDrive,
   LayoutGrid,
   MapPin,
+  Play,
   Puzzle,
   QrCode,
   Radio,
@@ -79,6 +82,40 @@ function MinimalProjectOverview({
   onHover: () => void;
 }) {
   switch (project.slug) {
+    case "napime":
+      return (
+        <p className="font-serif text-[15px] sm:text-[15.5px] text-zinc-700 dark:text-[#beb9ad] leading-[1.78]">
+          NAPIME is an OLED-dark anime streaming and community platform with a{" "}
+          <WorkInlineChip
+            icon={<Play className="w-3 h-3" />}
+            chipHoverClass="hover:-translate-y-[1.5px] hover:-rotate-[1deg]"
+            iconHoverClass="group-hover/chip:scale-110"
+            onHover={onHover}
+          >
+            persistent PiP player
+          </WorkInlineChip>
+          , live{" "}
+          <WorkInlineChip
+            icon={<CalendarClock className="w-3 h-3" />}
+            chipHoverClass="hover:-translate-y-[1.5px] hover:rotate-[1deg]"
+            iconHoverClass="group-hover/chip:scale-110"
+            onHover={onHover}
+          >
+            airing schedules
+          </WorkInlineChip>
+          , and{" "}
+          <WorkInlineChip
+            icon={<Cloud className="w-3 h-3" />}
+            chipHoverClass="hover:-translate-y-[1.5px] hover:-rotate-[1deg]"
+            iconHoverClass="group-hover/chip:scale-110"
+            onHover={onHover}
+          >
+            Supabase cloud sync
+          </WorkInlineChip>
+          .
+        </p>
+      );
+
     case "bezell":
       return (
         <p className="font-serif text-[15px] sm:text-[15.5px] text-zinc-700 dark:text-[#beb9ad] leading-[1.78]">
@@ -396,7 +433,7 @@ export function MinimalProjects() {
   const [expanded, setExpanded] = useState(false);
   const reducedMotion = useReducedMotion();
 
-  const targetSlugs = ["bezell", "phierdl", "audit-web", "mkb-ridertrack", "naphix-resume", "assetlink"];
+  const targetSlugs = ["napime", "bezell", "phierdl", "audit-web", "mkb-ridertrack", "naphix-resume", "assetlink"];
   const projects = targetSlugs
     .map((slug) => fullProjects.find((p) => p.slug === slug))
     .filter((p): p is FullProjectItem => Boolean(p));

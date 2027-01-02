@@ -152,6 +152,8 @@ const TECH_ALIASES: Record<string, string> = {
  * Project aliases dictionary mapping common informal names to project slugs
  */
 const PROJECT_ALIASES: Record<string, string> = {
+  napime: "napime",
+  anime: "napime",
   mkb: "mkb-ridertrack",
   ridertrack: "mkb-ridertrack",
   mkbridertrack: "mkb-ridertrack",

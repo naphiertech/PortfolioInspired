@@ -90,7 +90,9 @@ export function buildPortfolioVocabulary(): VocabularyItem[] {
   // 1. Projects and Project Aliases
   for (const p of fullProjects) {
     const aliases = [p.slug.toLowerCase()];
-    if (p.slug === "mkb-ridertrack") {
+    if (p.slug === "napime") {
+      aliases.push("napime", "anime");
+    } else if (p.slug === "mkb-ridertrack") {
       aliases.push("mkb", "ridertrack", "mkbridertrack", "rider");
     } else if (p.slug === "assetlink") {
       aliases.push("asset", "assetlink", "qr");

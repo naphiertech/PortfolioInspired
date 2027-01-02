@@ -101,6 +101,7 @@ export function inspectGeneratedOutput(generatedText: string): OutputGuardResult
       "pages.dev",
       "assetlink-supabase-landing.vercel.app",
       "mkbridertrack.vercel.app",
+      "napime.vercel.app",
       "naphix-resume.netlify.app",
       "phierplay.pages.dev",
       "credly.com",
